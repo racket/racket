@@ -1,7 +1,7 @@
 #lang racket/base
 (#%declare #:unsafe-cross-phase-persistent)
 
-(require (for-template racket/base "runtime.rkt" racket/stxparam racket/unsafe/ops)
+(require (for-template racket/base "runtime.rkt" "stx-runtime.rkt" racket/stxparam racket/unsafe/ops)
          syntax/private/boundmap ; not syntax/boundmap, to avoid contracts
          (rename-in syntax/private/boundmap
                     [make-module-identifier-mapping make-free-identifier-mapping]

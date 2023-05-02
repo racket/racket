@@ -15,8 +15,8 @@
                                 hash-state
                                 hash-state-step hash-shortcut-step
                                 invoke-thunk
-                                hash-state-closed? hash-state-residue
-                                hash-pattern-optimized?)
+                                hash-state-closed? hash-state-residue)
+                       (only-in "stx-runtime.rkt" hash-pattern-optimized?)
                        (only-in racket/unsafe/ops unsafe-vector-ref)
                        racket/base))
 
