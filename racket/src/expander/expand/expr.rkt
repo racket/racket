@@ -713,8 +713,13 @@
        (when (and (module-binding? binding)
                   (not (inside-module-context? (module-binding-module binding)
                                                (root-expand-context-self-mpi ctx))))
-         (raise-syntax-error #f "cannot mutate identifier that is defined in another module" s id
-                             ))
+         (raise-syntax-error #f
+                             (format (string-append "cannot mutate identifier defined in a different module\n"
+                                                    "  defining module: ~a")
+                                     (module-name->string
+                                      (resolved-module-path-name
+                                       (module-path-index-resolve (module-binding-module binding)))))
+                             s id))
        (log-expand ctx 'next)
        (register-variable-referenced-if-local! binding ctx)
        (define rebuild-s (keep-as-needed ctx s))
@@ -851,3 +856,15 @@
  'unquote-splicing
  (lambda (s ctx)
    (raise-syntax-error #f "not in quasiquote" s)))
+
+;; ----------------------------------------
+
+;; Format a resolved module name the way it is written in a module path
+(define (module-name->string name)
+  (cond
+    [(pair? name)
+     (format "(submod ~a~a)"
+             (module-name->string (car name))
+             (apply string-append (map (lambda (s) (format " ~s" s)) (cdr name))))]
+    [(path? name) (format "~s" (path->string name))]
+    [else (format "'~s" name)]))
