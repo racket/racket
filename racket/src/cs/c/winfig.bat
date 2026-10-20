@@ -35,4 +35,4 @@ echo PLT_CS_SLSP_SUFFIX=%PLT_CS_SLSP_SUFFIX% >> Makefile
 echo CONFIGURE_RACKET_SO_COMPILE=PLT_CS_SLSP_SUFFIX=%PLT_CS_SLSP_SUFFIX% >> Makefile
 
 cl.exe /nologo /Fe: winfig.exe "%SRCDIR%\..\..\worksp\winfig.c"
-winfig.exe >> Makefile
+.\winfig.exe >> Makefile

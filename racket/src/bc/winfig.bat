@@ -36,4 +36,4 @@ echo SPLS_SUFFIX=%SLSP_SUFFIX% >> Makefile
 echo ENABLE_CIFY=%ENABLE_CIFY% >> Makefile
 
 cl.exe /nologo /Fe: winfig.exe "%SRCDIR%\..\worksp\winfig.c"
-winfig.exe >> Makefile
+.\winfig.exe >> Makefile
