@@ -20228,28 +20228,42 @@
                          (bytes-output-port-max-pos this-id_0))
                         (if (> new-pos251_0 len_0)
                           (begin
-                            (if (>= new-pos251_0 281474976710656)
-                              (begin
-                                (begin
-                                  (memory-order-release)
-                                  (if (unsafe-struct*-cas! this-id_0 2 #t #f)
-                                    (void)
-                                    (port-unlock-slow this-id_0))
-                                  (assert-pop-lock-level! 'port)
-                                  (unsafe-end-atomic))
+                            (begin
+                              (memory-order-release)
+                              (if (unsafe-struct*-cas! this-id_0 2 #t #f)
+                                (void)
+                                (port-unlock-slow this-id_0))
+                              (assert-pop-lock-level! 'port)
+                              (unsafe-end-atomic))
+                            (begin
+                              (if (>= new-pos251_0 281474976710656)
                                 (raise-arguments-error
                                  'file-position
                                  "new position is too large"
                                  "port"
                                  this-id_0
                                  "position"
-                                 new-pos251_0))
-                              (void))
-                            (temp5.1 this-id_0 new-pos251_0)
-                            (set-bytes-output-port-pos! this-id_0 new-pos251_0)
-                            (set-bytes-output-port-max-pos!
-                             this-id_0
-                             new-pos251_0))
+                                 new-pos251_0)
+                                (void))
+                              (let ((new-bstr_0 (make-bytes new-pos251_0)))
+                                (begin
+                                  (begin
+                                    (unsafe-start-uninterruptible)
+                                    (assert-push-lock-level! 'port)
+                                    (if (unsafe-struct*-cas! this-id_0 2 #f #t)
+                                      (void)
+                                      (port-lock-slow this-id_0))
+                                    (memory-order-acquire))
+                                  (temp6.1 this-id_0)
+                                  (temp5.1 this-id_0 new-bstr_0)
+                                  (set-bytes-output-port-pos!
+                                   this-id_0
+                                   new-pos251_0)
+                                  (set-bytes-output-port-max-pos!
+                                   this-id_0
+                                   (fxmax
+                                    (bytes-output-port-max-pos this-id_0)
+                                    new-pos251_0))))))
                           (begin
                             (set-bytes-output-port-pos! this-id_0 new-pos251_0)
                             (set-bytes-output-port-max-pos!
@@ -20279,7 +20293,7 @@
                                  (unsafe-bytes-length
                                   (bytes-output-port-bstr this-id_0))
                                  end-i_0)
-                              (temp5.1 this-id_0 end-i_0)
+                              (temp5.1 this-id_0 (make-bytes (fx* 2 end-i_0)))
                               (void))
                             (let ((app_6 (bytes-output-port-bstr this-id_0)))
                               (unsafe-bytes-copy!
@@ -20330,17 +20344,20 @@
 (define temp5.1
   (|#%name|
    enlarge!
-   (lambda (this-id_0 len363_0)
-     (let ((new-bstr_0 (make-bytes (fx* 2 len363_0))))
+   (lambda (this-id_0 new-bstr363_0)
+     (if (let ((app_0
+                (unsafe-bytes-length (bytes-output-port-bstr this-id_0))))
+           (< app_0 (unsafe-bytes-length new-bstr363_0)))
        (begin
          (let ((app_0 (bytes-output-port-bstr this-id_0)))
            (unsafe-bytes-copy!
-            new-bstr_0
+            new-bstr363_0
             0
             app_0
             0
             (bytes-output-port-max-pos this-id_0)))
-         (set-bytes-output-port-bstr! this-id_0 new-bstr_0))))))
+         (set-bytes-output-port-bstr! this-id_0 new-bstr363_0))
+       (void)))))
 (define temp6.1
   (|#%name|
    slow-mode!

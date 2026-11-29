@@ -255,6 +255,22 @@
   (test #"23" get-output-bytes os #t 1 3)
   (test #"" get-output-bytes os #f 0 #f))
 
+;; moving far past the end is subject to a memory limit
+(when (and (eq? 'chez-scheme (system-type 'vm))
+           (custodian-memory-accounting-available?))
+  (define c (make-custodian))
+  (custodian-limit-memory c (* 64 1024 1024) c)
+  (define os (open-output-bytes))
+  (define r #f)
+  (thread-wait (parameterize ([current-custodian c])
+                 (thread (lambda ()
+                           (set! r (with-handlers ([exn:fail:out-of-memory? (lambda (e) 'out-of-memory)])
+                                     (file-position os (expt 2 40))))))))
+  (custodian-shutdown-all c)
+  (test 'out-of-memory values r)
+  (write-bytes #"ok" os)
+  (test #"ok" get-output-bytes os))
+
 ;; moving well past the end of the port's buffer
 (let ([os (open-output-bytes)])
   (file-position os 1000)

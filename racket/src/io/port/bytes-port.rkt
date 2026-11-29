@@ -185,10 +185,10 @@
   #:private
   ;; with lock held
   [enlarge!
-   (lambda (len)
-     (define new-bstr (make-bytes (fx* 2 len)))
-     (bytes-copy! new-bstr 0 bstr 0 max-pos)
-     (set! bstr new-bstr))]
+   (lambda (new-bstr)
+     (when ((bytes-length bstr) . < . (bytes-length new-bstr))
+       (bytes-copy! new-bstr 0 bstr 0 max-pos)
+       (set! bstr new-bstr)))]
 
   ;; with lock held
   [slow-mode!
@@ -220,7 +220,7 @@
      (define amt (min (fx- src-end src-start) 4096))
      (define end-i (fx+ i amt))
      (when ((bytes-length bstr) . < . end-i)
-       (enlarge! end-i))
+       (enlarge! (make-bytes (fx* 2 end-i))))
      (bytes-copy! bstr i src-bstr src-start (fx+ src-start amt))
      (set! pos end-i)
      (set! max-pos (fxmax pos max-pos))
@@ -243,16 +243,20 @@
         [(eof-object? new-pos)
          (set! pos max-pos)]
         [(new-pos . > . len)
+         ;; allocate without the lock, so that a memory limit can apply
+         (port-unlock this)
          (when (new-pos . >= . (expt 2 48))
            ;; implausibly large
-           (port-unlock this)
            (raise-arguments-error 'file-position
                                   "new position is too large"
                                   "port" this
                                   "position" new-pos))
-         (enlarge! new-pos)
+         (define new-bstr (make-bytes new-pos))
+         (port-lock this)
+         (slow-mode!)
+         (enlarge! new-bstr)
          (set! pos new-pos)
-         (set! max-pos new-pos)]
+         (set! max-pos (fxmax max-pos new-pos))]
         [else
          (set! pos new-pos)
          (set! max-pos (fxmax max-pos new-pos))])])])
