@@ -3103,9 +3103,13 @@
    custodian-shut-down?
    (lambda (c_0)
      (begin
-       (lock-custodians)
-       (let ((shut-down?_0 (unsafe-unbox* (custodian-shut-down?-box c_0))))
-         (begin (unlock-custodians) shut-down?_0))))))
+       (if (1/custodian? c_0)
+         (void)
+         (raise-argument-error 'custodian-shut-down? "custodian?" c_0))
+       (begin
+         (lock-custodians)
+         (let ((shut-down?_0 (unsafe-unbox* (custodian-shut-down?-box c_0))))
+           (begin (unlock-custodians) shut-down?_0)))))))
 (define set-custodian-shut-down!
   (lambda (c_0)
     (if (unsafe-box*-cas! (custodian-shut-down?-box c_0) #f #t)
