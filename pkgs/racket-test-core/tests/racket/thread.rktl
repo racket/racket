@@ -163,6 +163,7 @@
 (test #f custodian-shut-down? cm)
 (custodian-shutdown-all cm)
 (test #t custodian-shut-down? cm)
+(err/rt-test (custodian-shut-down? 'x))
 (thread-wait th1)
 (set! start result)
 (test #f thread-running? th1)

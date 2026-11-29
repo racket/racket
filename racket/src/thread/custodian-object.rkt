@@ -1,6 +1,7 @@
 #lang racket/base
 (require "place-local.rkt"
          "atomic.rkt"
+         "check.rkt"
          (only-in "host.rkt"
                   host:unsafe-make-weak-hasheq
                   host:make-mutex
@@ -79,7 +80,8 @@
 ;; a shut-down check can guard work that sholdn't be done if
 ;; it can't be registered with the custodian. (A custodian can only
 ;; be shut down with the lock and in atomic mode.)
-(define (custodian-shut-down? c)
+(define/who (custodian-shut-down? c)
+  (check who custodian? c)
   (lock-custodians)
   (define shut-down? (unbox* (custodian-shut-down?-box c)))
   (unlock-custodians)
