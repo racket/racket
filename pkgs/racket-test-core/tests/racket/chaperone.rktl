@@ -242,6 +242,11 @@
 
 (test #(1 2 3) make-reader-graph (chaperone-vector (vector 1 2 3) (lambda (b i v) v) (lambda (b i v) v)))
 
+(let ()
+  (define v (vector 1 2 3))
+  (vector-fill! (chaperone-vector v #f #f) 0)
+  (test #(0 0 0) v))
+
 ;; check equal?, equal-always?, and associated hash codes on an impersonator:
 (as-chaperone-or-impersonator
   ([chaperone-vector impersonate-vector]
