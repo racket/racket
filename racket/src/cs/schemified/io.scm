@@ -32160,7 +32160,7 @@
                       'make-environment-variables
                       "bytes-environment-variable-name?"
                       key_0))
-                   (if (null? args_1)
+                   (if (null? (cdr args_1))
                      (raise-arguments-error
                       'make-environment-variables
                       "key does not have a value (i.e., an odd number of arguments were provided)"

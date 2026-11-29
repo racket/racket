@@ -1717,6 +1717,8 @@
 (test #t environment-variables? (environment-variables-copy (current-environment-variables)))
 (test #t environment-variables? (make-environment-variables))
 (test #t environment-variables? (make-environment-variables #"A" #"1"))
+(err/rt-test (make-environment-variables #"A") exn:fail:contract? #rx"does not have a value")
+(err/rt-test (make-environment-variables #"A" #"1" #"B") exn:fail:contract? #rx"does not have a value")
 (test #t list? (environment-variables-names (current-environment-variables)))
 (test #t andmap bytes? (environment-variables-names (current-environment-variables)))
 (test #t = 

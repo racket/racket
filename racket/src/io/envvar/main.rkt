@@ -39,7 +39,7 @@
                        key0))
        (check who bytes-environment-variable-name? key)
        (cond
-         [(null? args)
+         [(null? (cdr args))
           (raise-arguments-error who
                                  "key does not have a value (i.e., an odd number of arguments were provided)"
                                  "key" (car args))]
