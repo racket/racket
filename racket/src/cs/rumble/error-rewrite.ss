@@ -61,6 +61,8 @@
                 bytevector-copy bytes-copy
                 make-bytevector make-bytes
                 bitwise-arithmetic-shift arithmetic-shift
+                fleven? even?
+                flodd? odd?
                 fixnum->flonum fx->fl
                 flonum->fixnum fl->fx
                 fxarithmetic-shift-right fxrshift

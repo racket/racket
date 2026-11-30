@@ -562,6 +562,11 @@
 (err/rt-test (even? 4.1+0.0i))
 (err/rt-test (even? 4+1i))
 (err/rt-test (even? +nan.0))
+;; a compiled call on a known flonum reports `even?` or `odd?`
+(err/rt-test (let ([x (string->number "0.5")]) (and (flonum? x) (even? x)))
+             exn:fail:contract? #rx"^even[?]:")
+(err/rt-test (let ([x (string->number "0.5")]) (and (flonum? x) (odd? x)))
+             exn:fail:contract? #rx"^odd[?]:")
 
 (err/rt-test (positive? 'i))
 (err/rt-test (negative? 'i))
