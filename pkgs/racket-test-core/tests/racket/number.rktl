@@ -570,6 +570,13 @@
 (err/rt-test (odd? 'i))
 (err/rt-test (even? 'i))
 
+(let ()
+  (define (f x) (and (flonum? x) (even? x)))
+  (err/rt-test (f (black-box 0.5)) exn:fail:contract? #rx"^even[?]:"))
+(let ()
+  (define (f x) (and (flonum? x) (odd? x)))
+  (err/rt-test (f (black-box 0.5)) exn:fail:contract? #rx"^odd[?]:"))
+
 (test 5 max 5)
 (test 5 min 5)
 (test 38 max 34 5 7 38 6)
