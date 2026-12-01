@@ -156,6 +156,19 @@
                                 #""
                                 (peek-bytes peek-amt 0 input-port)))])])))))))
 
+  ;; Number of `.` matches that fit in `ipre` immediately before the
+  ;; starting position, which is the byte count for a byte regexp. For a
+  ;; character regexp, it's the number of characters in the longest
+  ;; valid UTF-8 suffix of `ipre`, since `.` doesn't match an invalid
+  ;; or partial encoding (e.g., when `ipre` starts mid-character).
+  (define (lookbehind-length rx ipre)
+    (cond
+      [(byte-regexp? rx) (bytes-length ipre)]
+      [else
+       (let loop ([i 0])
+         (or (bytes-utf-8-length ipre #f i)
+             (loop (add1 i))))]))
+
   ;; Helper macro for the regexp functions below, with some utilities.
   (define (bstring-length s)
     (if (bytes? s) (bytes-length s) (string-length s)))
@@ -216,7 +229,7 @@
          (let ([rx (if 0-ok?
                      orig-rx
                      (no-empty-edge-matches orig-rx
-                                            (add1 (bytes-length ipre))))])
+                                            (add1 (lookbehind-length orig-rx ipre))))])
            (if (and port-success-choose (input-port? string))
 
              ;; Input port match, get string

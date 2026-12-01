@@ -2275,6 +2275,19 @@
 (test #t regexp-match? #px"^\\p{C}$" "\uE000")
 (test #t regexp-match? #px"^\\p{Co}$" "\uE000")
 
+;; ----------------------------------------
+;; After an empty match, the next match attempt must not be prevented
+;; from an empty match one character later when the look-behind prefix
+;; includes multi-byte characters
+
+(test '((0 . 0) (1 . 1) (2 . 2)) regexp-match-positions* #px"\\B" "ωω")
+(test '((0 . 0) (1 . 1) (2 . 2) (3 . 3)) regexp-match-positions* #px"\\B" "ωωω")
+(test '((0 . 0) (1 . 1) (2 . 2)) regexp-match-positions* #px"(?<=.)|^" "λλ")
+(test '((0 . 0) (2 . 2) (4 . 4)) regexp-match-positions* #px"\\B" (open-input-string "ωω"))
+(test '((0 . 0) (3 . 3) (5 . 5)) regexp-match-positions* #px"(?<=.)|^" (bytes #x80 #xCE #xBB #xCE #xBB))
+(test '("" "λ" "λ" "") regexp-split #px"(?<!x)" "λλ")
+(test "-λ-λ-" regexp-replace* #px"(?<!x)" "λλ" "-")
+
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (report-errs)
