@@ -4265,8 +4265,12 @@ static int check_fd_semaphores()
 #ifdef LIMIT_POLL_FREQUENCY_BY_MONOTONIC_TIME
   /* limit how frequently we poll */
   now_msecs = rktio_get_inexact_monotonic_milliseconds(scheme_rktio);
-  if (now_msecs <= ceil(last_sema_poll_msecs))
-    return 0;
+  if (now_msecs <= ceil(last_sema_poll_msecs)) {
+    /* Skip polling, but still post semaphores for handles that are
+       already signaled (e.g., by `MZFD_REMOVE` when an fd is closed),
+       since no kqueue event will arrive for those */
+    return post_signaled_fd_semaphores();
+  }
   last_sema_poll_msecs = now_msecs;
 #endif
 

@@ -7078,7 +7078,7 @@
               (or
                (and (for*/and ([msec (in-list msecs)]
                                [other-msec (in-list msecs)])
-                      (<= (/ other-msec 1.2) msec (* other-msec 1.2)))
+                      (<= (/ other-msec factor) msec (* other-msec factor)))
                     (cons 'pie-timing-test msecs))
                (if (> tries 0)
                    (loop (sub1 tries))
