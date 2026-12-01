@@ -108,6 +108,8 @@
 
 (define (drive-regexp-match who orig-rx orig-in orig-start-offset orig-end-offset out prefix
                             #:search-offset [search-offset orig-start-offset]
+                            ;; disallow an empty match at `search-offset`:
+                            #:nonempty-at-search? [nonempty? #f]
                             #:mode mode
                             #:in-port-ok? [in-port-ok? #t]
                             #:in-path-ok? [in-path-ok? #t]
@@ -187,7 +189,7 @@
     (define end-pos end-offset)
     
     ;; Search for a match:
-    (define-values (ms-pos me-pos) (search-match rx in search-pos start-pos end-pos state))
+    (define-values (ms-pos me-pos) (search-match rx in search-pos start-pos end-pos state nonempty?))
     
     ;; Maybe write skipped bytes:
     (when out
@@ -219,7 +221,7 @@
     (define end-pos (bytes-length bstr-in))
     
     ;; Search for a match:
-    (define-values (ms-pos me-pos) (search-match rx bstr-in search-pos 0 end-pos state))
+    (define-values (ms-pos me-pos) (search-match rx bstr-in search-pos 0 end-pos state nonempty?))
     
     ;; Maybe write skipped bytes:
     (when out
@@ -298,7 +300,7 @@
     ;; Search for a match:
     (define-values (ms-pos me-pos)
       (if any-bytes-left?
-          (search-match rx lb-in search-pos 0 end-pos state)
+          (search-match rx lb-in search-pos 0 end-pos state nonempty?)
           ;; Couldn't skip past `start-offset` bytes for an input port:
           (values #f #f)))
     

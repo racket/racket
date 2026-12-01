@@ -4109,6 +4109,9 @@
 (define four-byte-prefix? (lambda (b_0) (= (bitwise-and b_0 248) 240)))
 (define done-m
   (lambda (s_0 pos_0 start_0 limit_0 end_0 state_0 stack_0) pos_0))
+(define nonempty-done-m
+  (lambda (s_0 pos_0 start_0 limit_0 end_0 state_0 stack_0)
+    (if (not (eqv? pos_0 (car stack_0))) pos_0 #f)))
 (define continue-m
   (lambda (s_0 pos_0 start_0 limit_0 end_0 state_0 stack_0)
     (|#%app| (car stack_0) pos_0)))
@@ -5694,306 +5697,330 @@
                            state_1))))))))))))
        (loop_0 pos_0 null #f 0)))))
 (define 1/compile
-  (|#%name|
-   compile
-   (lambda (rx_0)
-     (letrec*
-      ((compile_0
-        (|#%name|
-         compile
-         (lambda (rx_1 next-m_0)
-           (if (exact-integer? rx_1)
-             (if (eq? next-m_0 done-m)
-               (byte-tail-matcher rx_1)
-               (byte-matcher rx_1 next-m_0))
-             (if (bytes? rx_1)
-               (let ((len_0 (unsafe-bytes-length rx_1)))
-                 (if (eq? next-m_0 done-m)
-                   (bytes-tail-matcher rx_1 len_0)
-                   (bytes-matcher rx_1 len_0 next-m_0)))
-               (if (eq? rx_1 'empty)
-                 next-m_0
-                 (if (eq? rx_1 'never)
-                   (never-matcher)
-                   (if (eq? rx_1 'any)
-                     (if (eq? next-m_0 done-m)
-                       (any-tail-matcher)
-                       (any-matcher next-m_0))
-                     (if (rx:range? rx_1)
-                       (let ((rng_0 (compile-range (rx:range-range rx_1))))
-                         (if (eq? next-m_0 done-m)
-                           (range-tail-matcher rng_0)
-                           (range-matcher rng_0 next-m_0)))
-                       (if (eq? rx_1 'start)
-                         (start-matcher next-m_0)
-                         (if (eq? rx_1 'end)
-                           (end-matcher next-m_0)
-                           (if (eq? rx_1 'line-start)
-                             (line-start-matcher next-m_0)
-                             (if (eq? rx_1 'line-end)
-                               (line-end-matcher next-m_0)
-                               (if (eq? rx_1 'word-boundary)
-                                 (word-boundary-matcher next-m_0)
-                                 (if (eq? rx_1 'not-word-boundary)
-                                   (not-word-boundary-matcher next-m_0)
-                                   (if (rx:sequence? rx_1)
-                                     (let ((rxs_0 (rx:sequence-rxs rx_1)))
-                                       (letrec*
-                                        ((loop_0
-                                          (|#%name|
-                                           loop
-                                           (lambda (rxs_1)
-                                             (if (null? rxs_1)
-                                               next-m_0
-                                               (let ((rest-node_0
-                                                      (loop_0 (cdr rxs_1))))
-                                                 (compile_0
-                                                  (car rxs_1)
-                                                  rest-node_0)))))))
-                                        (loop_0 rxs_0)))
-                                     (if (rx:alts? rx_1)
-                                       (let ((app_0
-                                              (compile_0
-                                               (rx:alts-rx_2530 rx_1)
-                                               next-m_0)))
-                                         (alts-matcher
-                                          app_0
-                                          (compile_0
-                                           (rx:alts-rx_2917 rx_1)
-                                           next-m_0)))
-                                       (if (rx:maybe? rx_1)
-                                         (if (rx:maybe-non-greedy? rx_1)
-                                           (alts-matcher
-                                            next-m_0
-                                            (compile_0
-                                             (rx:maybe-rx rx_1)
-                                             next-m_0))
-                                           (alts-matcher
-                                            (compile_0
-                                             (rx:maybe-rx rx_1)
+  (let ((compile_0
+         (|#%name|
+          compile
+          (lambda (rx2_0 final-m1_0)
+            (let ((final-m_0
+                   (if (eq? final-m1_0 unsafe-undefined) done-m final-m1_0)))
+              (letrec*
+               ((compile_0
+                 (|#%name|
+                  compile
+                  (lambda (rx_0 next-m_0)
+                    (if (exact-integer? rx_0)
+                      (if (eq? next-m_0 done-m)
+                        (byte-tail-matcher rx_0)
+                        (byte-matcher rx_0 next-m_0))
+                      (if (bytes? rx_0)
+                        (let ((len_0 (unsafe-bytes-length rx_0)))
+                          (if (eq? next-m_0 done-m)
+                            (bytes-tail-matcher rx_0 len_0)
+                            (bytes-matcher rx_0 len_0 next-m_0)))
+                        (if (eq? rx_0 'empty)
+                          next-m_0
+                          (if (eq? rx_0 'never)
+                            (never-matcher)
+                            (if (eq? rx_0 'any)
+                              (if (eq? next-m_0 done-m)
+                                (any-tail-matcher)
+                                (any-matcher next-m_0))
+                              (if (rx:range? rx_0)
+                                (let ((rng_0
+                                       (compile-range (rx:range-range rx_0))))
+                                  (if (eq? next-m_0 done-m)
+                                    (range-tail-matcher rng_0)
+                                    (range-matcher rng_0 next-m_0)))
+                                (if (eq? rx_0 'start)
+                                  (start-matcher next-m_0)
+                                  (if (eq? rx_0 'end)
+                                    (end-matcher next-m_0)
+                                    (if (eq? rx_0 'line-start)
+                                      (line-start-matcher next-m_0)
+                                      (if (eq? rx_0 'line-end)
+                                        (line-end-matcher next-m_0)
+                                        (if (eq? rx_0 'word-boundary)
+                                          (word-boundary-matcher next-m_0)
+                                          (if (eq? rx_0 'not-word-boundary)
+                                            (not-word-boundary-matcher
                                              next-m_0)
-                                            next-m_0))
-                                         (if (rx:repeat? rx_1)
-                                           (let ((actual-r-rx_0
-                                                  (rx:repeat-rx rx_1)))
-                                             (let ((r-rx_0
-                                                    (if (if (rx:group?
-                                                             actual-r-rx_0)
-                                                          (if (not
-                                                               (rx:repeat-non-greedy?
-                                                                rx_1))
-                                                            (not
-                                                             (needs-backtrack?
-                                                              (rx:group-rx
-                                                               actual-r-rx_0)))
-                                                            #f)
-                                                          #f)
-                                                      (rx:group-rx
-                                                       actual-r-rx_0)
-                                                      actual-r-rx_0)))
-                                               (let ((simple?_0
-                                                      (not
-                                                       (needs-backtrack?
-                                                        r-rx_0))))
-                                                 (let ((group-n_0
-                                                        (if simple?_0
-                                                          (if (rx:group?
-                                                               actual-r-rx_0)
-                                                            (rx:group-number
-                                                             actual-r-rx_0)
-                                                            #f)
-                                                          #f)))
-                                                   (let ((min_0
-                                                          (rx:repeat-min
-                                                           rx_1)))
-                                                     (let ((max_0
-                                                            (let ((n_0
-                                                                   (rx:repeat-max
-                                                                    rx_1)))
-                                                              (if (=
-                                                                   n_0
-                                                                   +inf.0)
-                                                                #f
-                                                                n_0))))
-                                                       (let ((r-m*_0
-                                                              (compile*/maybe
-                                                               r-rx_0
-                                                               min_0
-                                                               max_0)))
-                                                         (if (if r-m*_0
-                                                               (not
-                                                                (rx:repeat-non-greedy?
-                                                                 rx_1))
-                                                               #f)
-                                                           (repeat-simple-many-matcher
-                                                            r-m*_0
-                                                            min_0
-                                                            max_0
-                                                            group-n_0
-                                                            next-m_0)
-                                                           (let ((r-m_0
-                                                                  (compile_0
-                                                                   r-rx_0
-                                                                   (if simple?_0
-                                                                     done-m
-                                                                     continue-m))))
-                                                             (if (rx:repeat-non-greedy?
-                                                                  rx_1)
-                                                               (if simple?_0
-                                                                 (lazy-repeat-simple-matcher
-                                                                  r-m_0
-                                                                  min_0
-                                                                  max_0
-                                                                  next-m_0)
-                                                                 (lazy-repeat-matcher
-                                                                  r-m_0
-                                                                  min_0
-                                                                  max_0
-                                                                  next-m_0))
-                                                               (if simple?_0
-                                                                 (repeat-simple-matcher
-                                                                  r-m_0
-                                                                  min_0
-                                                                  max_0
-                                                                  group-n_0
-                                                                  next-m_0)
-                                                                 (repeat-matcher
-                                                                  r-m_0
-                                                                  min_0
-                                                                  max_0
-                                                                  next-m_0))))))))))))
-                                           (if (rx:group? rx_1)
-                                             (let ((n_0
-                                                    (rx:group-number rx_1)))
-                                               (let ((m_0
-                                                      (compile_0
-                                                       (rx:group-rx rx_1)
-                                                       (group-set-matcher
-                                                        n_0
-                                                        next-m_0))))
-                                                 (group-push-matcher n_0 m_0)))
-                                             (if (rx:reference? rx_1)
-                                               (let ((n_0
-                                                      (rx:reference-n rx_1)))
-                                                 (if (zero? n_0)
-                                                   (never-matcher)
-                                                   (if (rx:reference-case-sensitive?
-                                                        rx_1)
-                                                     (reference-matcher
-                                                      (sub1 n_0)
+                                            (if (rx:sequence? rx_0)
+                                              (let ((rxs_0
+                                                     (rx:sequence-rxs rx_0)))
+                                                (letrec*
+                                                 ((loop_0
+                                                   (|#%name|
+                                                    loop
+                                                    (lambda (rxs_1)
+                                                      (if (null? rxs_1)
+                                                        next-m_0
+                                                        (let ((rest-node_0
+                                                               (loop_0
+                                                                (cdr rxs_1))))
+                                                          (compile_0
+                                                           (car rxs_1)
+                                                           rest-node_0)))))))
+                                                 (loop_0 rxs_0)))
+                                              (if (rx:alts? rx_0)
+                                                (let ((app_0
+                                                       (compile_0
+                                                        (rx:alts-rx_2530 rx_0)
+                                                        next-m_0)))
+                                                  (alts-matcher
+                                                   app_0
+                                                   (compile_0
+                                                    (rx:alts-rx_2917 rx_0)
+                                                    next-m_0)))
+                                                (if (rx:maybe? rx_0)
+                                                  (if (rx:maybe-non-greedy?
+                                                       rx_0)
+                                                    (alts-matcher
+                                                     next-m_0
+                                                     (compile_0
+                                                      (rx:maybe-rx rx_0)
+                                                      next-m_0))
+                                                    (alts-matcher
+                                                     (compile_0
+                                                      (rx:maybe-rx rx_0)
                                                       next-m_0)
-                                                     (reference-matcher/case-insensitive
-                                                      (sub1 n_0)
-                                                      next-m_0))))
-                                               (if (rx:cut? rx_1)
-                                                 (let ((app_0
-                                                        (compile_0
-                                                         (rx:cut-rx rx_1)
-                                                         done-m)))
-                                                   (let ((app_1
-                                                          (rx:cut-n-start
-                                                           rx_1)))
-                                                     (cut-matcher
-                                                      app_0
-                                                      app_1
-                                                      (rx:cut-num-n rx_1)
-                                                      next-m_0)))
-                                                 (if (rx:conditional? rx_1)
-                                                   (let ((tst_0
-                                                          (rx:conditional-tst
-                                                           rx_1)))
-                                                     (let ((m1_0
-                                                            (compile_0
-                                                             (rx:conditional-rx_2590
-                                                              rx_1)
-                                                             next-m_0)))
-                                                       (let ((m2_0
-                                                              (compile_0
-                                                               (rx:conditional-rx_3084
-                                                                rx_1)
+                                                     next-m_0))
+                                                  (if (rx:repeat? rx_0)
+                                                    (let ((actual-r-rx_0
+                                                           (rx:repeat-rx
+                                                            rx_0)))
+                                                      (let ((r-rx_0
+                                                             (if (if (rx:group?
+                                                                      actual-r-rx_0)
+                                                                   (if (not
+                                                                        (rx:repeat-non-greedy?
+                                                                         rx_0))
+                                                                     (not
+                                                                      (needs-backtrack?
+                                                                       (rx:group-rx
+                                                                        actual-r-rx_0)))
+                                                                     #f)
+                                                                   #f)
+                                                               (rx:group-rx
+                                                                actual-r-rx_0)
+                                                               actual-r-rx_0)))
+                                                        (let ((simple?_0
+                                                               (not
+                                                                (needs-backtrack?
+                                                                 r-rx_0))))
+                                                          (let ((group-n_0
+                                                                 (if simple?_0
+                                                                   (if (rx:group?
+                                                                        actual-r-rx_0)
+                                                                     (rx:group-number
+                                                                      actual-r-rx_0)
+                                                                     #f)
+                                                                   #f)))
+                                                            (let ((min_0
+                                                                   (rx:repeat-min
+                                                                    rx_0)))
+                                                              (let ((max_0
+                                                                     (let ((n_0
+                                                                            (rx:repeat-max
+                                                                             rx_0)))
+                                                                       (if (=
+                                                                            n_0
+                                                                            +inf.0)
+                                                                         #f
+                                                                         n_0))))
+                                                                (let ((r-m*_0
+                                                                       (compile*/maybe
+                                                                        r-rx_0
+                                                                        min_0
+                                                                        max_0)))
+                                                                  (if (if r-m*_0
+                                                                        (not
+                                                                         (rx:repeat-non-greedy?
+                                                                          rx_0))
+                                                                        #f)
+                                                                    (repeat-simple-many-matcher
+                                                                     r-m*_0
+                                                                     min_0
+                                                                     max_0
+                                                                     group-n_0
+                                                                     next-m_0)
+                                                                    (let ((r-m_0
+                                                                           (compile_0
+                                                                            r-rx_0
+                                                                            (if simple?_0
+                                                                              done-m
+                                                                              continue-m))))
+                                                                      (if (rx:repeat-non-greedy?
+                                                                           rx_0)
+                                                                        (if simple?_0
+                                                                          (lazy-repeat-simple-matcher
+                                                                           r-m_0
+                                                                           min_0
+                                                                           max_0
+                                                                           next-m_0)
+                                                                          (lazy-repeat-matcher
+                                                                           r-m_0
+                                                                           min_0
+                                                                           max_0
+                                                                           next-m_0))
+                                                                        (if simple?_0
+                                                                          (repeat-simple-matcher
+                                                                           r-m_0
+                                                                           min_0
+                                                                           max_0
+                                                                           group-n_0
+                                                                           next-m_0)
+                                                                          (repeat-matcher
+                                                                           r-m_0
+                                                                           min_0
+                                                                           max_0
+                                                                           next-m_0))))))))))))
+                                                    (if (rx:group? rx_0)
+                                                      (let ((n_0
+                                                             (rx:group-number
+                                                              rx_0)))
+                                                        (let ((m_0
+                                                               (compile_0
+                                                                (rx:group-rx
+                                                                 rx_0)
+                                                                (group-set-matcher
+                                                                 n_0
+                                                                 next-m_0))))
+                                                          (group-push-matcher
+                                                           n_0
+                                                           m_0)))
+                                                      (if (rx:reference? rx_0)
+                                                        (let ((n_0
+                                                               (rx:reference-n
+                                                                rx_0)))
+                                                          (if (zero? n_0)
+                                                            (never-matcher)
+                                                            (if (rx:reference-case-sensitive?
+                                                                 rx_0)
+                                                              (reference-matcher
+                                                               (sub1 n_0)
+                                                               next-m_0)
+                                                              (reference-matcher/case-insensitive
+                                                               (sub1 n_0)
+                                                               next-m_0))))
+                                                        (if (rx:cut? rx_0)
+                                                          (let ((app_0
+                                                                 (compile_0
+                                                                  (rx:cut-rx
+                                                                   rx_0)
+                                                                  done-m)))
+                                                            (let ((app_1
+                                                                   (rx:cut-n-start
+                                                                    rx_0)))
+                                                              (cut-matcher
+                                                               app_0
+                                                               app_1
+                                                               (rx:cut-num-n
+                                                                rx_0)
                                                                next-m_0)))
-                                                         (if (rx:reference?
-                                                              tst_0)
-                                                           (let ((n_0
-                                                                  (sub1
-                                                                   (rx:reference-n
-                                                                    tst_0))))
-                                                             (conditional/reference-matcher
-                                                              n_0
-                                                              m1_0
-                                                              m2_0))
-                                                           (let ((app_0
-                                                                  (compile_0
-                                                                   tst_0
-                                                                   done-m)))
-                                                             (conditional/look-matcher
-                                                              app_0
-                                                              m1_0
-                                                              m2_0
-                                                              (rx:conditional-n-start
-                                                               rx_1)
-                                                              (rx:conditional-num-n
-                                                               rx_1)))))))
-                                                   (if (rx:lookahead? rx_1)
-                                                     (let ((app_0
-                                                            (compile_0
-                                                             (rx:lookahead-rx
-                                                              rx_1)
-                                                             done-m)))
-                                                       (let ((app_1
-                                                              (rx:lookahead-n-start
-                                                               rx_1)))
-                                                         (lookahead-matcher
-                                                          (rx:lookahead-match?
-                                                           rx_1)
-                                                          app_0
-                                                          app_1
-                                                          (rx:lookahead-num-n
-                                                           rx_1)
-                                                          next-m_0)))
-                                                     (if (rx:lookbehind? rx_1)
-                                                       (let ((app_0
-                                                              (rx:lookbehind-lb-min
-                                                               rx_1)))
-                                                         (let ((app_1
-                                                                (rx:lookbehind-lb-max
-                                                                 rx_1)))
-                                                           (let ((app_2
-                                                                  (compile_0
-                                                                   (rx:lookbehind-rx
-                                                                    rx_1)
-                                                                   limit-m)))
-                                                             (let ((app_3
-                                                                    (rx:lookbehind-n-start
-                                                                     rx_1)))
-                                                               (lookbehind-matcher
-                                                                (rx:lookbehind-match?
-                                                                 rx_1)
-                                                                app_0
-                                                                app_1
-                                                                app_2
-                                                                app_3
-                                                                (rx:lookbehind-num-n
-                                                                 rx_1)
-                                                                next-m_0)))))
-                                                       (if (rx:unicode-categories?
-                                                            rx_1)
-                                                         (unicode-categories-matcher
-                                                          (rx:unicode-categories-symlist
-                                                           rx_1)
-                                                          (rx:unicode-categories-match?
-                                                           rx_1)
-                                                          next-m_0)
-                                                         (if (eq?
-                                                              rx_1
-                                                              'unicode-grapheme)
-                                                           (unicode-grapheme-matcher
-                                                            next-m_0)
-                                                           (error
-                                                            'compile/bt
-                                                            "internal error: unrecognized ~s"
-                                                            rx_1)))))))))))))))))))))))))))))
-      (compile_0 rx_0 done-m)))))
+                                                          (if (rx:conditional?
+                                                               rx_0)
+                                                            (let ((tst_0
+                                                                   (rx:conditional-tst
+                                                                    rx_0)))
+                                                              (let ((m1_0
+                                                                     (compile_0
+                                                                      (rx:conditional-rx_2590
+                                                                       rx_0)
+                                                                      next-m_0)))
+                                                                (let ((m2_0
+                                                                       (compile_0
+                                                                        (rx:conditional-rx_3084
+                                                                         rx_0)
+                                                                        next-m_0)))
+                                                                  (if (rx:reference?
+                                                                       tst_0)
+                                                                    (let ((n_0
+                                                                           (sub1
+                                                                            (rx:reference-n
+                                                                             tst_0))))
+                                                                      (conditional/reference-matcher
+                                                                       n_0
+                                                                       m1_0
+                                                                       m2_0))
+                                                                    (let ((app_0
+                                                                           (compile_0
+                                                                            tst_0
+                                                                            done-m)))
+                                                                      (conditional/look-matcher
+                                                                       app_0
+                                                                       m1_0
+                                                                       m2_0
+                                                                       (rx:conditional-n-start
+                                                                        rx_0)
+                                                                       (rx:conditional-num-n
+                                                                        rx_0)))))))
+                                                            (if (rx:lookahead?
+                                                                 rx_0)
+                                                              (let ((app_0
+                                                                     (compile_0
+                                                                      (rx:lookahead-rx
+                                                                       rx_0)
+                                                                      done-m)))
+                                                                (let ((app_1
+                                                                       (rx:lookahead-n-start
+                                                                        rx_0)))
+                                                                  (lookahead-matcher
+                                                                   (rx:lookahead-match?
+                                                                    rx_0)
+                                                                   app_0
+                                                                   app_1
+                                                                   (rx:lookahead-num-n
+                                                                    rx_0)
+                                                                   next-m_0)))
+                                                              (if (rx:lookbehind?
+                                                                   rx_0)
+                                                                (let ((app_0
+                                                                       (rx:lookbehind-lb-min
+                                                                        rx_0)))
+                                                                  (let ((app_1
+                                                                         (rx:lookbehind-lb-max
+                                                                          rx_0)))
+                                                                    (let ((app_2
+                                                                           (compile_0
+                                                                            (rx:lookbehind-rx
+                                                                             rx_0)
+                                                                            limit-m)))
+                                                                      (let ((app_3
+                                                                             (rx:lookbehind-n-start
+                                                                              rx_0)))
+                                                                        (lookbehind-matcher
+                                                                         (rx:lookbehind-match?
+                                                                          rx_0)
+                                                                         app_0
+                                                                         app_1
+                                                                         app_2
+                                                                         app_3
+                                                                         (rx:lookbehind-num-n
+                                                                          rx_0)
+                                                                         next-m_0)))))
+                                                                (if (rx:unicode-categories?
+                                                                     rx_0)
+                                                                  (unicode-categories-matcher
+                                                                   (rx:unicode-categories-symlist
+                                                                    rx_0)
+                                                                   (rx:unicode-categories-match?
+                                                                    rx_0)
+                                                                   next-m_0)
+                                                                  (if (eq?
+                                                                       rx_0
+                                                                       'unicode-grapheme)
+                                                                    (unicode-grapheme-matcher
+                                                                     next-m_0)
+                                                                    (error
+                                                                     'compile/bt
+                                                                     "internal error: unrecognized ~s"
+                                                                     rx_0)))))))))))))))))))))))))))))
+               (compile_0 rx2_0 final-m_0)))))))
+    (|#%name|
+     compile
+     (case-lambda
+      ((rx_0) (compile_0 rx_0 unsafe-undefined))
+      ((rx_0 final-m1_0) (compile_0 rx_0 final-m1_0))))))
 (define compile*/maybe
   (lambda (rx_0 min_0 max_0)
     (if (exact-integer? rx_0)
@@ -6005,10 +6032,10 @@
           (if (rx:range? rx_0)
             (range-matcher* (compile-range (rx:range-range rx_0)) max_0)
             #f))))))
-(define finish_1953
+(define finish_2962
   (make-struct-type-install-properties
    '(regexp)
-   10
+   11
    0
    #f
    (list
@@ -6042,13 +6069,13 @@
    (|#%nongenerative-uid| regexp)
    #f
    #f
-   '(10 . 0)
+   '(11 . 1024)
    'make-struct-type
-   (finish_1953 'proc)
-   (finish_1953 'arity)
+   (finish_2962 'proc)
+   (finish_2962 'arity)
    #f
    |#%system-inspector|))
-(define effect_2726 (finish_1953 struct:rx:regexp))
+(define effect_2726 (finish_2962 struct:rx:regexp))
 (define rx:regexp1.1
   (|#%name|
    rx:regexp
@@ -6075,6 +6102,14 @@
   (|#%name| regexp-must-string (record-accessor struct:rx:regexp 8)))
 (define rx:regexp-start-range
   (|#%name| regexp-start-range (record-accessor struct:rx:regexp 9)))
+(define rx:regexp-nonempty-matcher-or-thunk
+  (|#%name|
+   regexp-nonempty-matcher-or-thunk
+   (record-accessor struct:rx:regexp 10)))
+(define set-rx:regexp-nonempty-matcher-or-thunk!
+  (|#%name|
+   set-regexp-nonempty-matcher-or-thunk!
+   (record-mutator struct:rx:regexp 10)))
 (define make-regexp
   (lambda (who_0 orig-p_0 px?_0 as-bytes?_0 handler_0)
     (call-with-continuation-prompt
@@ -6101,12 +6136,22 @@
                        max-lookbehind_0
                        app_0
                        app_1
-                       (get-start-range rx_0)))))))))))
+                       (get-start-range rx_0)
+                       (lambda () (1/compile rx_0 nonempty-done-m))))))))))))
      regexp-error-tag
      (lambda (str_0)
        (if handler_0
          (|#%app| handler_0 str_0)
          (raise-arguments-error who_0 str_0 "pattern" orig-p_0))))))
+(define rx:regexp-nonempty-matcher
+  (lambda (rx_0)
+    (let ((m_0 (rx:regexp-nonempty-matcher-or-thunk rx_0)))
+      (if (procedure-arity-includes? m_0 0)
+        (let ((new-m_0 (|#%app| m_0)))
+          (begin
+            (set-rx:regexp-nonempty-matcher-or-thunk! rx_0 new-m_0)
+            new-m_0))
+        m_0))))
 (define 1/regexp?
   (|#%name|
    regexp?
@@ -6507,93 +6552,144 @@
        me-pos_0
        start-pos32_0)))))
 (define interp
-  (lambda (m_0 s_0 pos_0 start_0 limit/end_0 state_0)
-    (|#%app| m_0 s_0 pos_0 start_0 limit/end_0 limit/end_0 state_0 null)))
+  (let ((interp_0
+         (|#%name|
+          interp
+          (lambda (m2_0 s3_0 pos4_0 start5_0 limit/end6_0 state7_0 stack1_0)
+            (|#%app|
+             m2_0
+             s3_0
+             pos4_0
+             start5_0
+             limit/end6_0
+             limit/end6_0
+             state7_0
+             stack1_0)))))
+    (case-lambda
+     ((m_0 s_0 pos_0 start_0 limit/end_0 state_0)
+      (interp_0 m_0 s_0 pos_0 start_0 limit/end_0 state_0 null))
+     ((m_0 s_0 pos_0 start_0 limit/end_0 state_0 stack1_0)
+      (interp_0 m_0 s_0 pos_0 start_0 limit/end_0 state_0 stack1_0)))))
 (define search-match
-  (lambda (rx_0 in_0 pos_0 start-pos_0 end-pos_0 state_0)
-    (let ((must-string_0 (rx:regexp-must-string rx_0)))
-      (if (not (check-must-string must-string_0 in_0 pos_0 end-pos_0))
-        (values #f #f)
-        (let ((matcher_0 (rx:regexp-matcher rx_0)))
-          (let ((anchored?_0 (rx:regexp-anchored? rx_0)))
-            (let ((start-range_0 (rx:regexp-start-range rx_0)))
-              (let ((increment-by-byte?_0 (rx:regexp-bytes? rx_0)))
-                (let ((next_0
-                       (|#%name|
-                        next
-                        (lambda (pos_1)
-                          (if increment-by-byte?_0
-                            (add1 pos_1)
-                            (if (bytes? in_0)
-                              (let ((or-part_0
-                                     (bytes-utf-8-index
-                                      in_0
-                                      1
-                                      '#\x3f
-                                      pos_1
-                                      end-pos_0)))
-                                (if or-part_0 or-part_0 end-pos_0))
-                              (lazy-bytes-utf-8-next
-                               in_0
-                               pos_1
-                               end-pos_0)))))))
-                  (letrec*
-                   ((loop_0
-                     (|#%name|
-                      loop
-                      (lambda (pos_1)
-                        (if (if anchored?_0 (not (= pos_1 start-pos_0)) #f)
-                          (values #f #f)
-                          (if (if start-range_0
-                                (if (bytes? in_0)
-                                  (= pos_1 end-pos_0)
-                                  (not
-                                   (lazy-bytes-before-end?
-                                    in_0
-                                    pos_1
-                                    end-pos_0)))
-                                #f)
-                            (values #f #f)
-                            (if (if start-range_0
-                                  (not
-                                   (check-start-range
-                                    start-range_0
-                                    in_0
-                                    pos_1
-                                    end-pos_0))
-                                  #f)
-                              (loop_0 (next_0 pos_1))
-                              (let ((pos2_0
-                                     (|#%app|
-                                      matcher_0
-                                      in_0
-                                      pos_1
-                                      start-pos_0
-                                      end-pos_0
-                                      end-pos_0
-                                      state_0
-                                      null)))
-                                (if pos2_0
-                                  (values pos_1 pos2_0)
-                                  (if start-range_0
-                                    (loop_0 (next_0 pos_1))
-                                    (if (if (bytes? in_0)
-                                          (< pos_1 end-pos_0)
-                                          (lazy-bytes-before-end?
-                                           in_0
-                                           pos_1
-                                           end-pos_0))
-                                      (let ((pos2_1 (next_0 pos_1)))
-                                        (begin
-                                          (if (bytes? in_0)
-                                            (void)
-                                            (lazy-bytes-advance!
-                                             in_0
-                                             pos2_1
-                                             #f))
-                                          (loop_0 pos2_1)))
-                                      (values #f #f))))))))))))
-                   (loop_0 pos_0)))))))))))
+  (let ((search-match_0
+         (|#%name|
+          search-match
+          (lambda (rx2_0
+                   in3_0
+                   pos4_0
+                   start-pos5_0
+                   end-pos6_0
+                   state7_0
+                   nonempty?1_0)
+            (let ((must-string_0 (rx:regexp-must-string rx2_0)))
+              (if (not
+                   (check-must-string must-string_0 in3_0 pos4_0 end-pos6_0))
+                (values #f #f)
+                (let ((matcher_0 (rx:regexp-matcher rx2_0)))
+                  (let ((anchored?_0 (rx:regexp-anchored? rx2_0)))
+                    (let ((start-range_0 (rx:regexp-start-range rx2_0)))
+                      (let ((increment-by-byte?_0 (rx:regexp-bytes? rx2_0)))
+                        (let ((next_0
+                               (|#%name|
+                                next
+                                (lambda (pos_0)
+                                  (if increment-by-byte?_0
+                                    (add1 pos_0)
+                                    (if (bytes? in3_0)
+                                      (let ((or-part_0
+                                             (bytes-utf-8-index
+                                              in3_0
+                                              1
+                                              '#\x3f
+                                              pos_0
+                                              end-pos6_0)))
+                                        (if or-part_0 or-part_0 end-pos6_0))
+                                      (lazy-bytes-utf-8-next
+                                       in3_0
+                                       pos_0
+                                       end-pos6_0)))))))
+                          (let ((nonempty-pos_0 (if nonempty?1_0 pos4_0 #f)))
+                            (letrec*
+                             ((loop_0
+                               (|#%name|
+                                loop
+                                (lambda (pos_0)
+                                  (if (if anchored?_0
+                                        (not (= pos_0 start-pos5_0))
+                                        #f)
+                                    (values #f #f)
+                                    (if (if start-range_0
+                                          (if (bytes? in3_0)
+                                            (= pos_0 end-pos6_0)
+                                            (not
+                                             (lazy-bytes-before-end?
+                                              in3_0
+                                              pos_0
+                                              end-pos6_0)))
+                                          #f)
+                                      (values #f #f)
+                                      (if (if start-range_0
+                                            (not
+                                             (check-start-range
+                                              start-range_0
+                                              in3_0
+                                              pos_0
+                                              end-pos6_0))
+                                            #f)
+                                        (loop_0 (next_0 pos_0))
+                                        (let ((pos2_0
+                                               (if (eqv? pos_0 nonempty-pos_0)
+                                                 (let ((app_0
+                                                        (rx:regexp-nonempty-matcher
+                                                         rx2_0)))
+                                                   (interp
+                                                    app_0
+                                                    in3_0
+                                                    pos_0
+                                                    start-pos5_0
+                                                    end-pos6_0
+                                                    state7_0
+                                                    (list pos_0)))
+                                                 (interp
+                                                  matcher_0
+                                                  in3_0
+                                                  pos_0
+                                                  start-pos5_0
+                                                  end-pos6_0
+                                                  state7_0))))
+                                          (if pos2_0
+                                            (values pos_0 pos2_0)
+                                            (if start-range_0
+                                              (loop_0 (next_0 pos_0))
+                                              (if (if (bytes? in3_0)
+                                                    (< pos_0 end-pos6_0)
+                                                    (lazy-bytes-before-end?
+                                                     in3_0
+                                                     pos_0
+                                                     end-pos6_0))
+                                                (let ((pos2_1 (next_0 pos_0)))
+                                                  (begin
+                                                    (if (bytes? in3_0)
+                                                      (void)
+                                                      (lazy-bytes-advance!
+                                                       in3_0
+                                                       pos2_1
+                                                       #f))
+                                                    (loop_0 pos2_1)))
+                                                (values #f #f))))))))))))
+                             (loop_0 pos4_0))))))))))))))
+    (case-lambda
+     ((rx_0 in_0 pos_0 start-pos_0 end-pos_0 state_0)
+      (search-match_0 rx_0 in_0 pos_0 start-pos_0 end-pos_0 state_0 #f))
+     ((rx_0 in_0 pos_0 start-pos_0 end-pos_0 state_0 nonempty?1_0)
+      (search-match_0
+       rx_0
+       in_0
+       pos_0
+       start-pos_0
+       end-pos_0
+       state_0
+       nonempty?1_0)))))
 (define check-must-string
   (lambda (must-string_0 in_0 pos_0 end-pos_0)
     (if (not must-string_0)
@@ -7018,131 +7114,132 @@
 (define drive-regexp-match.1
   (|#%name|
    drive-regexp-match
-   (lambda (end-bytes-count9_0
-            end-bytes?8_0
-            immediate-only?6_0
-            in-path-ok?4_0
-            in-port-ok?3_0
-            mode2_0
-            peek?5_0
-            progress-evt7_0
+   (lambda (end-bytes-count10_0
+            end-bytes?9_0
+            immediate-only?7_0
+            in-path-ok?5_0
+            in-port-ok?4_0
+            mode3_0
+            nonempty-at-search?2_0
+            peek?6_0
+            progress-evt8_0
             search-offset1_0
-            who19_0
-            orig-rx20_0
-            orig-in21_0
-            orig-start-offset22_0
-            orig-end-offset23_0
-            out24_0
-            prefix25_0)
+            who21_0
+            orig-rx22_0
+            orig-in23_0
+            orig-start-offset24_0
+            orig-end-offset25_0
+            out26_0
+            prefix27_0)
      (let ((search-offset_0
             (if (eq? search-offset1_0 unsafe-undefined)
-              orig-start-offset22_0
+              orig-start-offset24_0
               search-offset1_0)))
        (let ((rx_0
-              (if (rx:regexp? orig-rx20_0)
-                orig-rx20_0
-                (if (string? orig-rx20_0)
-                  (make-regexp who19_0 orig-rx20_0 #f #f #f)
-                  (if (bytes? orig-rx20_0)
-                    (make-regexp who19_0 orig-rx20_0 #f #t #f)
+              (if (rx:regexp? orig-rx22_0)
+                orig-rx22_0
+                (if (string? orig-rx22_0)
+                  (make-regexp who21_0 orig-rx22_0 #f #f #f)
+                  (if (bytes? orig-rx22_0)
+                    (make-regexp who21_0 orig-rx22_0 #f #t #f)
                     (raise-argument-error
-                     who19_0
+                     who21_0
                      "(or/c regexp? byte-regexp? string? bytes?)"
-                     orig-rx20_0))))))
+                     orig-rx22_0))))))
          (let ((in_0
-                (if (if in-path-ok?4_0 (path? orig-in21_0) #f)
+                (if (if in-path-ok?5_0 (path? orig-in23_0) #f)
                   (if (rx:regexp-bytes? rx_0)
-                    (path->bytes orig-in21_0)
-                    (path->string orig-in21_0))
-                  orig-in21_0)))
+                    (path->bytes orig-in23_0)
+                    (path->string orig-in23_0))
+                  orig-in23_0)))
            (begin
-             (if (let ((or-part_0 (if (bytes? in_0) (not peek?5_0) #f)))
+             (if (let ((or-part_0 (if (bytes? in_0) (not peek?6_0) #f)))
                    (if or-part_0
                      or-part_0
-                     (let ((or-part_1 (if (string? in_0) (not peek?5_0) #f)))
+                     (let ((or-part_1 (if (string? in_0) (not peek?6_0) #f)))
                        (if or-part_1
                          or-part_1
-                         (if in-port-ok?3_0 (input-port? in_0) #f)))))
+                         (if in-port-ok?4_0 (input-port? in_0) #f)))))
                (void)
                (raise-argument-error
-                who19_0
-                (if peek?5_0
+                who21_0
+                (if peek?6_0
                   "input-port?"
-                  (if in-port-ok?3_0
+                  (if in-port-ok?4_0
                     "(or/c string? bytes? path? input-port?)"
-                    (if in-path-ok?4_0
+                    (if in-path-ok?5_0
                       "(or/c string? bytes? path?)"
                       "(or/c string? bytes?)")))
-                orig-in21_0))
+                orig-in23_0))
              (let ((start-offset_0
-                    (if orig-start-offset22_0
+                    (if orig-start-offset24_0
                       (begin
-                        (if (exact-nonnegative-integer? orig-start-offset22_0)
+                        (if (exact-nonnegative-integer? orig-start-offset24_0)
                           (void)
                           (raise-argument-error
-                           who19_0
+                           who21_0
                            "exact-nonnegative-integer?"
-                           orig-start-offset22_0))
+                           orig-start-offset24_0))
                         (check-range
-                         who19_0
+                         who21_0
                          "starting index"
                          in_0
-                         orig-start-offset22_0
+                         orig-start-offset24_0
                          0)
-                        orig-start-offset22_0)
+                        orig-start-offset24_0)
                       0)))
                (let ((end-offset_0
-                      (if orig-end-offset23_0
+                      (if orig-end-offset25_0
                         (begin
-                          (if (exact-nonnegative-integer? orig-end-offset23_0)
+                          (if (exact-nonnegative-integer? orig-end-offset25_0)
                             (void)
                             (raise-argument-error
-                             who19_0
+                             who21_0
                              "(or/c exact-nonnegative-integer? #f)"
-                             orig-end-offset23_0))
+                             orig-end-offset25_0))
                           (check-range
-                           who19_0
+                           who21_0
                            "ending index"
                            in_0
-                           orig-end-offset23_0
+                           orig-end-offset25_0
                            start-offset_0)
-                          orig-end-offset23_0)
+                          orig-end-offset25_0)
                         (if (bytes? in_0)
                           (unsafe-bytes-length in_0)
                           (if (string? in_0) (string-length in_0) 'eof)))))
                  (begin
-                   (if (let ((or-part_0 (not out24_0)))
-                         (if or-part_0 or-part_0 (output-port? out24_0)))
+                   (if (let ((or-part_0 (not out26_0)))
+                         (if or-part_0 or-part_0 (output-port? out26_0)))
                      (void)
                      (raise-argument-error
-                      who19_0
+                      who21_0
                       "(or/c output-port? #f)"
-                      out24_0))
+                      out26_0))
                    (begin
-                     (if (let ((or-part_0 (not progress-evt7_0)))
+                     (if (let ((or-part_0 (not progress-evt8_0)))
                            (if or-part_0
                              or-part_0
-                             (progress-evt? progress-evt7_0)))
+                             (progress-evt? progress-evt8_0)))
                        (void)
                        (raise-argument-error
-                        who19_0
+                        who21_0
                         "(or/c progress-evt? #f)"
-                        progress-evt7_0))
+                        progress-evt8_0))
                      (begin
-                       (if (bytes? prefix25_0)
+                       (if (bytes? prefix27_0)
                          (void)
-                         (raise-argument-error who19_0 "bytes?" prefix25_0))
+                         (raise-argument-error who21_0 "bytes?" prefix27_0))
                        (begin
-                         (if end-bytes?8_0
-                           (if (exact-nonnegative-integer? end-bytes-count9_0)
+                         (if end-bytes?9_0
+                           (if (exact-nonnegative-integer? end-bytes-count10_0)
                              (void)
                              (raise-argument-error
-                              who19_0
+                              who21_0
                               "exact-nonnegative-integer?"
-                              end-bytes-count9_0))
+                              end-bytes-count10_0))
                            (void))
                          (let ((state_0
-                                (if (let ((or-part_0 (not (eq? mode2_0 '?))))
+                                (if (let ((or-part_0 (not (eq? mode3_0 '?))))
                                       (if or-part_0
                                         or-part_0
                                         (rx:regexp-references? rx_0)))
@@ -7152,7 +7249,7 @@
                                       #f))
                                   #f)))
                            (if (if (bytes? in_0)
-                                 (if (not out24_0) (equal? #vu8() prefix25_0) #f)
+                                 (if (not out26_0) (equal? #vu8() prefix27_0) #f)
                                  #f)
                              (call-with-values
                               (lambda ()
@@ -7162,21 +7259,22 @@
                                  search-offset_0
                                  start-offset_0
                                  end-offset_0
-                                 state_0))
+                                 state_0
+                                 nonempty-at-search?2_0))
                               (lambda (ms-pos_0 me-pos_0)
                                 (begin
-                                  (if out24_0
+                                  (if out26_0
                                     (write-bytes
                                      in_0
-                                     out24_0
+                                     out26_0
                                      0
                                      (if ms-pos_0 ms-pos_0 end-offset_0))
                                     (void))
-                                  (let ((tmp_0 (if ms-pos_0 mode2_0 #f)))
+                                  (let ((tmp_0 (if ms-pos_0 mode3_0 #f)))
                                     (if (eq? tmp_0 #f)
                                       (add-end-bytes
                                        #f
-                                       end-bytes-count9_0
+                                       end-bytes-count10_0
                                        #f
                                        #f)
                                       (if (eq? tmp_0 '?)
@@ -7190,7 +7288,7 @@
                                                   state_0)))
                                             (add-end-bytes
                                              positions_0
-                                             end-bytes-count9_0
+                                             end-bytes-count10_0
                                              in_0
                                              me-pos_0
                                              start-offset_0))
@@ -7204,14 +7302,14 @@
                                                     state_0)))
                                               (add-end-bytes
                                                bytess_0
-                                               end-bytes-count9_0
+                                               end-bytes-count10_0
                                                in_0
                                                me-pos_0
                                                start-offset_0))
                                             (void)))))))))
                              (if (if (string? in_0)
-                                   (if (not out24_0)
-                                     (if (equal? #vu8() prefix25_0)
+                                   (if (not out26_0)
+                                     (if (equal? #vu8() prefix27_0)
                                        (< (- end-offset_0 start-offset_0) 64)
                                        #f)
                                      #f)
@@ -7239,30 +7337,31 @@
                                          search-pos_0
                                          0
                                          end-pos_0
-                                         state_0))
+                                         state_0
+                                         nonempty-at-search?2_0))
                                       (lambda (ms-pos_0 me-pos_0)
                                         (begin
-                                          (if out24_0
+                                          (if out26_0
                                             (begin
                                               (write-string
                                                in_0
-                                               out24_0
+                                               out26_0
                                                0
                                                start-offset_0)
                                               (write-bytes
                                                bstr-in_0
-                                               out24_0
+                                               out26_0
                                                0
                                                (if ms-pos_0
                                                  ms-pos_0
                                                  end-pos_0)))
                                             (void))
                                           (let ((tmp_0
-                                                 (if ms-pos_0 mode2_0 #f)))
+                                                 (if ms-pos_0 mode3_0 #f)))
                                             (if (eq? tmp_0 #f)
                                               (add-end-bytes
                                                #f
-                                               end-bytes-count9_0
+                                               end-bytes-count10_0
                                                #f
                                                #f)
                                               (if (eq? tmp_0 '?)
@@ -7291,7 +7390,7 @@
                                                             state_0))))
                                                     (add-end-bytes
                                                      positions_0
-                                                     end-bytes-count9_0
+                                                     end-bytes-count10_0
                                                      bstr-in_0
                                                      me-pos_0))
                                                   (if (eq? tmp_0 'strings)
@@ -7312,12 +7411,12 @@
                                                               state_0))))
                                                       (add-end-bytes
                                                        bytes/strings_0
-                                                       end-bytes-count9_0
+                                                       end-bytes-count10_0
                                                        bstr-in_0
                                                        me-pos_0))
                                                     (void))))))))))))
                                (let ((prefix-len_0
-                                      (unsafe-bytes-length prefix25_0)))
+                                      (unsafe-bytes-length prefix27_0)))
                                  (let ((search-pos_0
                                         (if (= start-offset_0 search-offset_0)
                                           prefix-len_0
@@ -7347,7 +7446,7 @@
                                             (if (if (input-port? in_0)
                                                   (positive? start-offset_0)
                                                   #f)
-                                              (if peek?5_0
+                                              (if peek?6_0
                                                 (not
                                                  (eof-object?
                                                   (peek-byte
@@ -7359,14 +7458,14 @@
                                                  start-offset_0))
                                               #t)))
                                        (let ((skip-amt_0
-                                              (if peek?5_0 start-offset_0 0)))
+                                              (if peek?6_0 start-offset_0 0)))
                                          (let ((lb-in_0
                                                 (let ((max-lookbehind_0
                                                        (max
                                                         (rx:regexp-max-lookbehind
                                                          rx_0)
-                                                        (if end-bytes-count9_0
-                                                          end-bytes-count9_0
+                                                        (if end-bytes-count10_0
+                                                          end-bytes-count10_0
                                                           0))))
                                                   (let ((max-peek_0
                                                          (if (input-port? in_0)
@@ -7385,17 +7484,17 @@
                                                            skip-amt_0))
                                                       (let ((len_0
                                                              (unsafe-bytes-length
-                                                              prefix25_0)))
+                                                              prefix27_0)))
                                                         (lazy-bytes1.1
-                                                         prefix25_0
+                                                         prefix27_0
                                                          len_0
                                                          port-in_0
                                                          skip-amt_1
                                                          len_0
-                                                         peek?5_0
-                                                         immediate-only?6_0
-                                                         progress-evt7_0
-                                                         out24_0
+                                                         peek?6_0
+                                                         immediate-only?7_0
+                                                         progress-evt8_0
+                                                         out26_0
                                                          max-lookbehind_1
                                                          #f
                                                          0
@@ -7423,17 +7522,18 @@
                                                    search-pos_0
                                                    0
                                                    end-pos_0
-                                                   state_0)
+                                                   state_0
+                                                   nonempty-at-search?2_0)
                                                   (values #f #f)))
                                               (lambda (ms-pos_0 me-pos_0)
                                                 (let ((write/consume-skipped_0
                                                        (|#%name|
                                                         write/consume-skipped
                                                         (lambda ()
-                                                          (if (not peek?5_0)
+                                                          (if (not peek?6_0)
                                                             (if ms-pos_0
                                                               (begin
-                                                                (if out24_0
+                                                                (if out26_0
                                                                   (lazy-bytes-advance!
                                                                    lb-in_0
                                                                    ms-pos_0
@@ -7451,17 +7551,17 @@
                                                               (if (eq?
                                                                    end-pos_0
                                                                    'eof)
-                                                                (if (if out24_0
-                                                                      out24_0
+                                                                (if (if out26_0
+                                                                      out26_0
                                                                       (input-port?
                                                                        in_0))
                                                                   (copy-port-bytes
                                                                    port-in_0
-                                                                   out24_0
+                                                                   out26_0
                                                                    #f)
                                                                   (void))
                                                                 (begin
-                                                                  (if out24_0
+                                                                  (if out26_0
                                                                     (lazy-bytes-advance!
                                                                      lb-in_0
                                                                      end-pos_0
@@ -7483,13 +7583,13 @@
                                                              (if (not
                                                                   (lazy-bytes-failed?
                                                                    lb-in_0))
-                                                               mode2_0
+                                                               mode3_0
                                                                #f)
                                                              #f)))
                                                       (if (eq? tmp_0 #f)
                                                         (add-end-bytes
                                                          #f
-                                                         end-bytes-count9_0
+                                                         end-bytes-count10_0
                                                          #f
                                                          #f)
                                                         (if (eq? tmp_0 '?)
@@ -7528,27 +7628,27 @@
                                                                          (let ((delta_0
                                                                                 (lazy-bytes-discarded-count
                                                                                  lb-in_0)))
-                                                                           (let ((temp59_0
+                                                                           (let ((temp61_0
                                                                                   (-
                                                                                    ms-pos_0
                                                                                    delta_0)))
-                                                                             (let ((temp61_0
+                                                                             (let ((temp63_0
                                                                                     (+
                                                                                      ms-str-pos_0
                                                                                      start-offset_0)))
-                                                                               (let ((temp59_1
-                                                                                      temp59_0))
+                                                                               (let ((temp61_1
+                                                                                      temp61_0))
                                                                                  (byte-positions->string-positions.1
                                                                                   delta_0
-                                                                                  temp61_0
-                                                                                  temp59_1
+                                                                                  temp63_0
+                                                                                  temp61_1
                                                                                   bstr_0
                                                                                   ms-pos_0
                                                                                   me-pos_0
                                                                                   state_0)))))))))
                                                                 (add-end-bytes
                                                                  positions_0
-                                                                 end-bytes-count9_0
+                                                                 end-bytes-count10_0
                                                                  bstr_0
                                                                  (-
                                                                   me-pos_0
@@ -7586,7 +7686,7 @@
                                                                             state_0))))
                                                                     (add-end-bytes
                                                                      bytes/strings_0
-                                                                     end-bytes-count9_0
+                                                                     end-bytes-count10_0
                                                                      bstr_0
                                                                      (-
                                                                       me-pos_0
@@ -7742,7 +7842,7 @@
                      ((loop_0
                        (|#%name|
                         loop
-                        (lambda (search-pos_0 get-list?_0)
+                        (lambda (search-pos_0 get-list?_0 nonempty?_0)
                           (let ((use-prefix_0
                                  (if (< search-pos_0 need-lookbehind_0)
                                    prefix_0
@@ -7761,6 +7861,7 @@
                                       #f
                                       #f
                                       'positions
+                                      nonempty?_0
                                       #f
                                       #f
                                       search-pos_0
@@ -7781,15 +7882,8 @@
                                                    end_0
                                                    (chytes-length in_0))
                                                 null
-                                                (let ((app_0
-                                                       (subchytes
-                                                        in_0
-                                                        end_0
-                                                        (add1 end_0))))
-                                                  (cons
-                                                   app_0
-                                                   (loop_0 (add1 end_0) #t))))
-                                              (loop_0 end_0 #t)))))))
+                                                (loop_0 end_0 #t #t))
+                                              (loop_0 end_0 #t #f)))))))
                                   (if (not poss_0)
                                     (let ((result_0
                                            (if (zero? search-pos_0)
@@ -7825,7 +7919,7 @@
                                            (subchytes
                                             in_0
                                             (cdar poss_0)))))))))))))))
-                     (loop_0 0 #f))))))))))))
+                     (loop_0 0 #f #f))))))))))))
 (define replacements
   (lambda (who_0 in_0 poss_0 insert_0 prefix_0)
     (if (procedure? insert_0)
@@ -8159,6 +8253,7 @@
                    '?
                    #f
                    #f
+                   #f
                    unsafe-undefined
                    'regexp-match?
                    rx13_0
@@ -8225,6 +8320,7 @@
                    #t
                    #t
                    'positions
+                   #f
                    #f
                    #f
                    unsafe-undefined
@@ -8314,6 +8410,7 @@
                    'strings
                    #f
                    #f
+                   #f
                    unsafe-undefined
                    'regexp-match
                    rx25_0
@@ -8362,6 +8459,7 @@
                #t
                #t
                'positions
+               #f
                #f
                #f
                unsafe-undefined
@@ -8446,6 +8544,7 @@
                'strings
                #f
                #f
+               #f
                unsafe-undefined
                'regexp-match/end
                rx39_0
@@ -8517,6 +8616,7 @@
                #t
                #t
                'strings
+               #f
                #t
                progress-evt43_0
                unsafe-undefined
@@ -8584,6 +8684,7 @@
                #t
                #t
                'strings
+               #f
                #t
                progress-evt49_0
                unsafe-undefined
@@ -8652,6 +8753,7 @@
                #t
                #t
                'positions
+               #f
                #t
                progress-evt55_0
                unsafe-undefined
@@ -8721,6 +8823,7 @@
                #t
                #t
                'positions
+               #f
                #t
                progress-evt61_0
                unsafe-undefined
@@ -8815,6 +8918,7 @@
                #t
                #t
                'positions
+               #f
                #t
                progress-evt68_0
                unsafe-undefined
@@ -8890,6 +8994,7 @@
                #t
                #t
                'positions
+               #f
                #t
                progress-evt74_0
                unsafe-undefined

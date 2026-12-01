@@ -2288,6 +2288,41 @@
 (test '("" "λ" "λ" "") regexp-split #px"(?<!x)" "λλ")
 (test "-λ-λ-" regexp-replace* #px"(?<!x)" "λλ" "-")
 
+;; ----------------------------------------
+;; `regexp-replace*` must consider a non-empty match that starts
+;; right after an empty match, consistent with `regexp-match*`
+
+(test "<><x><>" regexp-replace* #rx"x??" "x" "<\\0>")
+(test "<><x><>" regexp-replace* #rx"x??" "x" "<\\0>" 0)
+(test "<><x><>" regexp-replace* #rx"x??" "x" "<\\0>" 0 1)
+(test "a<><x><>" regexp-replace* #rx"x??" "ax" "<\\0>" 1)
+(test "<><:><>" regexp-replace* #rx" ?|:" ":" "<\\0>")
+(test #">>>" regexp-replace* #rx#"x??" #"x" #">")
+(test "<><x><>" regexp-replace* #rx"x??" "x" (lambda (m) (string-append "<" m ">")))
+(test "<><ω><><ω><>" regexp-replace* #px"\\B|ω" "ωω" "<\\0>")
+(test "-b--c-" regexp-replace* #rx"a*" "baac" "-")
+(test "<><a><><a>" regexp-replace* #rx"(?=a)|a" "aa" "<\\0>")
+(test "[]a[][x][]" regexp-replace* #rx"(x)??" "ax" "[\\1]")
+(test "<><a><a>" regexp-replace* #rx"^|a" "aa" "<\\0>")
+(test "<x><>" regexp-replace* #rx"(?(?=x)x|)" "x" "<\\0>")
+(test "<>a<x><>a<>" regexp-replace* #rx"(?(?=x)x|)" "axa" "<\\0>")
+(test "" regexp-replace* #rx"x??" (make-string 200 #\x) "")
+(test "-a-λ-b-" regexp-replace* #rx"" "aλb" "-")
+;; Check consistency with `regexp-match*` and the general implementation
+(for ([rx (list #rx"x??" #rx" ?|:" #px"\\B|ω" #rx"a*" #rx"(?=a)|a" #rx"(x)??" #rx"^|a" #rx"(?(?=x)x|)" #rx"")])
+  (for ([s (list "x" ":" "ωω" "baac" "aa" "ax" "xax" "λxλ" "")])
+    (test (let loop ([poss (regexp-match-positions* rx s)] [pos 0])
+            (if (null? poss)
+                (substring s pos)
+                (string-append (substring s pos (caar poss))
+                               "<" (substring s (caar poss) (cdar poss)) ">"
+                               (loop (cdr poss) (cdar poss)))))
+          'replace*-vs-match*
+          (regexp-replace* rx s (lambda (m . _) (string-append "<" m ">"))))
+    (test (regexp-replace* rx (string-append "!" s) "<\\0>" 1)
+          'replace*-primitive-vs-general
+          (string-append "!" (regexp-replace* rx s "<\\0>")))))
+
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (report-errs)

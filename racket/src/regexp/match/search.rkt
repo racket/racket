@@ -9,9 +9,10 @@
 
 ;; ------------------------------------------------------------
 ;; The driver iterates through the input (unless the pattern is
-;; anchored) to find a match
+;; anchored) to find a match; if `nonempty?` is true, then
+;; an empty match is not allowed at the initial `pos`
 
-(define (search-match rx in pos start-pos end-pos state)
+(define (search-match rx in pos start-pos end-pos state [nonempty? #f])
   (define must-string (rx:regexp-must-string rx))
   (cond
    [(not (check-must-string must-string in pos end-pos))
@@ -28,6 +29,7 @@
                               end-pos)]
                          [else
                           (lazy-bytes-utf-8-next in pos end-pos)]))
+    (define nonempty-pos (and nonempty? pos))
     (let loop ([pos pos])
       (cond
        [(and anchored? (not (= pos start-pos)))
@@ -41,7 +43,10 @@
              (not (check-start-range start-range in pos end-pos)))
         (loop (next pos))]
        [else
-        (define pos2 (interp matcher in pos start-pos end-pos state))
+        (define pos2 (if (eqv? pos nonempty-pos)
+                         (interp (rx:regexp-nonempty-matcher rx) in pos start-pos end-pos state
+                                 (list pos))
+                         (interp matcher in pos start-pos end-pos state)))
         (cond
          [pos2 (values pos pos2)]
          [start-range (loop (next pos))]

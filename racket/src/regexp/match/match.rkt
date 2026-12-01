@@ -8,6 +8,7 @@
 ;; See "interp.rkt" for the matcher protocol.
 
 (provide done-m
+         nonempty-done-m
          continue-m
          limit-m
          
@@ -63,6 +64,13 @@
 
 (define done-m (lambda (s pos start limit end state stack)
                  pos))
+;; Used as the final continuation for a matcher that must not
+;; succeed with an empty match. The matcher is called with an initial
+;; stack that holds just the starting position; all pushes onto the
+;; stack are popped by the time the final continuation is reached
+(define nonempty-done-m (lambda (s pos start limit end state stack)
+                          (and (not (eqv? pos (car stack)))
+                               pos)))
 (define continue-m (lambda (s pos start limit end state stack)
                      ((car stack) pos)))
 (define limit-m (lambda (s pos start limit end state stack)

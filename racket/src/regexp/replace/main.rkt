@@ -51,7 +51,7 @@
 
   (define need-lookbehind (rx:regexp-max-lookbehind rx))
 
-  (let loop ([search-pos 0] [get-list? #f])
+  (let loop ([search-pos 0] [get-list? #f] [nonempty? #f])
     (define use-prefix (and (search-pos . < . need-lookbehind) prefix))
     (define in-start (if use-prefix 0 (max 0 (- search-pos need-lookbehind))))
 
@@ -59,6 +59,7 @@
       (drive-regexp-match who rx in in-start #:search-offset search-pos #f #f prefix
                           #:in-port-ok? #f
                           #:in-path-ok? #f
+                          #:nonempty-at-search? nonempty?
                           #:mode 'positions))
 
     (define (recur)
@@ -67,9 +68,10 @@
         [(= (caar poss) end)
          (if (= end (chytes-length in))
              null
-             (cons (subchytes in end (add1 end))
-                   (loop (add1 end) #t)))]
-        [else (loop end #t)]))
+             ;; Try again at the same position, but disallow
+             ;; an empty match there (consistent with `regexp-match*`)
+             (loop end #t #t))]
+        [else (loop end #t #f)]))
     
     (cond
       [(not poss)

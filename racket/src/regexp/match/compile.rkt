@@ -15,8 +15,10 @@
 
 (provide compile)
 
-(define (compile rx)
-  (let compile ([rx rx] [next-m done-m])
+;; The `final-m` argument is `done-m` for a normal matcher, and it can
+;; be `nonempty-done-m` to produce a matcher that rejects an empty match
+(define (compile rx [final-m done-m])
+  (let compile ([rx rx] [next-m final-m])
     (define-syntax-rule (mode-cond
                          #:tail tail
                          #:general general)
