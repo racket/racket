@@ -2441,7 +2441,7 @@ static MZ_INLINE int in_ranges_ci(char *str, rxpos a, int l, int c)
  * Forwards.
  */
 static int regtry(regexp *, char *, int, int, rx_lazy_str_t *, rxpos *, rxpos *, rxpos *, rxpos *, int *, Regwork *rw, rxpos, 
-                  char *, rxpos, rxpos, int);
+                  char *, rxpos, rxpos, int, int);
 static int regtry_port(regexp *, Scheme_Object *, Scheme_Object *, int nonblock,
 		       rxpos *, rxpos *, rxpos *, rxpos *, int *,
 		       char **, rxpos *, rxpos *, rxpos, Scheme_Object*, Scheme_Object*, rxpos, 
@@ -2581,7 +2581,9 @@ regexec(const char *who,
 	char **stringp, int peek, int get_offsets, intptr_t save_prior,
 	Scheme_Object *discard_oport, 
 	Scheme_Object *portstart, Scheme_Object *portend, Scheme_Object **_dropped,
-        char *prefix, rxpos prefix_len, rxpos prefix_offset)
+        char *prefix, rxpos prefix_len, rxpos prefix_offset,
+        /* Used only for (bytes) strings: disallow empty match at stringpos */
+        int nonempty)
 {
   int spos;
   int *counters;
@@ -2760,7 +2762,7 @@ regexec(const char *who,
     } else
       return regtry(prog, string, stringpos, stringlen, lazy_string, startp, maybep, endp, 
                     match_stack, counters, 0, 
-		    stringorigin, prefix, prefix_len, prefix_offset, 0);
+		    stringorigin, prefix, prefix_len, prefix_offset, 0, nonempty);
   }
 
   /* Messy cases:  unanchored match. */
@@ -2838,7 +2840,7 @@ regexec(const char *who,
   } else {
     if (regtry(prog, string, stringpos, stringlen, lazy_string,
 	       startp, maybep, endp, match_stack, counters,
-	       0, stringorigin, prefix, prefix_len, prefix_offset, 1))
+	       0, stringorigin, prefix, prefix_len, prefix_offset, 1, nonempty))
       return 1;
   }
 
@@ -2887,11 +2889,12 @@ regtry(regexp *prog, char *string, int stringpos, int stringlen, rx_lazy_str_t *
        rxpos *startp, rxpos *maybep, rxpos *endp, rxpos *match_stack, int *counters,
        Regwork *rw, rxpos stringorigin, 
        char *prefix, rxpos prefix_len, rxpos prefix_offset,
-       int unanchored)
+       int unanchored, int nonempty)
 /* stringpos: where to start looking;
    stringlen: available bytes, counting from stringpos;
    stringorigin: start of input, after prefix
-   prefix: bytes to appear before the origin to count as input */
+   prefix: bytes to appear before the origin to count as input
+   nonempty: disallow an empty match at the initial stringpos */
 {
   int i;
   Regwork _rw;
@@ -2906,6 +2909,7 @@ regtry(regexp *prog, char *string, int stringpos, int stringlen, rx_lazy_str_t *
   rw->input_start = stringorigin;
   rw->input_min = stringorigin - prefix_len;
   rw->look_end = -1;
+  rw->nonempty_at = (nonempty ? stringpos : -1);
   rw->startp = startp;
   rw->maybep = maybep;
   rw->endp = endp;
@@ -3166,7 +3170,7 @@ regtry_port(regexp *prog, Scheme_Object *port, Scheme_Object *unless_evt, int no
 
   m = regtry(prog, *work_string, skip, (*len) - skip, NULL,
 	     startp, maybep, endp, match_stack, counters,
-	     &rw, origin, prefix, prefix_len, prefix_offset, 0);
+	     &rw, origin, prefix, prefix_len, prefix_offset, 0, 0);
 
   if (read_at_least_one
       && !rw.aborted
@@ -3603,6 +3607,8 @@ regmatch(Regwork *rw, rxpos prog)
       return(1);		/* Success! */
       break;
     case END:
+      if (is == rw->nonempty_at)
+        return 0; /* empty match disallowed here */
       rw->input = is;
       return(1);		/* Success! */
       break;
@@ -3973,10 +3979,14 @@ regmatch(Regwork *rw, rxpos prog)
 	  no = rOPLEN(OPERAND(test));
 	  t = (rw->endp[no] > rw->input_min);
 	} else {
+          /* The test ends with END, too, but `nonempty_at` doesn't apply */
+          rxpos save_nonempty_at = rw->nonempty_at;
 	  rw->input = is;
+          rw->nonempty_at = -1;
           stack_pos = match_push(rw);
 	  t = regmatch(rw, test);
           match_pop(rw, stack_pos, t);
+          rw->nonempty_at = save_nonempty_at;
 	}
 
 	if (t)
@@ -5648,7 +5658,7 @@ static Scheme_Object *gen_compare(char *name, int pos,
 	      iport, unless_evt, nonblock,
 	      &full_s, peek, pos, last_bytes_count, oport, 
 	      startv, endv, &dropped, 
-              prefix, prefix_len, prefix_offset);
+              prefix, prefix_len, prefix_offset, 0);
 
   if (lazy_string) {
     full_s = lazy_string->s;
@@ -5903,19 +5913,6 @@ static char *build_call_name(const char *n)
   return m;
 }
 
-static int initial_char_len(unsigned char *source, intptr_t start, intptr_t end)
-{
-  intptr_t i;
-
-  for (i = start + 1; i <= end; i++) {
-    if (scheme_utf8_decode_count(source, start, i, NULL, 1, 1)) {
-      return i - start;
-    }
-  }
-
-  return 1;
-}
-
 static Scheme_Object *gen_replace(const char *name, int argc, Scheme_Object *argv[], int all)
 {
   Scheme_Object *orig;
@@ -5925,7 +5922,7 @@ static Scheme_Object *gen_replace(const char *name, int argc, Scheme_Object *arg
   int prefix_len = 0, prefix_offset = 0, sourcelen, srcoffset = 0, was_non_byte, destlen;
   char *result_pre = NULL;
   int result_pre_len = 0, result_pre_size = 0;
-  int cannot_match_more = 0;
+  int cannot_match_more = 0, nonempty = 0;
 
   if (SCHEME_TYPE(argv[0]) != scheme_regexp_type
       && !SCHEME_BYTE_STRINGP(argv[0])
@@ -6017,7 +6014,8 @@ static Scheme_Object *gen_replace(const char *name, int argc, Scheme_Object *arg
                   startp, maybep, endp, NULL,
                   NULL, NULL, 0,
                   NULL, 0, 0, 0, NULL, NULL, NULL, NULL, 
-                  prefix, prefix_len, prefix_offset);
+                  prefix, prefix_len, prefix_offset,
+                  nonempty);
 
     if (m) {
       char *insert;
@@ -6138,20 +6136,19 @@ static Scheme_Object *gen_replace(const char *name, int argc, Scheme_Object *arg
 	  return scheme_make_sized_byte_string(result, total, 0);
       } else {
 	intptr_t total;
-        int more;
 
         if (startpd == endpd)  {
-          if (endpd == end) {
-            more = 0;
+          if (endpd == end)
             cannot_match_more = 1;
-          } else if (was_non_byte)
-            more = initial_char_len((unsigned char *)source, startpd, sourcelen);
-          else
-            more = 1;
+          else {
+            /* Try again at the same position, but disallow an
+               empty match there (consistent with `regexp-match*`) */
+            nonempty = 1;
+          }
         } else
-          more = 0;
+          nonempty = 0;
 
-	total = len + (startpd - srcoffset) + more;
+	total = len + (startpd - srcoffset);
         if (!result_pre || (total + result_pre_len > result_pre_size)) {
           char *naya;
           intptr_t new_size = (2 * ((result_pre_len < total) ? total : result_pre_len)) + 1;
@@ -6164,12 +6161,9 @@ static Scheme_Object *gen_replace(const char *name, int argc, Scheme_Object *arg
 	
 	memcpy(result_pre + result_pre_len, source + srcoffset, startpd - srcoffset);
 	memcpy(result_pre + result_pre_len + (startpd - srcoffset), insert, len);
-        if (more) {
-          memcpy(result_pre + result_pre_len + (endpd - srcoffset) + len, source + startpd, more);
-        }
         result_pre_len += total;
 
-	srcoffset = endpd + more;
+	srcoffset = endpd;
       }
     } else if (!result_pre) {
       if (was_non_byte)

@@ -6,10 +6,12 @@
          "../analyze/anchor.rkt"
          "../analyze/must-string.rkt"
          "../analyze/start-range.rkt"
-         "compile.rkt")
+         "compile.rkt"
+         (only-in "match.rkt" nonempty-done-m))
 
 (provide (struct-out rx:regexp)
          make-regexp
+         rx:regexp-nonempty-matcher
          regexp?
          byte-regexp?
          pregexp?
@@ -24,7 +26,8 @@
                    max-lookbehind ; max lookbehnd
                    anchored?    ; starts with `^`?
                    must-string  ; shortcut: a byte string that must appear in a match
-                   start-range) ; shortcut: a range that must match the initial byte
+                   start-range  ; shortcut: a range that must match the initial byte
+                   [nonempty-matcher-or-thunk #:mutable]) ; a matcher that disallows an empty match, or a thunk to create it
         #:authentic
         #:reflection-name 'regexp
         #:property prop:custom-write (lambda (rx port mode)
@@ -56,12 +59,27 @@
      (rx:regexp as-bytes? px? p
                 matcher num-groups references? max-lookbehind
                 (anchored? rx) (get-must-string rx)
-                (get-start-range rx)))
+                (get-start-range rx)
+                ;; Compile nonempty variant on demand:
+                (lambda () (compile rx nonempty-done-m))))
    regexp-error-tag
    (lambda (str)
      (if handler
          (handler str)
          (raise-arguments-error who str "pattern" orig-p)))))
+
+;; Gets a matcher that is like the regexp's main matcher, but
+;; disallows an empty match (at the start position); the matcher
+;; must be called with an initial stack that contains just the starting
+;; position
+(define (rx:regexp-nonempty-matcher rx)
+  (define m (rx:regexp-nonempty-matcher-or-thunk rx))
+  (cond
+    [(procedure-arity-includes? m 0)
+     (define new-m (m))
+     (set-rx:regexp-nonempty-matcher-or-thunk! rx new-m)
+     new-m]
+    [else m]))
 
 (define (regexp? v)
   (and (rx:regexp? v)
