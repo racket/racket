@@ -1,11 +1,13 @@
 #lang racket/base
 (module+ test
-  (require (for-syntax racket/base)
+  (require file/gzip
+           (for-syntax racket/base)
            (prefix-in hc: net/http-client)
            (prefix-in u: net/url)
            racket/list
            racket/match
            racket/port
+           racket/promise
            racket/runtime-path
            racket/system
            racket/tcp
@@ -625,6 +627,45 @@
            (hc:http-conn-sendrecv! c ""))
          (check-equal? status #"HTTP/1.1 200 OK")
          (read-line in)))
+      (gs:kill)))
+
+  (let ()
+    (for ([coding (in-list '(deflate gzip))]
+          [encode (in-list (list deflate (λ (in out) (gzip-through-ports in out #f 0))))])
+      (local-require (prefix-in gs: "http-proxy/generic-server.rkt"))
+      (define data
+        (let ([out (open-output-bytes)])
+          (encode (open-input-bytes (make-bytes 100 65)) out)
+          (get-output-bytes out)))
+      (define-values (gs:port _gs:thread gs:kill)
+        (gs:serve
+         (lambda (in out)
+           (void (read-request in))
+           (fprintf out "HTTP/1.1 200 OK\r\n")
+           (fprintf out "Transfer-Encoding: chunked\r\n")
+           (fprintf out "Content-Encoding: ~a\r\n" coding)
+           (fprintf out "\r\n")
+           (fprintf out "~x\r\n" (bytes-length data))
+           (write-bytes data out)
+           (fprintf out "\r\n")
+           ;; terminating chunk intentionally left out
+           (flush-output out)
+           (sync never-evt))))
+      (define c (hc:http-conn-open "localhost" #:port gs:port))
+      (define-values (status _headers in)
+        (hc:http-conn-sendrecv! c ""))
+      (check-equal? status #"HTTP/1.1 200 OK")
+      (define response-promise
+        (delay/thread
+         (copy-port in (open-output-nowhere))))
+      (sync (system-idle-evt))
+      (hc:http-conn-close! c)
+      (check-exn
+       #rx"input port is closed"
+       (lambda ()
+         (unless (sync/timeout 10 response-promise)
+           (fail-check "timed out waiting for response"))
+         (force response-promise)))
       (gs:kill)))
 
   ;; Test that a RST from a client during body transfer doesn't deadlock.

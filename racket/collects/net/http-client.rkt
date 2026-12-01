@@ -515,8 +515,10 @@
                 (thread-wait decode-t)
                 (when wait-for-close?
                   ;; Wait for an EOF from the raw port before we send an
-                  ;; output on the decoding pipe:
-                  (copy-port raw-response-port (open-output-nowhere)))
+                  ;; output on the decoding pipe. Relay errors thrown
+                  ;; by copy-port to the reader.
+                  (with-handlers ([exn:fail? set-err!])
+                    (copy-port raw-response-port (open-output-nowhere))))
                 (close-output-port out)))
              in)])
       (cond
