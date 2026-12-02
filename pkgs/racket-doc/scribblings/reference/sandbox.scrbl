@@ -581,7 +581,15 @@ be either a security guard, or a function to construct one.  The
 default is a function that restricts the access of the current
 security guard by forbidding all filesystem I/O except for
 specifications in @racket[sandbox-path-permissions], and it uses
-@racket[sandbox-network-guard] for network connections.}
+@racket[sandbox-network-guard] for network connections.
+
+The default guard never allows @racket[make-file-or-directory-link],
+even for a path that has @racket['write] permission, because the guard
+is not told the link's target, and a link under a permitted directory
+could refer to a path outside of it.
+
+@history[#:changed "1.3" @elem{Changed the default guard to refuse
+                               @racket[make-file-or-directory-link].}]}
 
 
 @defparam[sandbox-path-permissions perms

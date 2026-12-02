@@ -219,6 +219,12 @@
    orig-security
    (lambda (what path modes)
      (when path
+       ;; A link is checked only by its own path, not by its target,
+       ;; and `simplify-path*` does not consult the filesystem, so a
+       ;; link under a writable directory would make any path on the
+       ;; system look like it is under that directory.
+       (when (eq? what 'make-file-or-directory-link)
+         (error what "`link' access denied for ~a" path))
        (define spath (parameterize ([current-security-guard orig-security])
                        (simplify-path* path)))
        (define maxperm

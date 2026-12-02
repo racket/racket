@@ -488,6 +488,10 @@
           (copy-file from to))
         (cp ,list-lib ,test-lib)  (cp ,list-zo ,test-zo)
         (cp ,list-lib ,test2-lib) (cp ,list-zo ,test2-zo)
+        ;; a link is never allowed, even with write access to `tmp`, since
+        ;; it could refer to anything outside of `tmp`
+        (make-file-or-directory-link ,test-lib ,(build-path tmp "link"))
+        =err> "`link' access denied"
         ;; bytecode from test-lib is bad, even when we can read/write to it
         (load ,test-zo) =err> "compiled expressions not allowed by code inspector" #;"cannot use unsafe linklet loaded with non-original code inspector"
         ;; bytecode from test2-lib is explicitly allowed
