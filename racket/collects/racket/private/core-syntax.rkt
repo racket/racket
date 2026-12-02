@@ -192,6 +192,9 @@
       (raise-syntax-error-unless (pair? lst) "bad syntax" stx)
       (define-values (len) (length lst))
       (raise-syntax-error-if (= len 1) "bad syntax (missing identifier and body)" stx)
+      (raise-syntax-error-unless (identifier? (cadr lst))
+                                 "bad syntax (not an identifier)"
+                                 stx (cadr lst))
       (raise-syntax-error-if (= len 2) "bad syntax (missing body)" stx)
       (datum->syntax (quote-syntax here)
                      (list (quote-syntax call-with-escape-continuation)

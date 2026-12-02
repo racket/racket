@@ -298,7 +298,11 @@
     (lambda (stx)
       (syntax-case stx ()
 	[(_ var body1 body ...)
-	 (syntax/loc stx (call/cc (lambda (var) body1 body ...)))])))
+         (begin
+           (raise-syntax-error-unless (identifier? #'var)
+                                      "bad syntax (not an identifier)"
+                                      stx #'var)
+           (syntax/loc stx (call/cc (lambda (var) body1 body ...))))])))
 
   (define-syntax fluid-let
     (lambda (stx)

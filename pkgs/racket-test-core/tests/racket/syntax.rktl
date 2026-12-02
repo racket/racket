@@ -1318,7 +1318,7 @@
 (syntax-test #'(let/cc . k))
 (syntax-test #'(let/cc k))
 (syntax-test #'(let/cc k . 1))
-(syntax-test #'(let/cc 1 1))
+(syntax-test #'(let/cc 1 1) #rx"let/cc:")
 
 (test 0 'let/ec (let/ec k (k 0) 1))
 (test 0 'let/ec (let/ec k 0))
@@ -1329,7 +1329,7 @@
 (syntax-test #'(let/ec . k))
 (syntax-test #'(let/ec k))
 (syntax-test #'(let/ec k . 1))
-(syntax-test #'(let/ec 1 1))
+(syntax-test #'(let/ec 1 1) #rx"let/ec:")
 
 (define x 1)
 (define y -1)
