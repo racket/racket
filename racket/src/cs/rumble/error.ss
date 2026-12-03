@@ -713,7 +713,11 @@
 ;; ----------------------------------------
 
 (define-record-type (unquoted-printing-string new-unquoted-printing-string unquoted-printing-string?)
-  (fields value))
+  (fields (immutable value unsafe-unquoted-printing-string-value)))
+
+(define/who (unquoted-printing-string-value v)
+  (check who unquoted-printing-string? v)
+  (unsafe-unquoted-printing-string-value v))
 
 (define make-unquoted-printing-string
   (|#%name|
