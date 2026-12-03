@@ -286,17 +286,18 @@
                  e env)
        (generate (multiple-return "") `(begin . ,r) env)
        (runstack-sync! runstack)
-       (out-open "if (~a_count != 1)" vals-id)
-       (return ret runstack #:can-omit? #t
-               (format "scheme_values(~a_count, (Scheme_Object **)~a)" vals-id (runstack-ref runstack vals-id #:values-ok? #t)))
-       (cond
-         [(return-can-omit-single? ret)
-          (out-close!)]
-         [else
-          (out-close+open "else")
-          (return ret runstack #:can-omit? #t #:can-pre-pop? #t
-                  (runstack-ref runstack vals-id))
-          (out-close!)])
+       (unless (return-can-omit? ret)
+         (out-open "if (~a_count != 1)" vals-id)
+         (return ret runstack #:can-omit? #t
+                 (format "scheme_values(~a_count, (Scheme_Object **)~a)" vals-id (runstack-ref runstack vals-id #:values-ok? #t)))
+         (cond
+           [(return-can-omit-single? ret)
+            (out-close!)]
+           [else
+            (out-close+open "else")
+            (return ret runstack #:can-omit? #t #:can-pre-pop? #t
+                    (runstack-ref runstack vals-id))
+            (out-close!)]))
        (runstack-pop! runstack)
        (out-close "}")]
       [`(if ,orig-tst ,thn ,els)
