@@ -148,12 +148,19 @@ The @racket[ffi-lib] procedure logs (see @secref["logging" #:doc '(lib
 attempted according to the rules above, but it cannot report the
 paths tried due to the operating system's library search path.
 
+On Windows, a DLL is loaded in @tt{LOAD_WITH_ALTERED_SEARCH_PATH} mode
+except when a relative path is resolved by the operating system's
+search path (i.e., the second and third search steps above).
+
 @history[#:changed "6.1.0.5" @elem{Changed the way a version number is
                                    added with a @filepath{.dll} suffix
                                    to place it before the suffix,
                                    instead of after.}
          #:changed "7.3.0.3" @elem{Added logging.}
-         #:changed "7.4.0.7" @elem{Added the @racket[#:custodian] argument.}]}
+         #:changed "7.4.0.7" @elem{Added the @racket[#:custodian] argument.}
+         #:changed "9.3.0.9" @elem{Changed Windows DLL loading to use @tt{LOAD_WITH_ALTERED_SEARCH_PATH}.}
+         #:changed "9.4.0.8" @elem{Changed Windows DLL loading to not use @tt{LOAD_WITH_ALTERED_SEARCH_PATH}
+                                   when providing a relative path to the operating system.}]}
 
 @defproc[(get-ffi-obj [objname (or/c string? bytes? symbol?)]
                       [lib (or/c ffi-lib? path-string? #f)]

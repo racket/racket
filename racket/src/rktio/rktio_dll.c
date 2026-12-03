@@ -28,6 +28,16 @@ typedef HANDLE dll_handle_t;
 static dll_open_proc LoadLibraryHook;
 static dll_close_proc FreeLibraryHook;
 static dll_find_object_proc GetProcAddressHook;
+
+static int is_abs_path(const char *name) {
+  if (name[0] == '/') return 1;
+  if (name[0] == '\\') return 1;
+  if ((name[0] >= 'a' && name[0] <= 'z')
+      || (name[0] >= 'A' && name[0] <= 'Z'))
+    if (name[1] == ':')
+      return 1;
+  return 0;
+}
 #endif
 
 struct rktio_dll_t {
@@ -104,7 +114,9 @@ rktio_dll_t *rktio_dll_open(rktio_t *rktio, rktio_const_string_t name, rktio_boo
     } else {
       handle = LoadLibraryExW(WIDE_PATH_temp(name),
                               NULL,
-                              LOAD_WITH_ALTERED_SEARCH_PATH);
+                              is_abs_path(name)
+                              ? LOAD_WITH_ALTERED_SEARCH_PATH
+                              : 0);
       if (!handle)
 	get_windows_error();
     }
