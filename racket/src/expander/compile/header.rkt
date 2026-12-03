@@ -50,6 +50,7 @@
                 binding-sym-to-define-sym  ; sym -> sym; avoid conflicts with primitives
                 [binding-syms-in-order #:mutable] ; list of sym
                 require-var-to-import-sym  ; variable-use -> sym
+                module-uses                ; (cons resolved-module-path phase) -> module-use
                 import-sym-to-extra-inspectors ; sym -> set of inspectors
                 [require-vars-in-order #:mutable] ; list of variable-use
                 define-and-import-syms     ; hash of sym -> 'defined/'imported, to select distinct symbols
@@ -66,6 +67,7 @@
           (make-hasheq)        ; binding-sym-to-define-sym
           null                 ; binding-syms-in-order
           (make-variable-uses) ; require-var-to-import-sym
+          (make-hash)          ; module-uses
           (make-hasheq)        ; import-sym-to-extra-inspectors
           null                 ; require-vars-in-order
           (make-hasheq)        ; define-and-import-syms
@@ -231,7 +233,7 @@
 
 (define (register-required-variable-use! header mpi phase sym extra-inspector
                                          #:defined? [defined? #f])
-  (define key (variable-use (module-use mpi phase) sym))
+  (define key (variable-use (intern-module-use header mpi phase) sym))
   (define variable-uses (header-require-var-to-import-sym header))
   (define prev-var-sym (hash-ref variable-uses key #f))
   (define var-sym
@@ -250,6 +252,27 @@
     (define extra-inspectors (header-import-sym-to-extra-inspectors header))
     (hash-update! extra-inspectors var-sym (lambda (s) (set-add s extra-inspector)) #hasheq()))
   var-sym)
+
+;; Different module path indexes can refer to the same module. For
+;; example, a reference via a cross-phase persistent instance uses a
+;; module path index that reflects whichever requester first loaded
+;; the module, and it may differ from the one reached through this
+;; module's requires. Use a single `module-use` per resolved module
+;; and phase, so that the resulting imports are grouped the same way
+;; independent of what was loaded before compiling.
+(define (intern-module-use header mpi phase)
+  (define name (and (not (top-level-module-path-index? mpi))
+                    (with-handlers ([exn:fail? (lambda (exn) #f)])
+                      (module-path-index-resolve mpi))))
+  (cond
+    [name
+     (define key (cons name phase))
+     (define module-uses (header-module-uses header))
+     (or (hash-ref module-uses key #f)
+         (let ([mu (module-use mpi phase)])
+           (hash-set! module-uses key mu)
+           mu))]
+    [else (module-use mpi phase)]))
 
 (define (register-as-defined! header def-sym)
   (hash-set! (header-define-and-import-syms header) def-sym 'defined))

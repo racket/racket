@@ -2467,7 +2467,7 @@
        (internal-error "pthreads not provided by host")))
     (void)))
 (define 1/unsafe-make-place-local unsafe-make-place-local)
-(define unsafe-place-local-ref$1 unsafe-place-local-ref)
+(define 1/unsafe-place-local-ref unsafe-place-local-ref)
 (define 1/unsafe-place-local-set! unsafe-place-local-set!)
 (define 1/unsafe-add-global-finalizer unsafe-add-global-finalizer)
 (define 1/malloc-immobile-cell malloc-immobile-cell)

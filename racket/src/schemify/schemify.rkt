@@ -973,7 +973,8 @@
                               (not unsafe-mode?)
                               (unsafe-body? (known-procedure/can-inline-expr k)))
                           (left-left-lambda-convert
-                           (inline-clone k im add-import! mutated imports)
+                           (inline-clone k im add-import! mutated imports
+                                         #:truncate-paths? (and serializable?-box #t))
                            (sub1 inline-fuel))))))
             (define (maybe-tmp e name)
               ;; use `e` directly if it's ok to duplicate

@@ -109,8 +109,25 @@
     (cond
       [(not path) #f]
       [(filesystem-module-path? path) #t]
-      [(module-path-index? base) (filesystem-rooted? base)]
+      [(and (relative-module-path? path)
+            (module-path-index? base))
+       ;; The base matters only for a relative path; for example,
+       ;; `racket/base` joined with a filesystem-rooted base is not
+       ;; itself filesystem-rooted
+       (filesystem-rooted? base)]
       [else #f])))
+
+(define (relative-module-path? path)
+  (cond
+    [(string? path) #t]
+    [(path? path) (not (complete-path? path))]
+    [(and (pair? path) (eq? 'file (car path))) (not (complete-path? (cadr path)))]
+    [(and (pair? path) (eq? 'submod (car path)))
+     (define p (cadr path))
+     (or (equal? p ".")
+         (equal? p "..")
+         (relative-module-path? p))]
+    [else #f]))
 
 (define (filesystem-module-path? path)
   (cond

@@ -61,7 +61,14 @@
 ;; All binding identifiers in a clone must be fresh to stay consistent
 ;; with the unique-variable invariant of expanded/schemified form.
 
-(define (inline-clone k im add-import! mutated imports)
+;; When `truncate-paths?` is true, paths in source locations of an
+;; imported procedure's body are truncated in the same way as when the
+;; procedure's known-value information is serialized. That way, the
+;; result is the same whether the exporting linklet was compiled in the
+;; same process (where its known-value information was not necessarily
+;; prepared for serialization) or loaded from serialized form.
+(define (inline-clone k im add-import! mutated imports
+                      #:truncate-paths? [truncate-paths? #f])
   (define env (if (known-procedure/can-inline/need-imports? k)
                   ;; The `needed->env` setup can fail if a needed
                   ;; import cannot be made available:
@@ -71,7 +78,10 @@
                   '()))
   (and
    env
-   (match (known-procedure/can-inline-expr k)
+   (match (let ([e (known-procedure/can-inline-expr k)])
+            (if (and truncate-paths? im)
+                (wrap-truncate-paths e)
+                e))
      [`(lambda ,args . ,bodys)
       (define-values (new-args new-env) (clone-args args env mutated))
       `(lambda ,new-args . ,(clone-body bodys new-env mutated))]
@@ -88,7 +98,8 @@
          => (lambda (im)
               (define i-k (import-lookup im))
               (and (known-procedure/can-inline? i-k)
-                   (inline-clone i-k im add-import! mutated imports)))]
+                   (inline-clone i-k im add-import! mutated imports
+                                 #:truncate-paths? truncate-paths?)))]
         [else #f])])))
 
 (define (inline-type-id k im add-import! mutated imports)

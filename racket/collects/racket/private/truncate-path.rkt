@@ -2,8 +2,14 @@
 (provide truncate-path)
 
 ;; Drop information from the path-for-some-system `p` in the same way
-;; as marshaling a path in a srcloc as part of compiled code
+;; as marshaling a path in a srcloc as part of compiled code; the
+;; result is immutable, like a string that is read back from compiled
+;; code, so that a truncated path is serialized the same way whether
+;; or not it has been through a round trip
 (define (truncate-path p)
+  (string->immutable-string (truncate-path/mutable p)))
+
+(define (truncate-path/mutable p)
   (define-values (base1 name1 dir?) (split-path p))
   (cond
     [(path-for-some-system? base1)

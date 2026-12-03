@@ -69,7 +69,7 @@
                 (syntax-property$1 syntax-property)
                 (1/syntax-serialize syntax-serialize)
                 (1/syntax-shift-phase-level syntax-shift-phase-level)
-                (syntax?$1 syntax?)
+                (1/syntax? syntax?)
                 (1/use-collection-link-paths use-collection-link-paths)
                 (1/use-compiled-file-check use-compiled-file-check)
                 (1/use-compiled-file-paths use-compiled-file-paths)
@@ -8089,7 +8089,7 @@
   (|#%name|
    modified-content-scope-propagations+taint
    (record-accessor struct:modified-content 1)))
-(define finish_2357
+(define finish_2428
   (make-struct-type-install-properties
    '(syntax)
    7
@@ -8197,7 +8197,7 @@
                                                                (check-value-to-preserve
                                                                 (plain-property-value
                                                                  v_0)
-                                                                syntax?$1)))
+                                                                1/syntax?)))
                                                           (hash-set
                                                            table_2
                                                            k_0
@@ -8350,17 +8350,17 @@
    #f
    '(7 . 1)
    'make-struct-type
-   (finish_2357 'proc)
-   (finish_2357 'arity)
+   (finish_2428 'proc)
+   (finish_2428 'arity)
    #f
    |#%system-inspector|))
-(define effect_2447 (finish_2357 struct:syntax))
+(define effect_2447 (finish_2428 struct:syntax))
 (define syntax2.1
   (|#%name|
    syntax
    (record-constructor
     (make-record-constructor-descriptor struct:syntax #f #f))))
-(define syntax?$1 (|#%name| syntax? (record-predicate struct:syntax)))
+(define 1/syntax? (|#%name| syntax? (record-predicate struct:syntax)))
 (define syntax-content*
   (|#%name| syntax-content* (record-accessor struct:syntax 0)))
 (define syntax-scopes
@@ -8422,7 +8422,7 @@
    empty-props
    #f))
 (define identifier?
-  (lambda (s_0) (if (syntax?$1 s_0) (symbol? (syntax-content s_0)) #f)))
+  (lambda (s_0) (if (1/syntax? s_0) (symbol? (syntax-content s_0)) #f)))
 (define syntax-identifier? (lambda (s_0) (symbol? (syntax-content s_0))))
 (define syntax->datum$1
   (|#%name|
@@ -8440,7 +8440,7 @@
                         (|#%name|
                          gf
                          (lambda (tail?_0 v_0)
-                           (if (syntax?$1 v_0)
+                           (if (1/syntax? v_0)
                              (let ((d_0 (loop_0 (syntax-content v_0)))) d_0)
                              v_0)))))
                    (letrec*
@@ -8529,7 +8529,7 @@
          (|#%name|
           datum->syntax
           (lambda (stx-c5_0 s6_0 stx-l3_0 stx-p4_0)
-            (if (syntax?$1 s6_0)
+            (if (1/syntax? s6_0)
               s6_0
               (let ((insp_0 (current-module-code-inspector)))
                 (let ((wrap_0
@@ -8568,7 +8568,7 @@
                                         (|#%name|
                                          gf
                                          (lambda (tail?_0 v_0)
-                                           (if (syntax?$1 v_0)
+                                           (if (1/syntax? v_0)
                                              v_0
                                              (f_1 tail?_0 v_0))))))
                                    (letrec*
@@ -8640,7 +8640,7 @@
                       (if (if stx-p4_0
                             (not (eq? (syntax-props stx-p4_0) empty-props))
                             #f)
-                        (if (syntax?$1 result-s_0)
+                        (if (1/syntax? result-s_0)
                           (let ((props20_0 (syntax-props stx-p4_0)))
                             (let ((app_0 (syntax-content* result-s_0)))
                               (let ((app_1 (syntax-scopes result-s_0)))
@@ -8734,7 +8734,7 @@
          (|#%name|
           loop
           (lambda (content_1)
-            (if (if (syntax?$1 content_1)
+            (if (if (1/syntax? content_1)
                   (pair? (syntax-content content_1))
                   #f)
               #f
@@ -10711,7 +10711,7 @@
                                  (modified-content-scope-propagations+taint
                                   content*_0)
                                  #f)))
-                          (if (syntax?$1 sub-s_0)
+                          (if (1/syntax? sub-s_0)
                             (let ((content*1_0
                                    (let ((new-p_0
                                           (if (taint? p_0)
@@ -10740,7 +10740,7 @@
                  (|#%name|
                   gf
                   (lambda (tail?_0 v_0)
-                    (if (syntax?$1 v_0) (s->_0 v_0) v_0)))))
+                    (if (1/syntax? v_0) (s->_0 v_0) v_0)))))
             (letrec*
              ((loop_0
                (|#%name|
@@ -10798,7 +10798,7 @@
                     (if (modified-content? content*_0)
                       (modified-content-scope-propagations+taint content*_0)
                       #f)))
-               (if (syntax?$1 s_0)
+               (if (1/syntax? s_0)
                  (let ((content*2_0
                         (let ((new-p_0
                                (if (taint? p_0)
@@ -10825,7 +10825,7 @@
    (case-lambda
     ((s_0 key_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-property "syntax?" s_0))
        (let ((v_0 (hash-ref (syntax-props s_0) key_0 #f)))
@@ -10833,14 +10833,14 @@
            (if (syntax-taintness s_0) (taint-content plain-v_0) plain-v_0)))))
     ((s_0 key_0 val_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-property "syntax?" s_0))
        (let ((pval_0
               (if (eq? key_0 'paren-shape)
                 (preserved-property-value1.1 val_0)
                 val_0)))
-         (if (syntax?$1 s_0)
+         (if (1/syntax? s_0)
            (let ((props2_0 (hash-set (syntax-props s_0) key_0 pval_0)))
              (let ((app_0 (syntax-content* s_0)))
                (let ((app_1 (syntax-scopes s_0)))
@@ -10858,7 +10858,7 @@
            (raise-argument-error 'struct-copy "syntax?" s_0)))))
     ((s_0 key_0 val_0 preserved?_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-property "syntax?" s_0))
        (begin
@@ -10875,7 +10875,7 @@
            (void))
          (let ((pval_0
                 (if preserved?_0 (preserved-property-value1.1 val_0) val_0)))
-           (if (syntax?$1 s_0)
+           (if (1/syntax? s_0)
              (let ((props3_0 (hash-set (syntax-props s_0) key_0 pval_0)))
                (let ((app_0 (syntax-content* s_0)))
                  (let ((app_1 (syntax-scopes s_0)))
@@ -10896,7 +10896,7 @@
    syntax-property-preserved?
    (lambda (s_0 key_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-property-preserved? "syntax?" s_0))
        (if (if (symbol? key_0) (symbol-interned? key_0) #f)
@@ -10911,7 +10911,7 @@
    syntax-property-symbol-keys
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-property-symbol-keys "syntax" s_0))
        (reverse$1
@@ -10941,11 +10941,11 @@
    syntax-property-remove
    (lambda (s_0 key_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-property-remove "syntax?" s_0))
        (if (hash-has-key? (syntax-props s_0) key_0)
-         (if (syntax?$1 s_0)
+         (if (1/syntax? s_0)
            (let ((props7_0 (hash-remove (syntax-props s_0) key_0)))
              (let ((app_0 (syntax-content* s_0)))
                (let ((app_1 (syntax-scopes s_0)))
@@ -12104,7 +12104,7 @@
                                                       sub-s_0)
                                                      (syntax-mpi-shifts
                                                       sub-s_0))))
-                                               (if (syntax?$1 sub-s_0)
+                                               (if (1/syntax? sub-s_0)
                                                  (let ((scopes42_0
                                                         (apply-to-scopes_0
                                                          (syntax-scopes
@@ -12159,7 +12159,7 @@
                                           (|#%name|
                                            gf
                                            (lambda (tail?_0 v_0)
-                                             (if (syntax?$1 v_0)
+                                             (if (1/syntax? v_0)
                                                (s->_0 v_0)
                                                v_0)))))
                                      (letrec*
@@ -12241,7 +12241,7 @@
                                                   (modified-content-scope-propagations+taint
                                                    content*_1)
                                                   #f)))
-                                           (if (syntax?$1 sub-s_0)
+                                           (if (1/syntax? sub-s_0)
                                              (let ((content*47_0
                                                     (let ((new-p_0
                                                            (if (taint? p_0)
@@ -12274,7 +12274,7 @@
                                     (|#%name|
                                      gf
                                      (lambda (tail?_0 v_0)
-                                       (if (syntax?$1 v_0) (s->_0 v_0) v_0)))))
+                                       (if (1/syntax? v_0) (s->_0 v_0) v_0)))))
                                (letrec*
                                 ((loop_0
                                   (|#%name|
@@ -12369,7 +12369,7 @@
                        (modified-content-content content*_0)
                        content*_0)))
                 (if (shifted-multi-scope? sc_2)
-                  (if (syntax?$1 s_0)
+                  (if (1/syntax? s_0)
                     (let ((shifted-multi-scopes48_0
                            (fallback-update-first
                             (syntax-shifted-multi-scopes s_0)
@@ -12412,7 +12412,7 @@
                            (syntax-props s_0)
                            (syntax-inspector s_0)))))
                     (raise-argument-error 'struct-copy "syntax?" s_0))
-                  (if (syntax?$1 s_0)
+                  (if (1/syntax? s_0)
                     (let ((scopes50_0
                            (scope-set-add (syntax-scopes s_0) sc_2)))
                       (let ((content*51_0
@@ -12503,7 +12503,7 @@
                        (modified-content-content content*_0)
                        content*_0)))
                 (if (shifted-multi-scope? sc_2)
-                  (if (syntax?$1 s_0)
+                  (if (1/syntax? s_0)
                     (let ((shifted-multi-scopes52_0
                            (fallback-update-first
                             (syntax-shifted-multi-scopes s_0)
@@ -12546,7 +12546,7 @@
                            (syntax-props s_0)
                            (syntax-inspector s_0)))))
                     (raise-argument-error 'struct-copy "syntax?" s_0))
-                  (if (syntax?$1 s_0)
+                  (if (1/syntax? s_0)
                     (let ((scopes54_0
                            (scope-set-remove (syntax-scopes s_0) sc_2)))
                       (let ((content*55_0
@@ -12633,7 +12633,7 @@
              (if (modified-content? content*_0)
                (modified-content-content content*_0)
                content*_0)))
-        (if (syntax?$1 s_0)
+        (if (1/syntax? s_0)
           (let ((scopes56_0 (scope-set-apply-ops (syntax-scopes s_0) ops_0)))
             (let ((content*57_0
                    (if (datum-has-elements? content_0)
@@ -12675,7 +12675,7 @@
                      (modified-content-content content*_0)
                      content*_0)))
               (if (shifted-multi-scope? sc_2)
-                (if (syntax?$1 s_0)
+                (if (1/syntax? s_0)
                   (let ((shifted-multi-scopes58_0
                          (fallback-update-first
                           (syntax-shifted-multi-scopes s_0)
@@ -12717,7 +12717,7 @@
                          (syntax-props s_0)
                          (syntax-inspector s_0)))))
                   (raise-argument-error 'struct-copy "syntax?" s_0))
-                (if (syntax?$1 s_0)
+                (if (1/syntax? s_0)
                   (let ((scopes60_0 (scope-set-flip (syntax-scopes s_0) sc_2)))
                     (let ((content*61_0
                            (if (datum-has-elements? content_0)
@@ -12797,7 +12797,7 @@
                    (|#%name|
                     d->s
                     (lambda (s_1 d_0)
-                      (if (syntax?$1 s_1)
+                      (if (1/syntax? s_1)
                         (let ((content*63_0 (re-modify-content s_1 d_0)))
                           (let ((shifted-multi-scopes64_0
                                  (push_0 (syntax-shifted-multi-scopes s_1))))
@@ -12821,7 +12821,7 @@
                              (|#%name|
                               gf
                               (lambda (tail?_0 v_0)
-                                (if (syntax?$1 v_0)
+                                (if (1/syntax? v_0)
                                   (d->s_0 v_0 (loop_0 (syntax-e$1 v_0)))
                                   v_0)))))
                         (letrec*
@@ -13369,7 +13369,7 @@
                       (|#%name|
                        d->s
                        (lambda (s_1 d_0)
-                         (if (syntax?$1 s_1)
+                         (if (1/syntax? s_1)
                            (let ((content*78_0 (re-modify-content s_1 d_0)))
                              (let ((shifted-multi-scopes79_0
                                     (shift-all_0
@@ -13397,7 +13397,7 @@
                                 (|#%name|
                                  gf
                                  (lambda (tail?_0 v_0)
-                                   (if (syntax?$1 v_0)
+                                   (if (1/syntax? v_0)
                                      (d->s_0 v_0 (loop_0 (syntax-e$1 v_0)))
                                      v_0)))))
                            (letrec*
@@ -13535,7 +13535,7 @@
                                    (|#%name|
                                     d->s
                                     (lambda (s_1 d_0)
-                                      (if (syntax?$1 s_1)
+                                      (if (1/syntax? s_1)
                                         (let ((content*82_0
                                                (re-modify-content s_1 d_0)))
                                           (let ((scopes83_0
@@ -13570,7 +13570,7 @@
                                              (|#%name|
                                               gf
                                               (lambda (tail?_0 v_0)
-                                                (if (syntax?$1 v_0)
+                                                (if (1/syntax? v_0)
                                                   (d->s_0
                                                    v_0
                                                    (loop_0 (syntax-e$1 v_0)))
@@ -15115,7 +15115,7 @@
                   (if (modified-content? content*_0)
                     (modified-content-content content*_0)
                     content*_0)))
-             (if (syntax?$1 s15_0)
+             (if (1/syntax? s15_0)
                (let ((mpi-shifts79_0
                       (shift-cons shift_0 (syntax-mpi-shifts s15_0))))
                  (let ((inspector80_0
@@ -15416,7 +15416,7 @@
              (if (modified-content? content*_0)
                (modified-content-content content*_0)
                content*_0)))
-        (if (syntax?$1 s_0)
+        (if (1/syntax? s_0)
           (let ((inspector113_0
                  (let ((or-part_0 (syntax-inspector s_0)))
                    (if or-part_0 or-part_0 insp_0))))
@@ -15450,7 +15450,7 @@
           syntax-source-module
           (lambda (s45_0 source?44_0)
             (begin
-              (if (syntax?$1 s45_0)
+              (if (1/syntax? s45_0)
                 (void)
                 (raise-argument-error 'syntax-track-origin "syntax?" s45_0))
               (let ((lst_0 (reverse$1 (syntax-mpi-shifts s45_0))))
@@ -15514,7 +15514,7 @@
           "identifier?"
           id_0))
        (let ((the-struct_0 (datum->syntax$1 #f (syntax-e$1 id_0) id_0 id_0)))
-         (if (syntax?$1 the-struct_0)
+         (if (1/syntax? the-struct_0)
            (let ((mpi-shifts115_0 (syntax-mpi-shifts id_0)))
              (let ((app_0 (syntax-content* the-struct_0)))
                (let ((app_1 (syntax-scopes the-struct_0)))
@@ -16369,14 +16369,14 @@
                     (root-expand-context/outer-inner ctx_0)))))))))))))
 (define root-expand-context-decode-for-module
   (lambda (vec-s_0 self_0)
-    (let ((vec_0 (if (syntax?$1 vec-s_0) (syntax-e$1 vec-s_0) #f)))
+    (let ((vec_0 (if (1/syntax? vec-s_0) (syntax-e$1 vec-s_0) #f)))
       (begin
         (if (if (vector? vec_0)
               (if (= (vector-length vec_0) 7)
-                (if (syntax?$1 (vector-ref vec_0 0))
+                (if (1/syntax? (vector-ref vec_0 0))
                   (if (syntax-with-one-scope? (vector-ref vec_0 1))
-                    (if (syntax?$1 (vector-ref vec_0 2))
-                      (if (syntax?$1 (vector-ref vec_0 3))
+                    (if (1/syntax? (vector-ref vec_0 2))
+                      (if (1/syntax? (vector-ref vec_0 3))
                         (if (defined-syms-hash?
                              (syntax-e$1 (vector-ref vec_0 4)))
                           (if (symbol? (syntax-e$1 (vector-ref vec_0 5)))
@@ -16507,7 +16507,7 @@
      (let ((s_0 (syntax-scope-set stx_0 0))) (scope-set-elems s_0)))))
 (define syntax-with-one-scope?
   (lambda (stx_0)
-    (if (syntax?$1 stx_0)
+    (if (1/syntax? stx_0)
       (= 1 (scope-set-count (syntax-scope-set stx_0 0)))
       #f)))
 (define extract-scope
@@ -16831,7 +16831,7 @@
   (|#%name|
    namespace-phase-level-to-definitions
    (record-accessor struct:namespace 6)))
-(define namespace-module-registry$1
+(define 1/namespace-module-registry
   (|#%name| namespace-module-registry (record-accessor struct:namespace 7)))
 (define namespace-module-instance-shifted-requires
   (|#%name|
@@ -16925,7 +16925,7 @@
                     (let ((app_2 (make-small-hasheqv)))
                       (let ((app_3
                              (if share-from-ns7_0
-                               (namespace-module-registry$1 share-from-ns7_0)
+                               (1/namespace-module-registry share-from-ns7_0)
                                (make-module-registry))))
                         (let ((app_4
                                (if share-from-ns7_0
@@ -17024,7 +17024,7 @@
       (if or-part_0
         or-part_0
         (hash-ref
-         (module-registry-declarations (namespace-module-registry$1 ns_0))
+         (module-registry-declarations (1/namespace-module-registry ns_0))
          name_0
          #f)))))
 (define namespace->namespace-at-phase
@@ -17052,7 +17052,7 @@
                           (namespace-0-phase ns_0)
                           (namespace-phase-to-namespace ns_0)
                           (namespace-phase-level-to-definitions ns_0)
-                          (namespace-module-registry$1 ns_0)
+                          (1/namespace-module-registry ns_0)
                           (namespace-module-instance-shifted-requires ns_0)
                           (namespace-bulk-binding-registry ns_0)
                           (namespace-submodule-declarations ns_0)
@@ -17188,7 +17188,7 @@
                 (lambda (s_1)
                   (if (pair? s_1)
                     (let ((app_0 (car s_1))) (cons app_0 (loop_0 (cdr s_1))))
-                    (if (syntax?$1 s_1) (loop_0 (syntax-e$1 s_1)) s_1))))))
+                    (if (1/syntax? s_1) (loop_0 (syntax-e$1 s_1)) s_1))))))
              (loop_0 s_0))))
        (if (list? l_0) l_0 #f)))))
 (define missing$2 (gensym))
@@ -17227,7 +17227,7 @@
                                  (if (eq? old-origin_0 missing$2)
                                    (list id_0)
                                    (cons id_0 old-origin_0))))
-                            (if (syntax?$1 new-stx2_0)
+                            (if (1/syntax? new-stx2_0)
                               (let ((props4_0
                                      (hash-set old-props_0 'origin origin_0)))
                                 (let ((app_0 (syntax-content* new-stx2_0)))
@@ -17251,7 +17251,7 @@
                                'struct-copy
                                "syntax?"
                                new-stx2_0))))
-                        (if (syntax?$1 new-stx2_0)
+                        (if (1/syntax? new-stx2_0)
                           (let ((app_0 (syntax-content* new-stx2_0)))
                             (let ((app_1 (syntax-scopes new-stx2_0)))
                               (let ((app_2
@@ -17364,7 +17364,7 @@
                                    old-props-with-origin_0
                                    (unsafe-immutable-hash-iterate-first
                                     new-props_0))))))
-                          (if (syntax?$1 new-stx2_0)
+                          (if (1/syntax? new-stx2_0)
                             (let ((app_0 (syntax-content* new-stx2_0)))
                               (let ((app_1 (syntax-scopes new-stx2_0)))
                                 (let ((app_2
@@ -17613,7 +17613,7 @@
          s_0)))))
 (define-values
  (1/struct:exn:fail:syntax
-  make-exn:fail:syntax$1
+  1/make-exn:fail:syntax
   1/exn:fail:syntax?
   1/exn:fail:syntax-exprs)
  (call-with-values
@@ -17637,7 +17637,7 @@
      '(0)
      (lambda (str_0 cm_0 exprs_0 info_0)
        (begin
-         (if (if (list? exprs_0) (andmap_2814 syntax?$1 exprs_0) #f)
+         (if (if (list? exprs_0) (andmap_2814 1/syntax? exprs_0) #f)
            (void)
            (raise-argument-error 'exn:fail:syntax "(listof syntax?)" exprs_0))
          (values str_0 cm_0 exprs_0)))
@@ -17650,7 +17650,7 @@
      (make-struct-field-accessor -ref_0 0 'exprs)))))
 (define-values
  (1/struct:exn:fail:syntax:unbound
-  make-exn:fail:syntax:unbound$1
+  1/make-exn:fail:syntax:unbound
   1/exn:fail:syntax:unbound?)
  (call-with-values
   (lambda ()
@@ -17668,7 +17668,7 @@
      'exn:fail:syntax:unbound))
   (lambda (struct:_0 make-_0 ?_0 -ref_0 -set!_0)
     (values struct:_0 make-_0 ?_0))))
-(define raise-syntax-error$1
+(define 1/raise-syntax-error
   (let ((raise-syntax-error_0
          (|#%name|
           raise-syntax-error
@@ -17680,7 +17680,7 @@
                    message-suffix4_0)
             (1/do-raise-syntax-error
              'raise-syntax-error
-             make-exn:fail:syntax$1
+             1/make-exn:fail:syntax
              given-name5_0
              message6_0
              expr1_0
@@ -17735,7 +17735,7 @@
                    message-suffix10_0)
             (1/do-raise-syntax-error
              'raise-unbound-syntax-error
-             make-exn:fail:syntax:unbound$1
+             1/make-exn:fail:syntax:unbound
              given-name11_0
              message12_0
              expr7_0
@@ -17804,7 +17804,7 @@
            (raise-argument-error who_0 "string?" message_0))
          (begin
            (if (if (list? extra-sources_0)
-                 (andmap_2814 syntax?$1 extra-sources_0)
+                 (andmap_2814 1/syntax? extra-sources_0)
                  #f)
              (void)
              (raise-argument-error who_0 "(listof syntax?)" extra-sources_0))
@@ -17941,7 +17941,7 @@
                            (raise e_0)))))))))))))))
 (define extract-form-name
   (lambda (s_0)
-    (if (syntax?$1 s_0) (|#%app| (error-syntax->name-handler) s_0) #f)))
+    (if (1/syntax? s_0) (|#%app| (error-syntax->name-handler) s_0) #f)))
 (define extract-source-location
   (lambda (s_0)
     (let ((loc_0 (if s_0 (|#%app| (error-syntax->srcloc-handler) s_0) #f)))
@@ -17977,11 +17977,11 @@
   (lambda ()
     (begin
       (error-syntax->srcloc-handler
-       (lambda (s_0) (if (syntax?$1 s_0) (syntax-srcloc$1 s_0) #f)))
+       (lambda (s_0) (if (1/syntax? s_0) (syntax-srcloc$1 s_0) #f)))
       (error-syntax->name-handler
        (lambda (s_0)
          (begin
-           (if (syntax?$1 s_0)
+           (if (1/syntax? s_0)
              (void)
              (raise-argument-error
               'default-error-syntax->name-handler
@@ -18166,7 +18166,7 @@
    make-portal-syntax
    (lambda (stx_0)
      (begin
-       (if (syntax?$1 stx_0)
+       (if (1/syntax? stx_0)
          (void)
          (raise-argument-error 'make-portal-syntax "syntax?" stx_0))
        (portal-syntax1.1 stx_0 #f)))))
@@ -18592,7 +18592,7 @@
                                  (namespace-phase-to-namespace the-struct_0)
                                  (namespace-phase-level-to-definitions
                                   the-struct_0)
-                                 (namespace-module-registry$1 the-struct_0)
+                                 (1/namespace-module-registry the-struct_0)
                                  (namespace-module-instance-shifted-requires
                                   the-struct_0)
                                  (namespace-bulk-binding-registry the-struct_0)
@@ -18626,7 +18626,7 @@
             (if with-submodules?59_0
               (hash-ref
                (module-registry-declarations
-                (namespace-module-registry$1 ns61_0))
+                (1/namespace-module-registry ns61_0))
                mod-name63_0
                #f)
               #f)))
@@ -18650,7 +18650,7 @@
            (if with-submodules?59_0
              (hash-set!
               (module-registry-declarations
-               (namespace-module-registry$1 ns61_0))
+               (1/namespace-module-registry ns61_0))
               mod-name63_0
               m62_0)
              (let ((small-ht_0 (namespace-submodule-declarations ns61_0)))
@@ -18796,7 +18796,7 @@
                 (let ((or-part_1
                        (hash-ref
                         (module-registry-cross-phase-instances
-                         (namespace-module-registry$1 ns71_0))
+                         (1/namespace-module-registry ns71_0))
                         name72_0
                         #f)))
                   (if or-part_1
@@ -18846,7 +18846,7 @@
           (set-module-instance-attached?! existing-mi_0 #t)
           (hash-set!
            (module-registry-cross-phase-instances
-            (namespace-module-registry$1 ns_0))
+            (1/namespace-module-registry ns_0))
            name_0
            existing-mi_0)))
       (let ((m-ns_0
@@ -18888,7 +18888,7 @@
                                     0-phase198_1
                                     phase-to-namespace199_1
                                     phase-level-to-definitions200_1
-                                    (namespace-module-registry$1 ns_0)
+                                    (1/namespace-module-registry ns_0)
                                     (namespace-module-instance-shifted-requires
                                      ns_0)
                                     (namespace-bulk-binding-registry ns_0)
@@ -18983,7 +18983,7 @@
                             0-phase_0
                             phase-to-namespace208_1
                             phase-level-to-definitions209_1
-                            (namespace-module-registry$1 ns_0)
+                            (1/namespace-module-registry ns_0)
                             (namespace-module-instance-shifted-requires ns_0)
                             (namespace-bulk-binding-registry ns_0)
                             (namespace-submodule-declarations ns_0)
@@ -19005,7 +19005,7 @@
                 (hash-set! (namespace-module-instances ns_0) name_0 mi_0)
                 (hash-set!
                  (module-registry-cross-phase-instances
-                  (namespace-module-registry$1 ns_0))
+                  (1/namespace-module-registry ns_0))
                  name_0
                  mi_0))
               (let ((at-phase_0
@@ -19225,7 +19225,7 @@
                                             (not
                                              (hash-ref
                                               (module-registry-declarations
-                                               (namespace-module-registry$1
+                                               (1/namespace-module-registry
                                                 ns103_0))
                                               name_0
                                               #f))))
@@ -19308,7 +19308,7 @@
               (if (module-instance-all-levels-started? mi108_0)
                 (void)
                 (registry-call-with-lock
-                 (namespace-module-registry$1 ns_0)
+                 (1/namespace-module-registry ns_0)
                  (lambda ()
                    (with-continuation-mark*
                     authentic
@@ -20041,7 +20041,7 @@
                      (namespace-phase ns149_0)
                      run-phase148_0)))
               (registry-call-with-lock
-               (namespace-module-registry$1 ns149_0)
+               (1/namespace-module-registry ns149_0)
                (lambda ()
                  (letrec*
                   ((loop_0
@@ -20674,7 +20674,7 @@
                       at-phase_0)))))))
         (begin
           (if (eq? mi_0 'unavailable)
-            (raise-syntax-error$1
+            (1/raise-syntax-error
              #f
              (let ((app_0
                     (string-append
@@ -20694,7 +20694,7 @@
             (void))
           (if mi_0
             (void)
-            (raise-syntax-error$1
+            (1/raise-syntax-error
              #f
              (let ((app_0
                     (string-append
@@ -20751,13 +20751,13 @@
                                 (if in-s_0 in-s_0 (module-binding-sym b_0))))
                            (if (not
                                 (let ((app_0
-                                       (if (syntax?$1 c-id_0)
+                                       (if (1/syntax? c-id_0)
                                          (syntax-content c-id_0)
                                          c-id_0)))
                                   (eq? app_0 (syntax-content id_0))))
                              c-id_0
                              #f))))
-                    (raise-syntax-error$1
+                    (1/raise-syntax-error
                      #f
                      (format
                       "access disallowed by code inspector to ~a ~a\n  from module: ~a"
@@ -21085,7 +21085,7 @@
    (lambda (in16_0 shadow-except17_0 s20_0 binding21_0 phase22_0)
      (begin
        (if (syntax-tainted?$1 s20_0)
-         (raise-syntax-error$1
+         (1/raise-syntax-error
           #f
           "cannot bind from tainted syntax"
           in16_0
@@ -21125,7 +21125,7 @@
 (define check-id-taint
   (lambda (id_0 in-s_0)
     (if (syntax-tainted?$1 id_0)
-      (raise-syntax-error$1 #f "cannot bind tainted identifier" in-s_0 id_0)
+      (1/raise-syntax-error #f "cannot bind tainted identifier" in-s_0 id_0)
       (void))))
 (define binding-lookup.1
   (|#%name|
@@ -21222,7 +21222,7 @@
                   or-part_0
                   (if out-of-context-as-variable?35_0
                     variable
-                    (raise-syntax-error$1
+                    (1/raise-syntax-error
                      #f
                      "identifier used out of context"
                      id45_0))))
@@ -21234,7 +21234,7 @@
 (define check-taint
   (lambda (id_0)
     (if (syntax-tainted?$1 id_0)
-      (raise-syntax-error$1
+      (1/raise-syntax-error
        #f
        "cannot use identifier tainted by macro transformation"
        id_0)
@@ -21245,7 +21245,7 @@
       (begin
         (if (local-binding? b_0)
           (void)
-          (raise-syntax-error$1
+          (1/raise-syntax-error
            #f
            "expected an existing local binding for an already-expanded identifier"
            id_0))
@@ -22127,7 +22127,7 @@
        (if (pair? s_0)
          (let ((r_0 (to-syntax-list.1 (cdr s_0))))
            (if r_0 (cons (car s_0) r_0) #f))
-         (if (syntax?$1 s_0) (to-syntax-list.1 (syntax-e$1 s_0)) #f))))))
+         (if (1/syntax? s_0) (to-syntax-list.1 (syntax-e$1 s_0)) #f))))))
 (define syntax-debug-info$1
   (|#%name|
    syntax-debug-info
@@ -22619,7 +22619,7 @@
         (let ((temp1_1 temp1_0)) (sort.1 #f temp3_0 temp1_1 <))))))
 (define raise-ambiguous-error
   (lambda (id_0 ctx_0)
-    (raise-syntax-error$1
+    (1/raise-syntax-error
      #f
      "identifier's binding is ambiguous"
      id_0
@@ -23033,7 +23033,7 @@
                         (if (eq? phase_0 1)
                           " in the transformer phase"
                           (format " at phase ~a" phase_0)))))))
-              (raise-syntax-error$1
+              (1/raise-syntax-error
                #f
                app_0
                (if unbound?_0
@@ -23073,7 +23073,7 @@
                                (let ((rest_0 (unsafe-cdr lst_0)))
                                  (begin
                                    (if (bound-identifier=?$1 id_0 v_0 phase5_0)
-                                     (raise-syntax-error$1
+                                     (1/raise-syntax-error
                                       #f
                                       (string-append "duplicate " what_0)
                                       s6_0
@@ -23094,7 +23094,7 @@
   (lambda (s_0 ctx_0)
     (let ((use-sites_0 (root-expand-context/outer-use-site-scopes ctx_0)))
       (if (if use-sites_0 (pair? (unbox use-sites_0)) #f)
-        (if (syntax?$1 s_0)
+        (if (1/syntax? s_0)
           (remove-scopes s_0 (unbox use-sites_0))
           (reverse$1
            (letrec*
@@ -23275,6 +23275,8 @@
    not-an-fX
    (lambda (who_0 v_0) (raise-argument-error who_0 "flonum?" v_0))))
 (define truncate-path
+  (lambda (p_0) (string->immutable-string (truncate-path/mutable p_0))))
+(define truncate-path/mutable
   (lambda (p_0)
     (call-with-values
      (lambda () (split-path p_0))
@@ -24177,8 +24179,9 @@
                                                                                                    path->relative-path-elements_0
                                                                                                    src_0))
                                                                                                  #f)
-                                                                                             (truncate-path
-                                                                                              src_0)
+                                                                                             (string->immutable-string
+                                                                                              (truncate-path/mutable
+                                                                                               src_0))
                                                                                              src_0)))
                                                                                       (begin
                                                                                         (write-fasl-integer
@@ -32167,7 +32170,7 @@
                (begin
                  (set-requires+provides-all-bindings-simple?! r+p75_0 #f)
                  'defined)
-               (raise-syntax-error$1 #f "identifier out of context" id76_0))
+               (1/raise-syntax-error #f "identifier out of context" id76_0))
              (let ((defined?_0
                     (if b_0
                       (eq?
@@ -32234,7 +32237,7 @@
                                                  (format
                                                   " for phase ~a"
                                                   phase77_0)))))))
-                                     (raise-syntax-error$1
+                                     (1/raise-syntax-error
                                       who67_0
                                       app_0
                                       in63_0
@@ -32831,7 +32834,7 @@
               (let ((app_0 (module-binding-module immed-binding94_0)))
                 (eq? app_0 (requires+provides-self r+p90_0))))
              #f)
-         (raise-syntax-error$1
+         (1/raise-syntax-error
           #f
           "cannot protect required identifier in re-provide"
           sym91_0)
@@ -32871,7 +32874,7 @@
                              plain-binding_0)))
                         (if (same-binding? b_0 binding93_0)
                           at-phase_0
-                          (raise-syntax-error$1
+                          (1/raise-syntax-error
                            #f
                            "identifier already provided (as a different binding)"
                            orig-s96_0
@@ -33754,7 +33757,7 @@
                                                 (member layer_0 layers$1))
                                                #f)
                                            (void)
-                                           (raise-syntax-error$1
+                                           (1/raise-syntax-error
                                             #f
                                             "invalid nesting"
                                             orig-s30_0
@@ -33798,7 +33801,7 @@
                                                          (1/resolved-module-path?
                                                           maybe-mp_0)))
                                                    (void)
-                                                   (raise-syntax-error$1
+                                                   (1/raise-syntax-error
                                                     #f
                                                     "bad require spec"
                                                     orig-s30_0
@@ -33882,7 +33885,7 @@
                                                 'raw
                                                 for-meta-ok?_0)
                                                (let ((s_0
-                                                      (if (syntax?$1 req_0)
+                                                      (if (1/syntax? req_0)
                                                         (syntax-e$1 req_0)
                                                         req_0)))
                                                  (call-with-values
@@ -33898,7 +33901,7 @@
                                                            (let ((s_1
                                                                   (cdr s_0)))
                                                              (let ((s_2
-                                                                    (if (syntax?$1
+                                                                    (if (1/syntax?
                                                                          s_1)
                                                                       (syntax-e$1
                                                                        s_1)
@@ -33917,7 +33920,7 @@
                                                                                     (cdr
                                                                                      s_2)))
                                                                                (let ((s_4
-                                                                                      (if (syntax?$1
+                                                                                      (if (1/syntax?
                                                                                            s_3)
                                                                                         (syntax-e$1
                                                                                          s_3)
@@ -33927,7 +33930,7 @@
                                                                                          s_4)))
                                                                                    (if (not
                                                                                         flat-s_0)
-                                                                                     (raise-syntax-error$1
+                                                                                     (1/raise-syntax-error
                                                                                       #f
                                                                                       "bad syntax"
                                                                                       req_0)
@@ -33937,7 +33940,7 @@
                                                                           (values
                                                                            phase-level161_1
                                                                            spec162_0))))
-                                                                    (raise-syntax-error$1
+                                                                    (1/raise-syntax-error
                                                                      #f
                                                                      "bad syntax"
                                                                      req_0)))
@@ -33949,7 +33952,7 @@
                                                                      for-meta158_1
                                                                      phase-level159_0
                                                                      spec160_0)))))))
-                                                         (raise-syntax-error$1
+                                                         (1/raise-syntax-error
                                                           #f
                                                           "bad syntax"
                                                           req_0)))
@@ -33971,7 +33974,7 @@
                                                       (begin
                                                         (if (phase? p_0)
                                                           (void)
-                                                          (raise-syntax-error$1
+                                                          (1/raise-syntax-error
                                                            #f
                                                            "bad phase"
                                                            orig-s30_0
@@ -33997,7 +34000,7 @@
                                                 'raw
                                                 for-meta-ok?_0)
                                                (let ((s_0
-                                                      (if (syntax?$1 req_0)
+                                                      (if (1/syntax? req_0)
                                                         (syntax-e$1 req_0)
                                                         req_0)))
                                                  (call-with-values
@@ -34015,7 +34018,7 @@
                                                                          (cdr
                                                                           s_0)))
                                                                     (let ((s_2
-                                                                           (if (syntax?$1
+                                                                           (if (1/syntax?
                                                                                 s_1)
                                                                              (syntax-e$1
                                                                               s_1)
@@ -34025,7 +34028,7 @@
                                                                               s_2)))
                                                                         (if (not
                                                                              flat-s_0)
-                                                                          (raise-syntax-error$1
+                                                                          (1/raise-syntax-error
                                                                            #f
                                                                            "bad syntax"
                                                                            req_0)
@@ -34035,7 +34038,7 @@
                                                                (values
                                                                 for-syntax165_1
                                                                 spec166_0))))
-                                                         (raise-syntax-error$1
+                                                         (1/raise-syntax-error
                                                           #f
                                                           "bad syntax"
                                                           req_0)))
@@ -34067,7 +34070,7 @@
                                                   'raw
                                                   for-meta-ok?_0)
                                                  (let ((s_0
-                                                        (if (syntax?$1 req_0)
+                                                        (if (1/syntax? req_0)
                                                           (syntax-e$1 req_0)
                                                           req_0)))
                                                    (call-with-values
@@ -34085,7 +34088,7 @@
                                                                            (cdr
                                                                             s_0)))
                                                                       (let ((s_2
-                                                                             (if (syntax?$1
+                                                                             (if (1/syntax?
                                                                                   s_1)
                                                                                (syntax-e$1
                                                                                 s_1)
@@ -34095,7 +34098,7 @@
                                                                                 s_2)))
                                                                           (if (not
                                                                                flat-s_0)
-                                                                            (raise-syntax-error$1
+                                                                            (1/raise-syntax-error
                                                                              #f
                                                                              "bad syntax"
                                                                              req_0)
@@ -34105,7 +34108,7 @@
                                                                  (values
                                                                   for-template169_1
                                                                   spec170_0))))
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             req_0)))
@@ -34139,7 +34142,7 @@
                                                     'raw
                                                     for-meta-ok?_0)
                                                    (let ((s_0
-                                                          (if (syntax?$1 req_0)
+                                                          (if (1/syntax? req_0)
                                                             (syntax-e$1 req_0)
                                                             req_0)))
                                                      (call-with-values
@@ -34157,7 +34160,7 @@
                                                                              (cdr
                                                                               s_0)))
                                                                         (let ((s_2
-                                                                               (if (syntax?$1
+                                                                               (if (1/syntax?
                                                                                     s_1)
                                                                                  (syntax-e$1
                                                                                   s_1)
@@ -34167,7 +34170,7 @@
                                                                                   s_2)))
                                                                             (if (not
                                                                                  flat-s_0)
-                                                                              (raise-syntax-error$1
+                                                                              (1/raise-syntax-error
                                                                                #f
                                                                                "bad syntax"
                                                                                req_0)
@@ -34177,7 +34180,7 @@
                                                                    (values
                                                                     for-label173_1
                                                                     spec174_0))))
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               req_0)))
@@ -34210,7 +34213,7 @@
                                                     'raw
                                                     just-meta-ok?_0)
                                                    (let ((s_0
-                                                          (if (syntax?$1 req_0)
+                                                          (if (1/syntax? req_0)
                                                             (syntax-e$1 req_0)
                                                             req_0)))
                                                      (call-with-values
@@ -34227,7 +34230,7 @@
                                                                       (cdr
                                                                        s_0)))
                                                                  (let ((s_2
-                                                                        (if (syntax?$1
+                                                                        (if (1/syntax?
                                                                              s_1)
                                                                           (syntax-e$1
                                                                            s_1)
@@ -34246,7 +34249,7 @@
                                                                                         (cdr
                                                                                          s_2)))
                                                                                    (let ((s_4
-                                                                                          (if (syntax?$1
+                                                                                          (if (1/syntax?
                                                                                                s_3)
                                                                                             (syntax-e$1
                                                                                              s_3)
@@ -34256,7 +34259,7 @@
                                                                                              s_4)))
                                                                                        (if (not
                                                                                             flat-s_0)
-                                                                                         (raise-syntax-error$1
+                                                                                         (1/raise-syntax-error
                                                                                           #f
                                                                                           "bad syntax"
                                                                                           req_0)
@@ -34266,7 +34269,7 @@
                                                                               (values
                                                                                phase-level181_1
                                                                                spec182_0))))
-                                                                        (raise-syntax-error$1
+                                                                        (1/raise-syntax-error
                                                                          #f
                                                                          "bad syntax"
                                                                          req_0)))
@@ -34278,7 +34281,7 @@
                                                                          just-meta178_1
                                                                          phase-level179_0
                                                                          spec180_0)))))))
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               req_0)))
@@ -34300,7 +34303,7 @@
                                                           (begin
                                                             (if (phase? p_0)
                                                               (void)
-                                                              (raise-syntax-error$1
+                                                              (1/raise-syntax-error
                                                                #f
                                                                "bad phase"
                                                                orig-s30_0
@@ -34325,7 +34328,7 @@
                                                 'raw
                                                 (eq? just-meta_0 'all))
                                                (let ((s_0
-                                                      (if (syntax?$1 req_0)
+                                                      (if (1/syntax? req_0)
                                                         (syntax-e$1 req_0)
                                                         req_0)))
                                                  (call-with-values
@@ -34341,7 +34344,7 @@
                                                            (let ((s_1
                                                                   (cdr s_0)))
                                                              (let ((s_2
-                                                                    (if (syntax?$1
+                                                                    (if (1/syntax?
                                                                          s_1)
                                                                       (syntax-e$1
                                                                        s_1)
@@ -34355,7 +34358,7 @@
                                                                                   (car
                                                                                    s_2)))
                                                                              (if (let ((or-part_0
-                                                                                        (if (syntax?$1
+                                                                                        (if (1/syntax?
                                                                                              s_3)
                                                                                           (symbol?
                                                                                            (syntax-e$1
@@ -34366,7 +34369,7 @@
                                                                                      (symbol?
                                                                                       s_3)))
                                                                                s_3
-                                                                               (raise-syntax-error$1
+                                                                               (1/raise-syntax-error
                                                                                 #f
                                                                                 "not an identifier"
                                                                                 req_0
@@ -34376,7 +34379,7 @@
                                                                                     (cdr
                                                                                      s_2)))
                                                                                (let ((s_4
-                                                                                      (if (syntax?$1
+                                                                                      (if (1/syntax?
                                                                                            s_3)
                                                                                         (syntax-e$1
                                                                                          s_3)
@@ -34392,7 +34395,7 @@
                                                                                             (cdr
                                                                                              s_4)))
                                                                                        (let ((s_6
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_5)
                                                                                                 (syntax-e$1
                                                                                                  s_5)
@@ -34402,7 +34405,7 @@
                                                                                             (if (null?
                                                                                                  s_6)
                                                                                               (values)
-                                                                                              (raise-syntax-error$1
+                                                                                              (1/raise-syntax-error
                                                                                                #f
                                                                                                "bad syntax"
                                                                                                req_0)))
@@ -34411,7 +34414,7 @@
                                                                                                    stx191_0))
                                                                                               (values
                                                                                                stx191_1)))))))
-                                                                                   (raise-syntax-error$1
+                                                                                   (1/raise-syntax-error
                                                                                     #f
                                                                                     "bad syntax"
                                                                                     req_0))))))
@@ -34420,7 +34423,7 @@
                                                                           (values
                                                                            id:name189_1
                                                                            stx190_0))))
-                                                                    (raise-syntax-error$1
+                                                                    (1/raise-syntax-error
                                                                      #f
                                                                      "bad syntax"
                                                                      req_0)))
@@ -34432,7 +34435,7 @@
                                                                      portal186_1
                                                                      id:name187_0
                                                                      stx188_0)))))))
-                                                         (raise-syntax-error$1
+                                                         (1/raise-syntax-error
                                                           #f
                                                           "bad syntax"
                                                           req_0)))
@@ -34460,7 +34463,7 @@
                                                (begin
                                                  (check-nested_1 'phaseless)
                                                  (let ((s_0
-                                                        (if (syntax?$1 req_0)
+                                                        (if (1/syntax? req_0)
                                                           (syntax-e$1 req_0)
                                                           req_0)))
                                                    (call-with-values
@@ -34476,7 +34479,7 @@
                                                              (let ((s_1
                                                                     (cdr s_0)))
                                                                (let ((s_2
-                                                                      (if (syntax?$1
+                                                                      (if (1/syntax?
                                                                            s_1)
                                                                         (syntax-e$1
                                                                          s_1)
@@ -34495,7 +34498,7 @@
                                                                                       (cdr
                                                                                        s_2)))
                                                                                  (let ((s_4
-                                                                                        (if (syntax?$1
+                                                                                        (if (1/syntax?
                                                                                              s_3)
                                                                                           (syntax-e$1
                                                                                            s_3)
@@ -34505,7 +34508,7 @@
                                                                                            s_4)))
                                                                                      (if (not
                                                                                           flat-s_0)
-                                                                                       (raise-syntax-error$1
+                                                                                       (1/raise-syntax-error
                                                                                         #f
                                                                                         "bad syntax"
                                                                                         req_0)
@@ -34515,7 +34518,7 @@
                                                                             (values
                                                                              space205_1
                                                                              spec206_0))))
-                                                                      (raise-syntax-error$1
+                                                                      (1/raise-syntax-error
                                                                        #f
                                                                        "bad syntax"
                                                                        req_0)))
@@ -34527,7 +34530,7 @@
                                                                        for-space202_1
                                                                        space203_0
                                                                        spec204_0)))))))
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             req_0)))
@@ -34549,7 +34552,7 @@
                                                         (begin
                                                           (if (space? space_0)
                                                             (void)
-                                                            (raise-syntax-error$1
+                                                            (1/raise-syntax-error
                                                              #f
                                                              "bad space"
                                                              orig-s30_0
@@ -34570,7 +34573,7 @@
                                                (begin
                                                  (check-nested_1 'spaceless)
                                                  (let ((s_0
-                                                        (if (syntax?$1 req_0)
+                                                        (if (1/syntax? req_0)
                                                           (syntax-e$1 req_0)
                                                           req_0)))
                                                    (call-with-values
@@ -34586,7 +34589,7 @@
                                                              (let ((s_1
                                                                     (cdr s_0)))
                                                                (let ((s_2
-                                                                      (if (syntax?$1
+                                                                      (if (1/syntax?
                                                                            s_1)
                                                                         (syntax-e$1
                                                                          s_1)
@@ -34605,7 +34608,7 @@
                                                                                       (cdr
                                                                                        s_2)))
                                                                                  (let ((s_4
-                                                                                        (if (syntax?$1
+                                                                                        (if (1/syntax?
                                                                                              s_3)
                                                                                           (syntax-e$1
                                                                                            s_3)
@@ -34615,7 +34618,7 @@
                                                                                            s_4)))
                                                                                      (if (not
                                                                                           flat-s_0)
-                                                                                       (raise-syntax-error$1
+                                                                                       (1/raise-syntax-error
                                                                                         #f
                                                                                         "bad syntax"
                                                                                         req_0)
@@ -34625,7 +34628,7 @@
                                                                             (values
                                                                              space213_1
                                                                              spec214_0))))
-                                                                      (raise-syntax-error$1
+                                                                      (1/raise-syntax-error
                                                                        #f
                                                                        "bad syntax"
                                                                        req_0)))
@@ -34637,7 +34640,7 @@
                                                                        just-space210_1
                                                                        space211_0
                                                                        spec212_0)))))))
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             req_0)))
@@ -34659,7 +34662,7 @@
                                                         (begin
                                                           (if (space? space_0)
                                                             (void)
-                                                            (raise-syntax-error$1
+                                                            (1/raise-syntax-error
                                                              #f
                                                              "bad space"
                                                              orig-s30_0
@@ -34683,7 +34686,7 @@
                                                  (check-nested_1
                                                   'justspaceless)
                                                  (let ((s_0
-                                                        (if (syntax?$1 req_0)
+                                                        (if (1/syntax? req_0)
                                                           (syntax-e$1 req_0)
                                                           req_0)))
                                                    (call-with-values
@@ -34699,7 +34702,7 @@
                                                              (let ((s_1
                                                                     (cdr s_0)))
                                                                (let ((s_2
-                                                                      (if (syntax?$1
+                                                                      (if (1/syntax?
                                                                            s_1)
                                                                         (syntax-e$1
                                                                          s_1)
@@ -34718,7 +34721,7 @@
                                                                                       (cdr
                                                                                        s_2)))
                                                                                  (let ((s_4
-                                                                                        (if (syntax?$1
+                                                                                        (if (1/syntax?
                                                                                              s_3)
                                                                                           (syntax-e$1
                                                                                            s_3)
@@ -34728,7 +34731,7 @@
                                                                                            s_4)))
                                                                                      (if (not
                                                                                           flat-s_0)
-                                                                                       (raise-syntax-error$1
+                                                                                       (1/raise-syntax-error
                                                                                         #f
                                                                                         "bad syntax"
                                                                                         req_0)
@@ -34751,7 +34754,7 @@
                                                                                                                  (let ((id_1
                                                                                                                         (let ((id223_0
                                                                                                                                (if (let ((or-part_0
-                                                                                                                                          (if (syntax?$1
+                                                                                                                                          (if (1/syntax?
                                                                                                                                                s_5)
                                                                                                                                             (symbol?
                                                                                                                                              (syntax-e$1
@@ -34762,7 +34765,7 @@
                                                                                                                                        (symbol?
                                                                                                                                         s_5)))
                                                                                                                                  s_5
-                                                                                                                                 (raise-syntax-error$1
+                                                                                                                                 (1/raise-syntax-error
                                                                                                                                   #f
                                                                                                                                   "not an identifier"
                                                                                                                                   req_0
@@ -34786,7 +34789,7 @@
                                                                             (values
                                                                              spec221_1
                                                                              id222_0))))
-                                                                      (raise-syntax-error$1
+                                                                      (1/raise-syntax-error
                                                                        #f
                                                                        "bad syntax"
                                                                        req_0)))
@@ -34798,7 +34801,7 @@
                                                                        only218_1
                                                                        spec219_0
                                                                        id220_0)))))))
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             req_0)))
@@ -34835,7 +34838,7 @@
                                                  (check-nested_1
                                                   'justspaceless)
                                                  (let ((s_0
-                                                        (if (syntax?$1 req_0)
+                                                        (if (1/syntax? req_0)
                                                           (syntax-e$1 req_0)
                                                           req_0)))
                                                    (call-with-values
@@ -34851,7 +34854,7 @@
                                                              (let ((s_1
                                                                     (cdr s_0)))
                                                                (let ((s_2
-                                                                      (if (syntax?$1
+                                                                      (if (1/syntax?
                                                                            s_1)
                                                                         (syntax-e$1
                                                                          s_1)
@@ -34865,7 +34868,7 @@
                                                                                     (car
                                                                                      s_2)))
                                                                                (if (let ((or-part_0
-                                                                                          (if (syntax?$1
+                                                                                          (if (1/syntax?
                                                                                                s_3)
                                                                                             (symbol?
                                                                                              (syntax-e$1
@@ -34876,7 +34879,7 @@
                                                                                        (symbol?
                                                                                         s_3)))
                                                                                  s_3
-                                                                                 (raise-syntax-error$1
+                                                                                 (1/raise-syntax-error
                                                                                   #f
                                                                                   "not an identifier"
                                                                                   req_0
@@ -34886,7 +34889,7 @@
                                                                                       (cdr
                                                                                        s_2)))
                                                                                  (let ((s_4
-                                                                                        (if (syntax?$1
+                                                                                        (if (1/syntax?
                                                                                              s_3)
                                                                                           (syntax-e$1
                                                                                            s_3)
@@ -34902,7 +34905,7 @@
                                                                                               (cdr
                                                                                                s_4)))
                                                                                          (let ((s_6
-                                                                                                (if (syntax?$1
+                                                                                                (if (1/syntax?
                                                                                                      s_5)
                                                                                                   (syntax-e$1
                                                                                                    s_5)
@@ -34912,7 +34915,7 @@
                                                                                               (if (null?
                                                                                                    s_6)
                                                                                                 (values)
-                                                                                                (raise-syntax-error$1
+                                                                                                (1/raise-syntax-error
                                                                                                  #f
                                                                                                  "bad syntax"
                                                                                                  req_0)))
@@ -34921,7 +34924,7 @@
                                                                                                      spec232_0))
                                                                                                 (values
                                                                                                  spec232_1)))))))
-                                                                                     (raise-syntax-error$1
+                                                                                     (1/raise-syntax-error
                                                                                       #f
                                                                                       "bad syntax"
                                                                                       req_0))))))
@@ -34930,7 +34933,7 @@
                                                                             (values
                                                                              id:prefix230_1
                                                                              spec231_0))))
-                                                                      (raise-syntax-error$1
+                                                                      (1/raise-syntax-error
                                                                        #f
                                                                        "bad syntax"
                                                                        req_0)))
@@ -34942,7 +34945,7 @@
                                                                        prefix227_1
                                                                        id:prefix228_0
                                                                        spec229_0)))))))
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             req_0)))
@@ -34980,7 +34983,7 @@
                                                  (check-nested_1
                                                   'justspaceless)
                                                  (let ((s_0
-                                                        (if (syntax?$1 req_0)
+                                                        (if (1/syntax? req_0)
                                                           (syntax-e$1 req_0)
                                                           req_0)))
                                                    (call-with-values
@@ -34996,7 +34999,7 @@
                                                              (let ((s_1
                                                                     (cdr s_0)))
                                                                (let ((s_2
-                                                                      (if (syntax?$1
+                                                                      (if (1/syntax?
                                                                            s_1)
                                                                         (syntax-e$1
                                                                          s_1)
@@ -35015,7 +35018,7 @@
                                                                                       (cdr
                                                                                        s_2)))
                                                                                  (let ((s_4
-                                                                                        (if (syntax?$1
+                                                                                        (if (1/syntax?
                                                                                              s_3)
                                                                                           (syntax-e$1
                                                                                            s_3)
@@ -35025,7 +35028,7 @@
                                                                                            s_4)))
                                                                                      (if (not
                                                                                           flat-s_0)
-                                                                                       (raise-syntax-error$1
+                                                                                       (1/raise-syntax-error
                                                                                         #f
                                                                                         "bad syntax"
                                                                                         req_0)
@@ -35048,7 +35051,7 @@
                                                                                                                  (let ((id_1
                                                                                                                         (let ((id241_0
                                                                                                                                (if (let ((or-part_0
-                                                                                                                                          (if (syntax?$1
+                                                                                                                                          (if (1/syntax?
                                                                                                                                                s_5)
                                                                                                                                             (symbol?
                                                                                                                                              (syntax-e$1
@@ -35059,7 +35062,7 @@
                                                                                                                                        (symbol?
                                                                                                                                         s_5)))
                                                                                                                                  s_5
-                                                                                                                                 (raise-syntax-error$1
+                                                                                                                                 (1/raise-syntax-error
                                                                                                                                   #f
                                                                                                                                   "not an identifier"
                                                                                                                                   req_0
@@ -35083,7 +35086,7 @@
                                                                             (values
                                                                              spec239_1
                                                                              id240_0))))
-                                                                      (raise-syntax-error$1
+                                                                      (1/raise-syntax-error
                                                                        #f
                                                                        "bad syntax"
                                                                        req_0)))
@@ -35095,7 +35098,7 @@
                                                                        all-except236_1
                                                                        spec237_0
                                                                        id238_0)))))))
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             req_0)))
@@ -35134,7 +35137,7 @@
                                                    (check-nested_1
                                                     'justspaceless)
                                                    (let ((s_0
-                                                          (if (syntax?$1 req_0)
+                                                          (if (1/syntax? req_0)
                                                             (syntax-e$1 req_0)
                                                             req_0)))
                                                      (call-with-values
@@ -35151,7 +35154,7 @@
                                                                       (cdr
                                                                        s_0)))
                                                                  (let ((s_2
-                                                                        (if (syntax?$1
+                                                                        (if (1/syntax?
                                                                              s_1)
                                                                           (syntax-e$1
                                                                            s_1)
@@ -35165,7 +35168,7 @@
                                                                                       (car
                                                                                        s_2)))
                                                                                  (if (let ((or-part_0
-                                                                                            (if (syntax?$1
+                                                                                            (if (1/syntax?
                                                                                                  s_3)
                                                                                               (symbol?
                                                                                                (syntax-e$1
@@ -35176,7 +35179,7 @@
                                                                                          (symbol?
                                                                                           s_3)))
                                                                                    s_3
-                                                                                   (raise-syntax-error$1
+                                                                                   (1/raise-syntax-error
                                                                                     #f
                                                                                     "not an identifier"
                                                                                     req_0
@@ -35185,7 +35188,7 @@
                                                                                  (cdr
                                                                                   s_2)))
                                                                             (let ((s_4
-                                                                                   (if (syntax?$1
+                                                                                   (if (1/syntax?
                                                                                         s_3)
                                                                                      (syntax-e$1
                                                                                       s_3)
@@ -35204,7 +35207,7 @@
                                                                                                    (cdr
                                                                                                     s_4)))
                                                                                               (let ((s_6
-                                                                                                     (if (syntax?$1
+                                                                                                     (if (1/syntax?
                                                                                                           s_5)
                                                                                                        (syntax-e$1
                                                                                                         s_5)
@@ -35214,7 +35217,7 @@
                                                                                                         s_6)))
                                                                                                   (if (not
                                                                                                        flat-s_0)
-                                                                                                    (raise-syntax-error$1
+                                                                                                    (1/raise-syntax-error
                                                                                                      #f
                                                                                                      "bad syntax"
                                                                                                      req_0)
@@ -35237,7 +35240,7 @@
                                                                                                                               (let ((id_1
                                                                                                                                      (let ((id255_0
                                                                                                                                             (if (let ((or-part_0
-                                                                                                                                                       (if (syntax?$1
+                                                                                                                                                       (if (1/syntax?
                                                                                                                                                             s_7)
                                                                                                                                                          (symbol?
                                                                                                                                                           (syntax-e$1
@@ -35248,7 +35251,7 @@
                                                                                                                                                     (symbol?
                                                                                                                                                      s_7)))
                                                                                                                                               s_7
-                                                                                                                                              (raise-syntax-error$1
+                                                                                                                                              (1/raise-syntax-error
                                                                                                                                                #f
                                                                                                                                                "not an identifier"
                                                                                                                                                req_0
@@ -35272,7 +35275,7 @@
                                                                                          (values
                                                                                           spec253_1
                                                                                           id254_0))))
-                                                                                   (raise-syntax-error$1
+                                                                                   (1/raise-syntax-error
                                                                                     #f
                                                                                     "bad syntax"
                                                                                     req_0)))
@@ -35284,7 +35287,7 @@
                                                                                     id:prefix250_1
                                                                                     spec251_0
                                                                                     id252_0)))))))
-                                                                        (raise-syntax-error$1
+                                                                        (1/raise-syntax-error
                                                                          #f
                                                                          "bad syntax"
                                                                          req_0)))
@@ -35298,7 +35301,7 @@
                                                                          id:prefix247_0
                                                                          spec248_0
                                                                          id249_0)))))))
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               req_0)))
@@ -35343,7 +35346,7 @@
                                                    (check-nested_1
                                                     'justspaceless)
                                                    (let ((s_0
-                                                          (if (syntax?$1 req_0)
+                                                          (if (1/syntax? req_0)
                                                             (syntax-e$1 req_0)
                                                             req_0)))
                                                      (call-with-values
@@ -35360,7 +35363,7 @@
                                                                       (cdr
                                                                        s_0)))
                                                                  (let ((s_2
-                                                                        (if (syntax?$1
+                                                                        (if (1/syntax?
                                                                              s_1)
                                                                           (syntax-e$1
                                                                            s_1)
@@ -35378,7 +35381,7 @@
                                                                                  (cdr
                                                                                   s_2)))
                                                                             (let ((s_4
-                                                                                   (if (syntax?$1
+                                                                                   (if (1/syntax?
                                                                                         s_3)
                                                                                      (syntax-e$1
                                                                                       s_3)
@@ -35392,7 +35395,7 @@
                                                                                                  (car
                                                                                                   s_4)))
                                                                                             (if (let ((or-part_0
-                                                                                                       (if (syntax?$1
+                                                                                                       (if (1/syntax?
                                                                                                             s_5)
                                                                                                          (symbol?
                                                                                                           (syntax-e$1
@@ -35403,7 +35406,7 @@
                                                                                                     (symbol?
                                                                                                      s_5)))
                                                                                               s_5
-                                                                                              (raise-syntax-error$1
+                                                                                              (1/raise-syntax-error
                                                                                                #f
                                                                                                "not an identifier"
                                                                                                req_0
@@ -35413,7 +35416,7 @@
                                                                                                    (cdr
                                                                                                     s_4)))
                                                                                               (let ((s_6
-                                                                                                     (if (syntax?$1
+                                                                                                     (if (1/syntax?
                                                                                                           s_5)
                                                                                                        (syntax-e$1
                                                                                                         s_5)
@@ -35425,7 +35428,7 @@
                                                                                                                 (car
                                                                                                                  s_6)))
                                                                                                            (if (let ((or-part_0
-                                                                                                                      (if (syntax?$1
+                                                                                                                      (if (1/syntax?
                                                                                                                            s_7)
                                                                                                                         (symbol?
                                                                                                                          (syntax-e$1
@@ -35436,7 +35439,7 @@
                                                                                                                    (symbol?
                                                                                                                     s_7)))
                                                                                                              s_7
-                                                                                                             (raise-syntax-error$1
+                                                                                                             (1/raise-syntax-error
                                                                                                               #f
                                                                                                               "not an identifier"
                                                                                                               req_0
@@ -35445,7 +35448,7 @@
                                                                                                            (cdr
                                                                                                             s_6)))
                                                                                                       (let ((s_8
-                                                                                                             (if (syntax?$1
+                                                                                                             (if (1/syntax?
                                                                                                                   s_7)
                                                                                                                (syntax-e$1
                                                                                                                 s_7)
@@ -35455,7 +35458,7 @@
                                                                                                            (if (null?
                                                                                                                 s_8)
                                                                                                              (values)
-                                                                                                             (raise-syntax-error$1
+                                                                                                             (1/raise-syntax-error
                                                                                                               #f
                                                                                                               "bad syntax"
                                                                                                               req_0)))
@@ -35464,7 +35467,7 @@
                                                                                                                   id:from269_0))
                                                                                                              (values
                                                                                                               id:from269_1)))))))
-                                                                                                  (raise-syntax-error$1
+                                                                                                  (1/raise-syntax-error
                                                                                                    #f
                                                                                                    "bad syntax"
                                                                                                    req_0))))))
@@ -35473,7 +35476,7 @@
                                                                                          (values
                                                                                           id:to267_1
                                                                                           id:from268_0))))
-                                                                                   (raise-syntax-error$1
+                                                                                   (1/raise-syntax-error
                                                                                     #f
                                                                                     "bad syntax"
                                                                                     req_0)))
@@ -35485,7 +35488,7 @@
                                                                                     spec264_1
                                                                                     id:to265_0
                                                                                     id:from266_0)))))))
-                                                                        (raise-syntax-error$1
+                                                                        (1/raise-syntax-error
                                                                          #f
                                                                          "bad syntax"
                                                                          req_0)))
@@ -35499,7 +35502,7 @@
                                                                          spec261_0
                                                                          id:to262_0
                                                                          id:from263_0)))))))
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               req_0)))
@@ -36079,7 +36082,7 @@
                                                                   sym_0
                                                                   #f)
                                                                (void)
-                                                               (raise-syntax-error$1
+                                                               (1/raise-syntax-error
                                                                 who60_0
                                                                 "not in nested spec"
                                                                 orig-s78_0
@@ -36317,7 +36320,7 @@
                          #f)
                        #f)))
                 (if (eq? fm_0 'for-meta)
-                  (let ((s_0 (if (syntax?$1 req_1) (syntax-e$1 req_1) req_1)))
+                  (let ((s_0 (if (1/syntax? req_1) (syntax-e$1 req_1) req_1)))
                     (call-with-values
                      (lambda ()
                        (call-with-values
@@ -36326,7 +36329,7 @@
                             (let ((for-meta366_0 (let ((s_1 (car s_0))) s_1)))
                               (let ((s_1 (cdr s_0)))
                                 (let ((s_2
-                                       (if (syntax?$1 s_1)
+                                       (if (1/syntax? s_1)
                                          (syntax-e$1 s_1)
                                          s_1)))
                                   (call-with-values
@@ -36337,14 +36340,14 @@
                                          (let ((spec370_0
                                                 (let ((s_3 (cdr s_2)))
                                                   (let ((s_4
-                                                         (if (syntax?$1 s_3)
+                                                         (if (1/syntax? s_3)
                                                            (syntax-e$1 s_3)
                                                            s_3)))
                                                     (let ((flat-s_0
                                                            (to-syntax-list.1
                                                             s_4)))
                                                       (if (not flat-s_0)
-                                                        (raise-syntax-error$1
+                                                        (1/raise-syntax-error
                                                          #f
                                                          "bad syntax"
                                                          req_1)
@@ -36354,7 +36357,7 @@
                                              (values
                                               phase-level369_1
                                               spec370_0))))
-                                       (raise-syntax-error$1
+                                       (1/raise-syntax-error
                                         #f
                                         "bad syntax"
                                         req_1)))
@@ -36364,7 +36367,7 @@
                                         for-meta366_1
                                         phase-level367_0
                                         spec368_0)))))))
-                            (raise-syntax-error$1 #f "bad syntax" req_1)))
+                            (1/raise-syntax-error #f "bad syntax" req_1)))
                         (lambda (for-meta363_0 phase-level364_0 spec365_0)
                           (values
                            #t
@@ -36376,7 +36379,7 @@
                          (begin
                            (if (phase? p_0)
                              (void)
-                             (raise-syntax-error$1 #f "bad phase" req_1))
+                             (1/raise-syntax-error #f "bad phase" req_1))
                            (let ((new-req_0
                                   (let ((app_0 (phase+ p_0 1)))
                                     (list*
@@ -36390,7 +36393,7 @@
                               req_1)))))))
                   (if (eq? fm_0 'for-syntax)
                     (let ((s_0
-                           (if (syntax?$1 req_1) (syntax-e$1 req_1) req_1)))
+                           (if (1/syntax? req_1) (syntax-e$1 req_1) req_1)))
                       (call-with-values
                        (lambda ()
                          (call-with-values
@@ -36401,20 +36404,20 @@
                                 (let ((spec374_0
                                        (let ((s_1 (cdr s_0)))
                                          (let ((s_2
-                                                (if (syntax?$1 s_1)
+                                                (if (1/syntax? s_1)
                                                   (syntax-e$1 s_1)
                                                   s_1)))
                                            (let ((flat-s_0
                                                   (to-syntax-list.1 s_2)))
                                              (if (not flat-s_0)
-                                               (raise-syntax-error$1
+                                               (1/raise-syntax-error
                                                 #f
                                                 "bad syntax"
                                                 req_1)
                                                flat-s_0))))))
                                   (let ((for-syntax373_1 for-syntax373_0))
                                     (values for-syntax373_1 spec374_0))))
-                              (raise-syntax-error$1 #f "bad syntax" req_1)))
+                              (1/raise-syntax-error #f "bad syntax" req_1)))
                           (lambda (for-syntax371_0 spec372_0)
                             (values #t for-syntax371_0 spec372_0))))
                        (lambda (ok?_0 for-syntax371_0 spec372_0)
@@ -36426,7 +36429,7 @@
                            (datum->syntax$1 req_1 new-req_0 req_1 req_1)))))
                     (if (eq? fm_0 'for-template)
                       (let ((s_0
-                             (if (syntax?$1 req_1) (syntax-e$1 req_1) req_1)))
+                             (if (1/syntax? req_1) (syntax-e$1 req_1) req_1)))
                         (call-with-values
                          (lambda ()
                            (call-with-values
@@ -36437,13 +36440,13 @@
                                   (let ((spec378_0
                                          (let ((s_1 (cdr s_0)))
                                            (let ((s_2
-                                                  (if (syntax?$1 s_1)
+                                                  (if (1/syntax? s_1)
                                                     (syntax-e$1 s_1)
                                                     s_1)))
                                              (let ((flat-s_0
                                                     (to-syntax-list.1 s_2)))
                                                (if (not flat-s_0)
-                                                 (raise-syntax-error$1
+                                                 (1/raise-syntax-error
                                                   #f
                                                   "bad syntax"
                                                   req_1)
@@ -36451,7 +36454,7 @@
                                     (let ((for-template377_1
                                            for-template377_0))
                                       (values for-template377_1 spec378_0))))
-                                (raise-syntax-error$1 #f "bad syntax" req_1)))
+                                (1/raise-syntax-error #f "bad syntax" req_1)))
                             (lambda (for-template375_0 spec376_0)
                               (values #t for-template375_0 spec376_0))))
                          (lambda (ok?_0 for-template375_0 spec376_0)
@@ -36463,7 +36466,7 @@
                              (datum->syntax$1 req_1 new-req_0 req_1 req_1)))))
                       (if (eq? fm_0 'for-label)
                         (let ((s_0
-                               (if (syntax?$1 req_1)
+                               (if (1/syntax? req_1)
                                  (syntax-e$1 req_1)
                                  req_1)))
                           (call-with-values
@@ -36476,20 +36479,20 @@
                                     (let ((spec382_0
                                            (let ((s_1 (cdr s_0)))
                                              (let ((s_2
-                                                    (if (syntax?$1 s_1)
+                                                    (if (1/syntax? s_1)
                                                       (syntax-e$1 s_1)
                                                       s_1)))
                                                (let ((flat-s_0
                                                       (to-syntax-list.1 s_2)))
                                                  (if (not flat-s_0)
-                                                   (raise-syntax-error$1
+                                                   (1/raise-syntax-error
                                                     #f
                                                     "bad syntax"
                                                     req_1)
                                                    flat-s_0))))))
                                       (let ((for-label381_1 for-label381_0))
                                         (values for-label381_1 spec382_0))))
-                                  (raise-syntax-error$1
+                                  (1/raise-syntax-error
                                    #f
                                    "bad syntax"
                                    req_1)))
@@ -36507,7 +36510,7 @@
                                 req_1)))))
                         (if (eq? fm_0 'just-meta)
                           (let ((s_0
-                                 (if (syntax?$1 req_1)
+                                 (if (1/syntax? req_1)
                                    (syntax-e$1 req_1)
                                    req_1)))
                             (call-with-values
@@ -36519,7 +36522,7 @@
                                            (let ((s_1 (car s_0))) s_1)))
                                       (let ((s_1 (cdr s_0)))
                                         (let ((s_2
-                                               (if (syntax?$1 s_1)
+                                               (if (1/syntax? s_1)
                                                  (syntax-e$1 s_1)
                                                  s_1)))
                                           (call-with-values
@@ -36531,7 +36534,7 @@
                                                  (let ((spec390_0
                                                         (let ((s_3 (cdr s_2)))
                                                           (let ((s_4
-                                                                 (if (syntax?$1
+                                                                 (if (1/syntax?
                                                                       s_3)
                                                                    (syntax-e$1
                                                                     s_3)
@@ -36541,7 +36544,7 @@
                                                                     s_4)))
                                                               (if (not
                                                                    flat-s_0)
-                                                                (raise-syntax-error$1
+                                                                (1/raise-syntax-error
                                                                  #f
                                                                  "bad syntax"
                                                                  req_1)
@@ -36551,7 +36554,7 @@
                                                      (values
                                                       phase-level389_1
                                                       spec390_0))))
-                                               (raise-syntax-error$1
+                                               (1/raise-syntax-error
                                                 #f
                                                 "bad syntax"
                                                 req_1)))
@@ -36562,7 +36565,7 @@
                                                 just-meta386_1
                                                 phase-level387_0
                                                 spec388_0)))))))
-                                    (raise-syntax-error$1
+                                    (1/raise-syntax-error
                                      #f
                                      "bad syntax"
                                      req_1)))
@@ -37093,7 +37096,7 @@
 (define syntax-line$2 syntax-line)
 (define syntax-source$2 syntax-source)
 (define syntax-e$2 syntax-e)
-(define 1/syntax? syntax?)
+(define syntax?$1 syntax?)
 (define correlated? (lambda (e_0) (syntax? e_0)))
 (define datum->correlated
   (let ((datum->correlated_0
@@ -38481,16 +38484,16 @@
          s
          v
          'count))))))
-(define finish_2543
+(define finish_2610
   (make-struct-type-install-properties
    '(header)
-   8
+   9
    0
    #f
    null
    (current-inspector)
    #f
-   '(0 1 3 4 6 7)
+   '(0 1 3 4 5 7 8)
    #f
    'header))
 (define struct:header
@@ -38501,13 +38504,13 @@
    (|#%nongenerative-uid| header)
    #f
    #f
-   '(8 . 36)
+   '(9 . 68)
    'make-struct-type
    #f
    #f
    #f
    |#%system-inspector|))
-(define effect_2459 (finish_2543 struct:header))
+(define effect_2459 (finish_2610 struct:header))
 (define header2.1
   (|#%name|
    header
@@ -38586,66 +38589,81 @@
          3
          s
          'require-var-to-import-sym))))))
-(define header-import-sym-to-extra-inspectors_2352
+(define header-module-uses_2352
+  (|#%name| header-module-uses (record-accessor struct:header 4)))
+(define header-module-uses
+  (|#%name|
+   header-module-uses
+   (lambda (s)
+     (if (header?_3140 s)
+       (header-module-uses_2352 s)
+       ($value
+        (impersonate-ref
+         header-module-uses_2352
+         struct:header
+         4
+         s
+         'module-uses))))))
+(define header-import-sym-to-extra-inspectors_2218
   (|#%name|
    header-import-sym-to-extra-inspectors
-   (record-accessor struct:header 4)))
+   (record-accessor struct:header 5)))
 (define header-import-sym-to-extra-inspectors
   (|#%name|
    header-import-sym-to-extra-inspectors
    (lambda (s)
      (if (header?_3140 s)
-       (header-import-sym-to-extra-inspectors_2352 s)
+       (header-import-sym-to-extra-inspectors_2218 s)
        ($value
         (impersonate-ref
-         header-import-sym-to-extra-inspectors_2352
+         header-import-sym-to-extra-inspectors_2218
          struct:header
-         4
+         5
          s
          'import-sym-to-extra-inspectors))))))
-(define header-require-vars-in-order_2218
-  (|#%name| header-require-vars-in-order (record-accessor struct:header 5)))
+(define header-require-vars-in-order_2444
+  (|#%name| header-require-vars-in-order (record-accessor struct:header 6)))
 (define header-require-vars-in-order
   (|#%name|
    header-require-vars-in-order
    (lambda (s)
      (if (header?_3140 s)
-       (header-require-vars-in-order_2218 s)
+       (header-require-vars-in-order_2444 s)
        ($value
         (impersonate-ref
-         header-require-vars-in-order_2218
+         header-require-vars-in-order_2444
          struct:header
-         5
+         6
          s
          'require-vars-in-order))))))
-(define header-define-and-import-syms_2444
-  (|#%name| header-define-and-import-syms (record-accessor struct:header 6)))
+(define header-define-and-import-syms_3129
+  (|#%name| header-define-and-import-syms (record-accessor struct:header 7)))
 (define header-define-and-import-syms
   (|#%name|
    header-define-and-import-syms
    (lambda (s)
      (if (header?_3140 s)
-       (header-define-and-import-syms_2444 s)
+       (header-define-and-import-syms_3129 s)
        ($value
         (impersonate-ref
-         header-define-and-import-syms_2444
+         header-define-and-import-syms_3129
          struct:header
-         6
+         7
          s
          'define-and-import-syms))))))
-(define header-syntax-literals_3129
-  (|#%name| header-syntax-literals (record-accessor struct:header 7)))
+(define header-syntax-literals_3114
+  (|#%name| header-syntax-literals (record-accessor struct:header 8)))
 (define header-syntax-literals
   (|#%name|
    header-syntax-literals
    (lambda (s)
      (if (header?_3140 s)
-       (header-syntax-literals_3129 s)
+       (header-syntax-literals_3114 s)
        ($value
         (impersonate-ref
-         header-syntax-literals_3129
+         header-syntax-literals_3114
          struct:header
-         7
+         8
          s
          'syntax-literals))))))
 (define set-header-binding-syms-in-order!_2287
@@ -38667,22 +38685,22 @@
          s
          v
          'binding-syms-in-order))))))
-(define set-header-require-vars-in-order!_2994
+(define set-header-require-vars-in-order!_2391
   (|#%name|
    set-header-require-vars-in-order!
-   (record-mutator struct:header 5)))
+   (record-mutator struct:header 6)))
 (define set-header-require-vars-in-order!
   (|#%name|
    set-header-require-vars-in-order!
    (lambda (s v)
      (if (header?_3140 s)
-       (set-header-require-vars-in-order!_2994 s v)
+       (set-header-require-vars-in-order!_2391 s v)
        ($value
         (impersonate-set!
-         set-header-require-vars-in-order!_2994
+         set-header-require-vars-in-order!_2391
          struct:header
-         5
-         5
+         6
+         6
          s
          v
          'require-vars-in-order))))))
@@ -38765,16 +38783,18 @@
   (lambda (mpis_0 syntax-literals_0)
     (let ((app_0 (make-hasheq)))
       (let ((app_1 (make-hash)))
-        (let ((app_2 (make-hasheq)))
-          (header2.1
-           mpis_0
-           app_0
-           null
-           app_1
-           app_2
-           null
-           (make-hasheq)
-           syntax-literals_0))))))
+        (let ((app_2 (make-hash)))
+          (let ((app_3 (make-hasheq)))
+            (header2.1
+             mpis_0
+             app_0
+             null
+             app_1
+             app_2
+             app_3
+             null
+             (make-hasheq)
+             syntax-literals_0)))))))
 (define make-variable-uses (lambda () (make-hash)))
 (define add-syntax-literal!
   (lambda (header-or-literals_0 q_0)
@@ -39009,7 +39029,10 @@
             phase14_0
             sym15_0
             extra-inspector16_0)
-     (let ((key_0 (variable-use3.1 (module-use1.1 mpi13_0 phase14_0) sym15_0)))
+     (let ((key_0
+            (variable-use3.1
+             (intern-module-use header12_0 mpi13_0 phase14_0)
+             sym15_0)))
        (let ((variable-uses_0 (header-require-var-to-import-sym header12_0)))
          (let ((prev-var-sym_0 (hash-ref variable-uses_0 key_0 #f)))
            (let ((var-sym_0
@@ -39047,6 +39070,32 @@
                         default_0))))
                  (void))
                var-sym_0))))))))
+(define intern-module-use
+  (lambda (header_0 mpi_0 phase_0)
+    (let ((name_0
+           (if (not (eq? top-level-module-path-index mpi_0))
+             (let ((with-handlers-handler26_0
+                    (|#%name| with-handlers-handler26 (lambda (exn_0) #f))))
+               (let ((bpz_0
+                      (continuation-mark-set-first #f break-enabled-key)))
+                 (call-handled-body
+                  bpz_0
+                  (lambda (e_0)
+                    (select-handler/no-breaks
+                     e_0
+                     bpz_0
+                     (list (cons exn:fail? with-handlers-handler26_0))))
+                  (lambda () (1/module-path-index-resolve mpi_0)))))
+             #f)))
+      (if name_0
+        (let ((key_0 (cons name_0 phase_0)))
+          (let ((module-uses_0 (header-module-uses header_0)))
+            (let ((or-part_0 (hash-ref module-uses_0 key_0 #f)))
+              (if or-part_0
+                or-part_0
+                (let ((mu_0 (module-use1.1 mpi_0 phase_0)))
+                  (begin (hash-set! module-uses_0 key_0 mu_0) mu_0))))))
+        (module-use1.1 mpi_0 phase_0)))))
 (define register-as-defined!
   (lambda (header_0 def-sym_0)
     (hash-set! (header-define-and-import-syms header_0) def-sym_0 'defined)))
@@ -40479,7 +40528,7 @@
                            (if or-part_0
                              or-part_0
                              (let ((or-part_1
-                                    (if (syntax?$1 v_0)
+                                    (if (1/syntax? v_0)
                                       (symbol? (syntax-e$1 v_0))
                                       #f)))
                                (if or-part_1 or-part_1 (void? v_0)))))
@@ -40490,7 +40539,7 @@
               (if name_0
                 (let ((e_0 (datum->correlated s_0 #f)))
                   (let ((v_0
-                         (if (syntax?$1 name_0) (syntax-e$1 name_0) name_0)))
+                         (if (1/syntax? name_0) (syntax-e$1 name_0) name_0)))
                     (let ((e_1 e_0))
                       (syntax-property e_1 'inferred-name v_0))))
                 s_0)))
@@ -40505,7 +40554,7 @@
                  (begin
                    (if (eq? (current-code-inspector) initial-code-inspector)
                      (void)
-                     (raise-syntax-error$1
+                     (1/raise-syntax-error
                       #f
                       "unsafe procedure compilation disallowed by code inspector"
                       orig-s_0))
@@ -46471,18 +46520,18 @@
   (lambda (s_0 phase_0)
     (call-with-values
      (lambda ()
-       (if (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+       (if (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
              (if (pair? s_1)
                (if (let ((s_2 (car s_1)))
                      (let ((or-part_0
-                            (if (syntax?$1 s_2)
+                            (if (1/syntax? s_2)
                               (symbol? (syntax-e$1 s_2))
                               #f)))
                        (if or-part_0 or-part_0 (symbol? s_2))))
                  (let ((s_2 (cdr s_1))) #t)
                  #f)
                #f))
-         (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+         (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
            (let ((id31_0 (let ((s_2 (car s_1))) s_2)))
              (let ((_0 (let ((s_2 (cdr s_1))) s_2)))
                (let ((id31_1 id31_0))
@@ -46836,9 +46885,27 @@
          #f
          (if (filesystem-module-path? path_0)
            #t
-           (if (1/module-path-index? base_0)
+           (if (if (relative-module-path? path_0)
+                 (1/module-path-index? base_0)
+                 #f)
              (filesystem-rooted? base_0)
              #f)))))))
+(define relative-module-path?
+  (lambda (path_0)
+    (if (string? path_0)
+      #t
+      (if (path? path_0)
+        (not (complete-path? path_0))
+        (if (if (pair? path_0) (eq? 'file (car path_0)) #f)
+          (not (complete-path? (cadr path_0)))
+          (if (if (pair? path_0) (eq? 'submod (car path_0)) #f)
+            (let ((p_0 (cadr path_0)))
+              (let ((or-part_0 (equal? p_0 ".")))
+                (if or-part_0
+                  or-part_0
+                  (let ((or-part_1 (equal? p_0 "..")))
+                    (if or-part_1 or-part_1 (relative-module-path? p_0))))))
+            #f))))))
 (define filesystem-module-path?
   (lambda (path_0)
     (if (path? path_0)
@@ -49381,7 +49448,7 @@
                                                                              (parsed-s
                                                                               body_0)))
                                                                         (let ((s_1
-                                                                               (if (syntax?$1
+                                                                               (if (1/syntax?
                                                                                     s_0)
                                                                                  (syntax-e$1
                                                                                   s_0)
@@ -49402,7 +49469,7 @@
                                                                                                   (cdr
                                                                                                    s_1)))
                                                                                              (let ((s_3
-                                                                                                    (if (syntax?$1
+                                                                                                    (if (1/syntax?
                                                                                                          s_2)
                                                                                                       (syntax-e$1
                                                                                                        s_2)
@@ -49412,7 +49479,7 @@
                                                                                                        s_3)))
                                                                                                  (if (not
                                                                                                       flat-s_0)
-                                                                                                   (raise-syntax-error$1
+                                                                                                   (1/raise-syntax-error
                                                                                                     #f
                                                                                                     "bad syntax"
                                                                                                     s_0)
@@ -49422,7 +49489,7 @@
                                                                                         (values
                                                                                          _1
                                                                                          kw79_0))))
-                                                                                  (raise-syntax-error$1
+                                                                                  (1/raise-syntax-error
                                                                                    #f
                                                                                    "bad syntax"
                                                                                    s_0)))
@@ -52820,7 +52887,7 @@
              (|#%name|
               fail
               (lambda ()
-                (raise-syntax-error$1
+                (1/raise-syntax-error
                  #f
                  (format
                   "not allowed in context\n  expansion context: ~a"
@@ -53193,7 +53260,7 @@
              (let ((i_0 (unsafe-car lst_0)))
                (let ((rest_0 (unsafe-cdr lst_0)))
                  (let ((fold-var_1
-                        (if (let ((or-part_0 (syntax?$1 i_0)))
+                        (if (let ((or-part_0 (1/syntax? i_0)))
                               (if or-part_0
                                 or-part_0
                                 (let ((or-part_1 (expanded+parsed? i_0)))
@@ -53212,7 +53279,7 @@
                                                (semi-parsed-begin-for-syntax-body
                                                 i_0)))
                                           (let ((s_1
-                                                 (if (syntax?$1 s_0)
+                                                 (if (1/syntax? s_0)
                                                    (syntax-e$1 s_0)
                                                    s_0)))
                                             (call-with-values
@@ -53228,7 +53295,7 @@
                                                              (let ((s_2
                                                                     (cdr s_1)))
                                                                (let ((s_3
-                                                                      (if (syntax?$1
+                                                                      (if (1/syntax?
                                                                            s_2)
                                                                         (syntax-e$1
                                                                          s_2)
@@ -53238,7 +53305,7 @@
                                                                          s_3)))
                                                                    (if (not
                                                                         flat-s_0)
-                                                                     (raise-syntax-error$1
+                                                                     (1/raise-syntax-error
                                                                       #f
                                                                       "bad syntax"
                                                                       s_0)
@@ -53248,7 +53315,7 @@
                                                           (values
                                                            begin-for-syntax9_1
                                                            _0))))
-                                                    (raise-syntax-error$1
+                                                    (1/raise-syntax-error
                                                      #f
                                                      "bad syntax"
                                                      s_0)))
@@ -53635,7 +53702,7 @@
                              (eq? fs_0 empty-free-id-set))
                            #f))
                         #f)))))
-            (raise-syntax-error$1
+            (1/raise-syntax-error
              #f
              (string-append
               "expanded syntax not in its original lexical context;\n"
@@ -53725,7 +53792,7 @@
             binding21_0
             primitive?22_0
             protected?23_0)
-           (raise-syntax-error$1
+           (1/raise-syntax-error
             #f
             "illegal use of syntax"
             s18_0
@@ -53810,7 +53877,7 @@
                 (root-expand-context/outer-inner ctx31_0))
              (not (1/rename-transformer? t27_0))
              #f)
-         (raise-syntax-error$1
+         (1/raise-syntax-error
           #f
           "encountered a macro binding in form that should be fully expanded"
           s29_0)
@@ -54069,7 +54136,7 @@
                       transformed-s_0
                       use-s_0)
                      (void)))
-                 (if (syntax?$1 transformed-s_0)
+                 (if (1/syntax? transformed-s_0)
                    (void)
                    (raise-arguments-error
                     (syntax-e$1 id_0)
@@ -54876,7 +54943,7 @@
   (lambda (new-s_0 old-s_0)
     (let ((srcloc_0 (syntax-srcloc$1 old-s_0)))
       (if srcloc_0
-        (if (syntax?$1 new-s_0)
+        (if (1/syntax? new-s_0)
           (let ((app_0 (syntax-content* new-s_0)))
             (let ((app_1 (syntax-scopes new-s_0)))
               (let ((app_2 (syntax-shifted-multi-scopes new-s_0)))
@@ -55336,7 +55403,7 @@
                               ...finition-context.rkt:86:2
                               (lambda (s47_0 mode46_0)
                                 (begin
-                                  (if (syntax?$1 s47_0)
+                                  (if (1/syntax? s47_0)
                                     (void)
                                     (raise-argument-error
                                      'definition-context-introducer
@@ -55401,7 +55468,7 @@
                  ids7_0))
               (begin
                 (if (let ((or-part_0 (not s8_0)))
-                      (if or-part_0 or-part_0 (syntax?$1 s8_0)))
+                      (if or-part_0 or-part_0 (1/syntax? s8_0)))
                   (void)
                   (raise-argument-error
                    'syntax-local-bind-syntaxes
@@ -55869,7 +55936,7 @@
                  "internal-definition-context?"
                  intdef11_0))
               (begin
-                (if (syntax?$1 s12_0)
+                (if (1/syntax? s12_0)
                   (void)
                   (raise-argument-error
                    'internal-definition-context-introduce
@@ -55973,7 +56040,7 @@
    internal-definition-context-add-scopes
    (lambda (intdef_0 s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error
           'internal-definition-context-add-scopes
@@ -56417,7 +56484,7 @@
 (define remove-intdef-use-site-scopes
   (lambda (s_0 intdef_0)
     (let ((use-sites_0 (internal-definition-context-use-site-scopes intdef_0)))
-      (if (syntax?$1 s_0)
+      (if (1/syntax? s_0)
         (remove-scopes s_0 (unbox use-sites_0))
         (reverse$1
          (letrec*
@@ -56500,7 +56567,7 @@
    syntax-local-introduce
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-local-introduce "syntax?" s_0))
        (let ((ctx_0 (get-current-expand-context.1 #f 'syntax-local-introduce)))
@@ -56618,7 +56685,7 @@
             ...and/syntax-local.rkt:155:2
             (lambda (s65_0 mode64_0)
               (begin
-                (if (syntax?$1 s65_0)
+                (if (1/syntax? s65_0)
                   (void)
                   (raise-argument-error 'syntax-introducer "syntax?" s65_0))
                 (let ((new-s_0
@@ -56663,7 +56730,7 @@
                      (1/syntax-local-phase-level)
                      phase4_0)))
               (begin
-                (if (syntax?$1 ext-s5_0)
+                (if (1/syntax? ext-s5_0)
                   (void)
                   (raise-argument-error
                    'make-syntax-delta-introducer
@@ -56671,7 +56738,7 @@
                    ext-s5_0))
                 (begin
                   (if (let ((or-part_0 (not base-s6_0)))
-                        (if or-part_0 or-part_0 (syntax?$1 base-s6_0)))
+                        (if or-part_0 or-part_0 (1/syntax? base-s6_0)))
                     (void)
                     (raise-argument-error
                      'make-syntax-delta-introducer
@@ -56719,7 +56786,7 @@
                                         ...and/syntax-local.rkt:181:2
                                         (lambda (s72_0 mode71_0)
                                           (begin
-                                            (if (syntax?$1 s72_0)
+                                            (if (1/syntax? s72_0)
                                               (void)
                                               (raise-argument-error
                                                'syntax-introducer
@@ -57045,7 +57112,7 @@
 (define do-lift-values-expression
   (lambda (who_0 n_0 s_0)
     (begin
-      (if (syntax?$1 s_0) (void) (raise-argument-error who_0 "syntax?" s_0))
+      (if (1/syntax? s_0) (void) (raise-argument-error who_0 "syntax?" s_0))
       (begin
         (if (exact-nonnegative-integer? n_0)
           (void)
@@ -57218,7 +57285,7 @@
    syntax-local-lift-module
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-local-lift-module "syntax?" s_0))
        (let ((ctx_0
@@ -57289,7 +57356,7 @@
                   (|#%name| post-wrap (lambda (s_0 phase_0 lift-ctx_0) s_0))
                   post-wrap31_0)))
            (begin
-             (if (syntax?$1 s43_0)
+             (if (1/syntax? s43_0)
                (void)
                (raise-argument-error who42_0 "syntax?" s43_0))
              (begin
@@ -57385,7 +57452,7 @@
                 (let ((temp117_0 "could not find target context"))
                   (let ((temp119_0
                          (lambda ()
-                           (if (syntax?$1 use-s47_0)
+                           (if (1/syntax? use-s47_0)
                              (void)
                              (raise-argument-error
                               'syntax-local-lift-require
@@ -57664,7 +57731,7 @@
        (if (let ((or-part_0 (1/module-path? mod-path_0)))
              (if or-part_0
                or-part_0
-               (if (syntax?$1 mod-path_0)
+               (if (1/syntax? mod-path_0)
                  (1/module-path? (syntax->datum$1 mod-path_0))
                  #f)))
          (void)
@@ -57684,7 +57751,7 @@
            (let ((mod-name_0
                   (1/module-path-index-resolve
                    (module-path->mpi/context
-                    (if (syntax?$1 mod-path_0)
+                    (if (1/syntax? mod-path_0)
                       (syntax->datum$1 mod-path_0)
                       mod-path_0)
                     ctx_0)
@@ -57827,7 +57894,7 @@
    syntax-source
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-source "syntax?" s_0))
        (let ((srcloc_0 (syntax-srcloc$1 s_0)))
@@ -57837,7 +57904,7 @@
    syntax-line
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-line "syntax?" s_0))
        (let ((srcloc_0 (syntax-srcloc$1 s_0)))
@@ -57847,7 +57914,7 @@
    syntax-column
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-column "syntax?" s_0))
        (let ((srcloc_0 (syntax-srcloc$1 s_0)))
@@ -57857,7 +57924,7 @@
    syntax-position
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-position "syntax?" s_0))
        (let ((srcloc_0 (syntax-srcloc$1 s_0)))
@@ -57867,7 +57934,7 @@
    syntax-span
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-span "syntax?" s_0))
        (let ((srcloc_0 (syntax-srcloc$1 s_0)))
@@ -57907,7 +57974,7 @@
 (define to-srcloc-stx
   (lambda (v_0)
     (if (srcloc? v_0)
-      (if (syntax?$1 empty-syntax)
+      (if (1/syntax? empty-syntax)
         (let ((app_0 (syntax-content* empty-syntax)))
           (let ((app_1 (syntax-scopes empty-syntax)))
             (let ((app_2 (syntax-shifted-multi-scopes empty-syntax)))
@@ -57924,7 +57991,7 @@
       (if (pair? v_0)
         (to-srcloc-stx (list->vector v_0))
         (if (vector? v_0)
-          (if (syntax?$1 empty-syntax)
+          (if (1/syntax? empty-syntax)
             (let ((srcloc2_0
                    (let ((app_0 (vector-ref v_0 0)))
                      (let ((app_1 (vector-ref v_0 1)))
@@ -57955,7 +58022,7 @@
    syntax-e
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-e "syntax?" s_0))
        (syntax-e$1 s_0)))))
@@ -57964,7 +58031,7 @@
    syntax-srcloc
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-srcloc "syntax?" s_0))
        (syntax-srcloc$1 s_0)))))
@@ -57973,12 +58040,12 @@
    syntax->datum
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax->datum "syntax?" s_0))
        (syntax->datum$1 s_0)))))
 (define maybe-syntax->datum
-  (lambda (s_0) (if (syntax?$1 s_0) (syntax->datum$1 s_0) s_0)))
+  (lambda (s_0) (if (1/syntax? s_0) (syntax->datum$1 s_0) s_0)))
 (define 1/datum->syntax
   (let ((datum->syntax_0
          (|#%name|
@@ -57986,7 +58053,7 @@
           (lambda (stx-c4_0 s5_0 stx-l1_0 stx-p2_0 ignored3_0)
             (begin
               (if (let ((or-part_0 (not stx-c4_0)))
-                    (if or-part_0 or-part_0 (syntax?$1 stx-c4_0)))
+                    (if or-part_0 or-part_0 (1/syntax? stx-c4_0)))
                 (void)
                 (raise-argument-error
                  'datum->syntax
@@ -57995,7 +58062,7 @@
               (if (let ((or-part_0 (not stx-l1_0)))
                     (if or-part_0
                       or-part_0
-                      (let ((or-part_1 (syntax?$1 stx-l1_0)))
+                      (let ((or-part_1 (1/syntax? stx-l1_0)))
                         (if or-part_1
                           or-part_1
                           (let ((or-part_2 (srcloc? stx-l1_0)))
@@ -58020,7 +58087,7 @@
                   "                   (or/c exact-nonnegative-integer? #f)))")
                  stx-l1_0))
               (if (let ((or-part_0 (not stx-p2_0)))
-                    (if or-part_0 or-part_0 (syntax?$1 stx-p2_0)))
+                    (if or-part_0 or-part_0 (1/syntax? stx-p2_0)))
                 (void)
                 (raise-argument-error
                  'datum->syntax
@@ -58316,7 +58383,7 @@
    syntax->list
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax->list "syntax?" s_0))
        (syntax->list$1 s_0)))))
@@ -58325,7 +58392,7 @@
    syntax-original?
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-original? "syntax?" s_0))
        (if (syntax-property$1 s_0 original-property-sym)
@@ -58713,7 +58780,7 @@
                      (1/syntax-local-phase-level)
                      phase40_0)))
               (begin
-                (if (syntax?$1 s42_0)
+                (if (1/syntax? s42_0)
                   (void)
                   (raise-argument-error 'syntax-debug-info "syntax?" s42_0))
                 (if (phase? phase_0)
@@ -58735,7 +58802,7 @@
    syntax-shift-phase-level
    (lambda (s_0 phase_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-shift-phase-level "syntax?" s_0))
        (if (phase? phase_0)
@@ -58750,11 +58817,11 @@
    syntax-track-origin
    (lambda (new-stx_0 old-stx_0 id_0)
      (begin
-       (if (syntax?$1 new-stx_0)
+       (if (1/syntax? new-stx_0)
          (void)
          (raise-argument-error 'syntax-track-origin "syntax?" new-stx_0))
        (begin
-         (if (syntax?$1 old-stx_0)
+         (if (1/syntax? old-stx_0)
            (void)
            (raise-argument-error 'syntax-track-origin "syntax?" old-stx_0))
          (begin
@@ -58788,7 +58855,7 @@
                      (1/syntax-local-phase-level)
                      phase43_0)))
               (begin
-                (if (syntax?$1 stx45_0)
+                (if (1/syntax? stx45_0)
                   (void)
                   (raise-argument-error
                    'syntax-bound-symbols
@@ -58808,7 +58875,7 @@
    syntax-bound-phases
    (lambda (stx_0)
      (begin
-       (if (syntax?$1 stx_0)
+       (if (1/syntax? stx_0)
          (void)
          (raise-argument-error 'syntax-bound-phases "syntax?" stx_0))
        (set->list (syntax-mapped-phases stx_0))))))
@@ -58822,7 +58889,7 @@
                      (1/syntax-local-phase-level)
                      phase46_0)))
               (begin
-                (if (syntax?$1 stx48_0)
+                (if (1/syntax? stx48_0)
                   (void)
                   (raise-argument-error
                    'syntax-bound-interned-scope-symbols
@@ -59673,7 +59740,7 @@
                      (1/current-namespace)
                      ns1_0)))
               (begin
-                (if (syntax?$1 s2_0)
+                (if (1/syntax? s2_0)
                   (void)
                   (raise-argument-error
                    'namespace-syntax-introduce
@@ -60067,7 +60134,7 @@
                                                      "  in: ~s")
                                                     sym29_0)))
                                               (|#%app|
-                                               make-exn:fail:syntax$1
+                                               1/make-exn:fail:syntax
                                                app_0
                                                (current-continuation-marks)
                                                null)))))))
@@ -60336,7 +60403,7 @@
           'namespace-call-with-registry-lock
           "(procedure-arity-includes/c 0)"
           thunk_0))
-       (registry-call-with-lock (namespace-module-registry$1 ns_0) thunk_0)))))
+       (registry-call-with-lock (1/namespace-module-registry ns_0) thunk_0)))))
 (define as-expand-time-top-level-bindings
   (lambda (ids_0 s_0 ctx_0)
     (let ((top-level-bind-scope_0
@@ -60431,7 +60498,7 @@
                         (let ((or-part_1 (linklet-directory?$1 s3_0)))
                           (if or-part_1 or-part_1 (linklet-bundle?$1 s3_0)))))
                   (eval-compiled s3_0 ns_0)
-                  (if (if (syntax?$1 s3_0)
+                  (if (if (1/syntax? s3_0)
                         (let ((or-part_0
                                (compiled-in-memory? (1/syntax-e s3_0))))
                           (if or-part_0
@@ -60494,7 +60561,7 @@
                   (let ((cs_0
                          (if (1/compiled-expression? s10_0)
                            (list s10_0)
-                           (if (if (syntax?$1 s10_0)
+                           (if (if (1/syntax? s10_0)
                                  (1/compiled-expression? (1/syntax-e s10_0))
                                  #f)
                              (list (1/syntax-e s10_0))
@@ -61250,7 +61317,7 @@
                                            exp-s_0)
                                           (void)))
                                       (let ((s_2
-                                             (if (syntax?$1 exp-s_0)
+                                             (if (1/syntax? exp-s_0)
                                                (syntax-e$1 exp-s_0)
                                                exp-s_0)))
                                         (call-with-values
@@ -61264,7 +61331,7 @@
                                                   (let ((e166_0
                                                          (let ((s_3 (cdr s_2)))
                                                            (let ((s_4
-                                                                  (if (syntax?$1
+                                                                  (if (1/syntax?
                                                                        s_3)
                                                                     (syntax-e$1
                                                                      s_3)
@@ -61274,7 +61341,7 @@
                                                                      s_4)))
                                                                (if (not
                                                                     flat-s_0)
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   exp-s_0)
@@ -61284,7 +61351,7 @@
                                                       (values
                                                        begin165_1
                                                        e166_0))))
-                                                (raise-syntax-error$1
+                                                (1/raise-syntax-error
                                                  #f
                                                  "bad syntax"
                                                  exp-s_0)))
@@ -61372,7 +61439,7 @@
                                              exp-s_0)
                                             (void)))
                                         (let ((s_2
-                                               (if (syntax?$1 exp-s_0)
+                                               (if (1/syntax? exp-s_0)
                                                  (syntax-e$1 exp-s_0)
                                                  exp-s_0)))
                                           (call-with-values
@@ -61387,7 +61454,7 @@
                                                            (let ((s_3
                                                                   (cdr s_2)))
                                                              (let ((s_4
-                                                                    (if (syntax?$1
+                                                                    (if (1/syntax?
                                                                          s_3)
                                                                       (syntax-e$1
                                                                        s_3)
@@ -61397,7 +61464,7 @@
                                                                        s_4)))
                                                                  (if (not
                                                                       flat-s_0)
-                                                                   (raise-syntax-error$1
+                                                                   (1/raise-syntax-error
                                                                     #f
                                                                     "bad syntax"
                                                                     exp-s_0)
@@ -61407,7 +61474,7 @@
                                                         (values
                                                          begin-for-syntax169_1
                                                          e170_0))))
-                                                  (raise-syntax-error$1
+                                                  (1/raise-syntax-error
                                                    #f
                                                    "bad syntax"
                                                    exp-s_0)))
@@ -61518,7 +61585,7 @@
             (loop_0 s_0 phase_0 ns54_0 #t))))))))
 (define maybe-intro
   (lambda (s_0 ns_0)
-    (if (syntax?$1 s_0)
+    (if (1/syntax? s_0)
       s_0
       (1/namespace-syntax-introduce (1/datum->syntax #f s_0) ns_0))))
 (define re-pair
@@ -61648,7 +61715,7 @@
 (define make-parse-top-lifted-require
   (lambda (ns_0 ctx_0)
     (lambda (s_0 phase_0)
-      (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+      (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
         (call-with-values
          (lambda ()
            (call-with-values
@@ -61658,29 +61725,29 @@
                   (let ((req181_0
                          (let ((s_2 (cdr s_1)))
                            (let ((s_3
-                                  (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                  (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                              (if (pair? s_3)
                                (let ((req182_0 (let ((s_4 (car s_3))) s_4)))
                                  (let ((s_4 (cdr s_3)))
                                    (let ((s_5
-                                          (if (syntax?$1 s_4)
+                                          (if (1/syntax? s_4)
                                             (syntax-e$1 s_4)
                                             s_4)))
                                      (call-with-values
                                       (lambda ()
                                         (if (null? s_5)
                                           (values)
-                                          (raise-syntax-error$1
+                                          (1/raise-syntax-error
                                            #f
                                            "bad syntax"
                                            s_0)))
                                       (lambda ()
                                         (let ((req182_1 req182_0))
                                           (values req182_1)))))))
-                               (raise-syntax-error$1 #f "bad syntax" s_0))))))
+                               (1/raise-syntax-error #f "bad syntax" s_0))))))
                     (let ((|#%require180_1| |#%require180_0|))
                       (values |#%require180_1| req181_0))))
-                (raise-syntax-error$1 #f "bad syntax" s_0)))
+                (1/raise-syntax-error #f "bad syntax" s_0)))
             (lambda (|#%require178_0| req179_0)
               (values #t |#%require178_0| req179_0))))
          (lambda (ok?_0 |#%require178_0| req179_0)
@@ -62017,13 +62084,13 @@
    (case-lambda
     ((s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'eval-syntax "syntax?" s_0))
        (|#%app| (1/current-eval) s_0)))
     ((s_0 ns_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'eval-syntax "syntax?" s_0))
        (if (1/namespace? ns_0)
@@ -62047,7 +62114,7 @@
    compile-syntax
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'compile-syntax "syntax?" s_0))
        (|#%app| (1/current-compile) s_0 #f)))))
@@ -62083,7 +62150,7 @@
                      (current-code-inspector)
                      insp3_0)))
               (begin
-                (if (syntax?$1 s4_0)
+                (if (1/syntax? s4_0)
                   (void)
                   (raise-argument-error 'expand-syntax "syntax?" s4_0))
                 (if (inspector? insp_0)
@@ -62128,7 +62195,7 @@
                      (current-code-inspector)
                      insp7_0)))
               (begin
-                (if (syntax?$1 s8_0)
+                (if (1/syntax? s8_0)
                   (void)
                   (raise-argument-error 'expand-syntax-once "syntax?" s8_0))
                 (if (inspector? insp_0)
@@ -62177,7 +62244,7 @@
                      (current-code-inspector)
                      insp11_0)))
               (begin
-                (if (syntax?$1 s12_0)
+                (if (1/syntax? s12_0)
                   (void)
                   (raise-argument-error
                    'expand-syntax-to-top-form
@@ -62207,7 +62274,7 @@
                      (1/current-namespace)
                      ns13_0)))
               (let ((s_0
-                     (if (syntax?$1 given-s14_0)
+                     (if (1/syntax? given-s14_0)
                        given-s14_0
                        (1/datum->syntax #f given-s14_0))))
                 (1/namespace-syntax-introduce s_0 ns_0)))))))
@@ -74747,7 +74814,7 @@
           fail-thunk_0))))))
 (define read-to-syntax
   (lambda (s-exp_0 srcloc_0 rep_0)
-    (if (syntax?$1 empty-syntax)
+    (if (1/syntax? empty-syntax)
       (let ((content*60_0 (datum-intern-literal s-exp_0)))
         (let ((props62_0
                (if (eqv? rep_0 '#\x5b)
@@ -74784,8 +74851,8 @@
 (define read-coerce
   (lambda (for-syntax?_0 v_0 srcloc_0)
     (if (not for-syntax?_0)
-      (if (syntax?$1 v_0) (syntax->datum$1 v_0) v_0)
-      (if (syntax?$1 v_0)
+      (if (1/syntax? v_0) (syntax->datum$1 v_0) v_0)
+      (if (1/syntax? v_0)
         v_0
         (if (list? v_0)
           (read-to-syntax
@@ -74853,7 +74920,7 @@
           locked-dynamic-require
           (lambda (mod16_0 sym17_0 fail-thunk15_0)
             (registry-call-with-lock
-             (namespace-module-registry$1 (1/current-namespace))
+             (1/namespace-module-registry (1/current-namespace))
              (lambda ()
                (if fail-thunk15_0
                  (1/dynamic-require mod16_0 sym17_0 fail-thunk15_0)
@@ -75254,7 +75321,7 @@
                (let ((or-part_1 (1/module-path? v_0)))
                  (if or-part_1
                    or-part_1
-                   (if (syntax?$1 v_0)
+                   (if (1/syntax? v_0)
                      (1/module-path? (syntax->datum$1 v_0))
                      #f)))))
          (void)
@@ -75272,7 +75339,7 @@
     (let ((path_0 (1/current-module-path-for-load)))
       (if path_0
         (begin
-          (if (syntax?$1 path_0)
+          (if (1/syntax? path_0)
             (raise
              (let ((app_0
                     (let ((app_0
@@ -75782,7 +75849,7 @@
                  (let ((fold-var_1
                         (let ((fold-var_1
                                (cons
-                                (if (syntax?$1 v_0) (|#%app| f_0 v_0) v_0)
+                                (if (1/syntax? v_0) (|#%app| f_0 v_0) v_0)
                                 fold-var_0)))
                           (values fold-var_1))))
                    (for-loop_0 fold-var_1 rest_0))))
@@ -76070,7 +76137,7 @@
    syntax-tainted?
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-tainted? "syntax?" s_0))
        (syntax-tainted?$1 s_0)))))
@@ -76080,7 +76147,7 @@
           syntax-arm
           (lambda (s3_0 maybe-insp1_0 use-mode?2_0)
             (begin
-              (if (syntax?$1 s3_0)
+              (if (1/syntax? s3_0)
                 (void)
                 (raise-argument-error 'syntax-arm "syntax?" s3_0))
               (if (let ((or-part_0 (not maybe-insp1_0)))
@@ -76103,7 +76170,7 @@
    syntax-disarm
    (lambda (s_0 maybe-insp_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-disarm "syntax?" s_0))
        (if (let ((or-part_0 (not maybe-insp_0)))
@@ -76120,10 +76187,10 @@
           syntax-rearm
           (lambda (s5_0 from-s6_0 use-mode?4_0)
             (begin
-              (if (syntax?$1 s5_0)
+              (if (1/syntax? s5_0)
                 (void)
                 (raise-argument-error 'syntax-rearm "syntax?" s5_0))
-              (if (syntax?$1 from-s6_0)
+              (if (1/syntax? from-s6_0)
                 (void)
                 (raise-argument-error 'syntax-rearm "syntax?" from-s6_0))
               s5_0)))))
@@ -76138,7 +76205,7 @@
    syntax-taint
    (lambda (s_0)
      (begin
-       (if (syntax?$1 s_0)
+       (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-taint "syntax?" s_0))
        (syntax-taint$1 s_0)))))
@@ -76301,7 +76368,7 @@
                          map-binding-symbol9_0)))
                   (begin
                     (if as-data?5_0
-                      (if (syntax?$1 stx10_0)
+                      (if (1/syntax? stx10_0)
                         (void)
                         (raise-argument-error
                          'syntax-serialize
@@ -77153,11 +77220,11 @@
    'variable-reference-add-attach-dependency!
    'read-syntax
    'read-syntax/recursive))
-(define effect_2295
+(define effect_2354
   (begin
     (void
      (begin
-       (add-core-primitive!.1 #f 'syntax? syntax?$1)
+       (add-core-primitive!.1 #f 'syntax? 1/syntax?)
        (add-core-primitive!.1 #f 'syntax-e 1/syntax-e)
        (add-core-primitive!.1 #f 'syntax->datum 1/syntax->datum)
        (add-core-primitive!.1 #f 'datum->syntax 1/datum->syntax)
@@ -77263,13 +77330,13 @@
         #f
         'do-raise-syntax-error
         1/do-raise-syntax-error)
-       (add-core-primitive!.1 #f 'raise-syntax-error raise-syntax-error$1)
+       (add-core-primitive!.1 #f 'raise-syntax-error 1/raise-syntax-error)
        (add-core-primitive!.1
         #f
         'struct:exn:fail:syntax
         1/struct:exn:fail:syntax)
-       (add-core-primitive!.1 #f 'exn:fail:syntax make-exn:fail:syntax$1)
-       (add-core-primitive!.1 #f 'make-exn:fail:syntax make-exn:fail:syntax$1)
+       (add-core-primitive!.1 #f 'exn:fail:syntax 1/make-exn:fail:syntax)
+       (add-core-primitive!.1 #f 'make-exn:fail:syntax 1/make-exn:fail:syntax)
        (add-core-primitive!.1 #f 'exn:fail:syntax? 1/exn:fail:syntax?)
        (add-core-primitive!.1
         #f
@@ -77282,11 +77349,11 @@
        (add-core-primitive!.1
         #f
         'exn:fail:syntax:unbound
-        make-exn:fail:syntax:unbound$1)
+        1/make-exn:fail:syntax:unbound)
        (add-core-primitive!.1
         #f
         'make-exn:fail:syntax:unbound
-        make-exn:fail:syntax:unbound$1)
+        1/make-exn:fail:syntax:unbound)
        (add-core-primitive!.1
         #f
         'exn:fail:syntax:unbound?
@@ -77609,7 +77676,7 @@
        (add-core-primitive!.1
         #f
         'namespace-module-registry
-        namespace-module-registry$1)
+        1/namespace-module-registry)
        (add-core-primitive!.1 #f 'namespace? 1/namespace?)
        (add-core-primitive!.1
         #f
@@ -78980,11 +79047,11 @@
         #f)
       (if (1/compiled-module-expression? (1/syntax-e exp_0))
         exp_0
-        (if (if (syntax?$1 exp_0)
+        (if (if (1/syntax? exp_0)
               (if (pair? (1/syntax-e exp_0))
                 (if (eq? 'module (1/syntax-e (car (1/syntax-e exp_0))))
                   (let ((r_0 (cdr (1/syntax-e exp_0))))
-                    (let ((r_1 (if (syntax?$1 r_0) (1/syntax-e r_0) r_0)))
+                    (let ((r_1 (if (1/syntax? r_0) (1/syntax-e r_0) r_0)))
                       (if (pair? r_1) (identifier? (car r_1)) #f)))
                   #f)
                 #f)
@@ -79367,7 +79434,7 @@
             (let ((ns-hts_0
                    (if name_0
                      (registry-table-ref
-                      (namespace-module-registry$1 (1/current-namespace)))
+                      (1/namespace-module-registry (1/current-namespace)))
                      #f)))
               (let ((use-path/src_0
                      (if ns-hts_0 (hash-ref (cdr ns-hts_0) name_0 #f) #f)))
@@ -79570,7 +79637,7 @@
       (let ((hts_0
              (let ((or-part_0
                     (registry-table-ref
-                     (namespace-module-registry$1 (1/current-namespace)))))
+                     (1/namespace-module-registry (1/current-namespace)))))
                (if or-part_0
                  or-part_0
                  (let ((hts_0
@@ -79578,7 +79645,7 @@
                           (cons app_0 (make-hasheq)))))
                    (begin
                      (registry-table-set!
-                      (namespace-module-registry$1 (1/current-namespace))
+                      (1/namespace-module-registry (1/current-namespace))
                       hts_0)
                      hts_0))))))
         (begin
@@ -79591,7 +79658,7 @@
                      s_0)))
               (let ((from-hts_0
                      (registry-table-ref
-                      (namespace-module-registry$1 from-namespace_0))))
+                      (1/namespace-module-registry from-namespace_0))))
                 (let ((root-name_1 root-name_0))
                   (if from-hts_0
                     (let ((use-path/src_0
@@ -79613,8 +79680,8 @@
     (begin
       (if (1/module-path? s_0)
         (void)
-        (if (syntax?$1 stx_0)
-          (raise-syntax-error$1 #f "bad module path" stx_0)
+        (if (1/syntax? stx_0)
+          (1/raise-syntax-error #f "bad module path" stx_0)
           (raise-argument-error
            'standard-module-name-resolver
            "module-path?"
@@ -79629,7 +79696,7 @@
            relto_0))
         (begin
           (if (let ((or-part_0 (not stx_0)))
-                (if or-part_0 or-part_0 (syntax?$1 stx_0)))
+                (if or-part_0 or-part_0 (1/syntax? stx_0)))
             (void)
             (raise-argument-error
              'standard-module-name-resolver
@@ -79779,7 +79846,7 @@
                                (|#%name|
                                 get-reg
                                 (lambda ()
-                                  (namespace-module-registry$1
+                                  (1/namespace-module-registry
                                    (1/current-namespace))))))
                           (let ((show-collection-err_0
                                  (|#%name|
@@ -80147,7 +80214,7 @@
                                                      or-part_0
                                                      (vector? s-parsed_0))))
                                               (if stx_0
-                                                (raise-syntax-error$1
+                                                (1/raise-syntax-error
                                                  'require
                                                  (format
                                                   "bad module path~a"
@@ -80804,7 +80871,7 @@
                                                   exp-body_0)
                                                  (void)))
                                              (let ((s_0
-                                                    (if (syntax?$1 exp-body_0)
+                                                    (if (1/syntax? exp-body_0)
                                                       (syntax-e$1 exp-body_0)
                                                       exp-body_0)))
                                                (call-with-values
@@ -80822,7 +80889,7 @@
                                                                        (cdr
                                                                         s_0)))
                                                                   (let ((s_2
-                                                                         (if (syntax?$1
+                                                                         (if (1/syntax?
                                                                               s_1)
                                                                            (syntax-e$1
                                                                             s_1)
@@ -80832,7 +80899,7 @@
                                                                             s_2)))
                                                                       (if (not
                                                                            flat-s_0)
-                                                                        (raise-syntax-error$1
+                                                                        (1/raise-syntax-error
                                                                          #f
                                                                          "bad syntax"
                                                                          exp-body_0)
@@ -80842,7 +80909,7 @@
                                                              (values
                                                               begin83_1
                                                               e84_0))))
-                                                       (raise-syntax-error$1
+                                                       (1/raise-syntax-error
                                                         #f
                                                         "bad syntax"
                                                         exp-body_0)))
@@ -80902,7 +80969,7 @@
                                                     exp-body_0)
                                                    (void)))
                                                (let ((s_0
-                                                      (if (syntax?$1
+                                                      (if (1/syntax?
                                                            exp-body_0)
                                                         (syntax-e$1 exp-body_0)
                                                         exp-body_0)))
@@ -80919,7 +80986,7 @@
                                                            (let ((s_1
                                                                   (cdr s_0)))
                                                              (let ((s_2
-                                                                    (if (syntax?$1
+                                                                    (if (1/syntax?
                                                                          s_1)
                                                                       (syntax-e$1
                                                                        s_1)
@@ -80933,7 +81000,7 @@
                                                                                   (car
                                                                                    s_2)))
                                                                              (let ((s_4
-                                                                                    (if (syntax?$1
+                                                                                    (if (1/syntax?
                                                                                          s_3)
                                                                                       (syntax-e$1
                                                                                        s_3)
@@ -80943,7 +81010,7 @@
                                                                                        s_4)))
                                                                                  (if (not
                                                                                       flat-s_0)
-                                                                                   (raise-syntax-error$1
+                                                                                   (1/raise-syntax-error
                                                                                     #f
                                                                                     "bad syntax"
                                                                                     exp-body_0)
@@ -80966,7 +81033,7 @@
                                                                                                              (let ((id_1
                                                                                                                     (let ((id94_0
                                                                                                                            (if (let ((or-part_0
-                                                                                                                                      (if (syntax?$1
+                                                                                                                                      (if (1/syntax?
                                                                                                                                            s_5)
                                                                                                                                         (symbol?
                                                                                                                                          (syntax-e$1
@@ -80977,7 +81044,7 @@
                                                                                                                                    (symbol?
                                                                                                                                     s_5)))
                                                                                                                              s_5
-                                                                                                                             (raise-syntax-error$1
+                                                                                                                             (1/raise-syntax-error
                                                                                                                               #f
                                                                                                                               "not an identifier"
                                                                                                                               exp-body_0
@@ -81001,7 +81068,7 @@
                                                                                     (cdr
                                                                                      s_2)))
                                                                                (let ((s_4
-                                                                                      (if (syntax?$1
+                                                                                      (if (1/syntax?
                                                                                            s_3)
                                                                                         (syntax-e$1
                                                                                          s_3)
@@ -81017,7 +81084,7 @@
                                                                                             (cdr
                                                                                              s_4)))
                                                                                        (let ((s_6
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_5)
                                                                                                 (syntax-e$1
                                                                                                  s_5)
@@ -81027,7 +81094,7 @@
                                                                                             (if (null?
                                                                                                  s_6)
                                                                                               (values)
-                                                                                              (raise-syntax-error$1
+                                                                                              (1/raise-syntax-error
                                                                                                #f
                                                                                                "bad syntax"
                                                                                                exp-body_0)))
@@ -81036,7 +81103,7 @@
                                                                                                    rhs93_0))
                                                                                               (values
                                                                                                rhs93_1)))))))
-                                                                                   (raise-syntax-error$1
+                                                                                   (1/raise-syntax-error
                                                                                     #f
                                                                                     "bad syntax"
                                                                                     exp-body_0))))))
@@ -81045,7 +81112,7 @@
                                                                           (values
                                                                            id91_1
                                                                            rhs92_0))))
-                                                                    (raise-syntax-error$1
+                                                                    (1/raise-syntax-error
                                                                      #f
                                                                      "bad syntax"
                                                                      exp-body_0)))
@@ -81057,7 +81124,7 @@
                                                                      define-values88_1
                                                                      id89_0
                                                                      rhs90_0)))))))
-                                                         (raise-syntax-error$1
+                                                         (1/raise-syntax-error
                                                           #f
                                                           "bad syntax"
                                                           exp-body_0)))
@@ -81407,7 +81474,7 @@
                                                       exp-body_0)
                                                      (void)))
                                                  (let ((s_0
-                                                        (if (syntax?$1
+                                                        (if (1/syntax?
                                                              exp-body_0)
                                                           (syntax-e$1
                                                            exp-body_0)
@@ -81425,7 +81492,7 @@
                                                              (let ((s_1
                                                                     (cdr s_0)))
                                                                (let ((s_2
-                                                                      (if (syntax?$1
+                                                                      (if (1/syntax?
                                                                            s_1)
                                                                         (syntax-e$1
                                                                          s_1)
@@ -81439,7 +81506,7 @@
                                                                                     (car
                                                                                      s_2)))
                                                                                (let ((s_4
-                                                                                      (if (syntax?$1
+                                                                                      (if (1/syntax?
                                                                                            s_3)
                                                                                         (syntax-e$1
                                                                                          s_3)
@@ -81449,7 +81516,7 @@
                                                                                          s_4)))
                                                                                    (if (not
                                                                                         flat-s_0)
-                                                                                     (raise-syntax-error$1
+                                                                                     (1/raise-syntax-error
                                                                                       #f
                                                                                       "bad syntax"
                                                                                       exp-body_0)
@@ -81472,7 +81539,7 @@
                                                                                                                (let ((id_1
                                                                                                                       (let ((id120_0
                                                                                                                              (if (let ((or-part_0
-                                                                                                                                        (if (syntax?$1
+                                                                                                                                        (if (1/syntax?
                                                                                                                                              s_5)
                                                                                                                                           (symbol?
                                                                                                                                            (syntax-e$1
@@ -81483,7 +81550,7 @@
                                                                                                                                      (symbol?
                                                                                                                                       s_5)))
                                                                                                                                s_5
-                                                                                                                               (raise-syntax-error$1
+                                                                                                                               (1/raise-syntax-error
                                                                                                                                 #f
                                                                                                                                 "not an identifier"
                                                                                                                                 exp-body_0
@@ -81507,7 +81574,7 @@
                                                                                       (cdr
                                                                                        s_2)))
                                                                                  (let ((s_4
-                                                                                        (if (syntax?$1
+                                                                                        (if (1/syntax?
                                                                                              s_3)
                                                                                           (syntax-e$1
                                                                                            s_3)
@@ -81523,7 +81590,7 @@
                                                                                               (cdr
                                                                                                s_4)))
                                                                                          (let ((s_6
-                                                                                                (if (syntax?$1
+                                                                                                (if (1/syntax?
                                                                                                      s_5)
                                                                                                   (syntax-e$1
                                                                                                    s_5)
@@ -81533,7 +81600,7 @@
                                                                                               (if (null?
                                                                                                    s_6)
                                                                                                 (values)
-                                                                                                (raise-syntax-error$1
+                                                                                                (1/raise-syntax-error
                                                                                                  #f
                                                                                                  "bad syntax"
                                                                                                  exp-body_0)))
@@ -81542,7 +81609,7 @@
                                                                                                      rhs119_0))
                                                                                                 (values
                                                                                                  rhs119_1)))))))
-                                                                                     (raise-syntax-error$1
+                                                                                     (1/raise-syntax-error
                                                                                       #f
                                                                                       "bad syntax"
                                                                                       exp-body_0))))))
@@ -81551,7 +81618,7 @@
                                                                             (values
                                                                              id117_1
                                                                              rhs118_0))))
-                                                                      (raise-syntax-error$1
+                                                                      (1/raise-syntax-error
                                                                        #f
                                                                        "bad syntax"
                                                                        exp-body_0)))
@@ -81563,7 +81630,7 @@
                                                                        define-syntaxes114_1
                                                                        id115_0
                                                                        rhs116_0)))))))
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             exp-body_0)))
@@ -81925,7 +81992,7 @@
                    #f
                    (cons 'begin original-bodys8_0)
                    source9_0)))
-             (raise-syntax-error$1
+             (1/raise-syntax-error
               app_0
               "the last form is not an expression"
               app_1
@@ -82817,7 +82884,7 @@
                                  (unflatten-like-formals keys_0 formals_0)
                                  sc-formals_0)
                                exp-body_0))))))))))))))))
-(define effect_2191
+(define effect_2711
   (begin
     (void
      (add-core-form!*
@@ -82828,7 +82895,7 @@
                  (expand-context/inner-observer
                   (root-expand-context/outer-inner ctx_0))))
             (if obs_0 (call-expand-observe obs_0 'prim-lambda s_0) (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -82836,7 +82903,7 @@
                   (if (pair? s_1)
                     (let ((lambda41_0 (let ((s_2 (car s_1))) s_2)))
                       (let ((s_2 (cdr s_1)))
-                        (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                        (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                           (call-with-values
                            (lambda ()
                              (if (pair? s_3)
@@ -82844,29 +82911,29 @@
                                  (let ((body45_0
                                         (let ((s_4 (cdr s_3)))
                                           (let ((s_5
-                                                 (if (syntax?$1 s_4)
+                                                 (if (1/syntax? s_4)
                                                    (syntax-e$1 s_4)
                                                    s_4)))
                                             (let ((flat-s_0
                                                    (to-syntax-list.1 s_5)))
                                               (if (not flat-s_0)
-                                                (raise-syntax-error$1
+                                                (1/raise-syntax-error
                                                  #f
                                                  "bad syntax"
                                                  s_0)
                                                 (if (null? flat-s_0)
-                                                  (raise-syntax-error$1
+                                                  (1/raise-syntax-error
                                                    #f
                                                    "bad syntax"
                                                    s_0)
                                                   flat-s_0)))))))
                                    (let ((formals44_1 formals44_0))
                                      (values formals44_1 body45_0))))
-                               (raise-syntax-error$1 #f "bad syntax" s_0)))
+                               (1/raise-syntax-error #f "bad syntax" s_0)))
                            (lambda (formals42_0 body43_0)
                              (let ((lambda41_1 lambda41_0))
                                (values lambda41_1 formals42_0 body43_0)))))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (lambda38_0 formals39_0 body40_0)
                   (values #t lambda38_0 formals39_0 body40_0))))
              (lambda (ok?_0 lambda38_0 formals39_0 body40_0)
@@ -82881,13 +82948,13 @@
                       (let ((temp50_0 (list* lambda38_0 formals_0 body_0)))
                         (rebuild.1 #t rebuild-s_0 temp50_0)))))))))))))
     (void)))
-(define effect_2092
+(define effect_1963
   (begin
     (void
      (add-core-form!*
       'λ
       (lambda (s_0)
-        (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+        (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
           (call-with-values
            (lambda ()
              (call-with-values
@@ -82895,7 +82962,7 @@
                 (if (pair? s_1)
                   (let ((lam-id54_0 (let ((s_2 (car s_1))) s_2)))
                     (let ((s_2 (cdr s_1)))
-                      (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                      (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                         (call-with-values
                          (lambda ()
                            (if (pair? s_3)
@@ -82903,29 +82970,29 @@
                                (let ((_0
                                       (let ((s_4 (cdr s_3)))
                                         (let ((s_5
-                                               (if (syntax?$1 s_4)
+                                               (if (1/syntax? s_4)
                                                  (syntax-e$1 s_4)
                                                  s_4)))
                                           (let ((flat-s_0
                                                  (to-syntax-list.1 s_5)))
                                             (if (not flat-s_0)
-                                              (raise-syntax-error$1
+                                              (1/raise-syntax-error
                                                #f
                                                "bad syntax"
                                                s_0)
                                               (if (null? flat-s_0)
-                                                (raise-syntax-error$1
+                                                (1/raise-syntax-error
                                                  #f
                                                  "bad syntax"
                                                  s_0)
                                                 flat-s_0)))))))
                                  (let ((formals57_1 formals57_0))
                                    (values formals57_1 _0))))
-                             (raise-syntax-error$1 #f "bad syntax" s_0)))
+                             (1/raise-syntax-error #f "bad syntax" s_0)))
                          (lambda (formals55_0 _0)
                            (let ((lam-id54_1 lam-id54_0))
                              (values lam-id54_1 formals55_0 _0)))))))
-                  (raise-syntax-error$1 #f "bad syntax" s_0)))
+                  (1/raise-syntax-error #f "bad syntax" s_0)))
               (lambda (lam-id51_0 formals52_0 _0)
                 (values #t lam-id51_0 formals52_0 _0))))
            (lambda (ok?_0 lam-id51_0 formals52_0 _0)
@@ -82956,7 +83023,7 @@
                       s_0
                       s_0)))))))))))
     (void)))
-(define effect_2852
+(define effect_2674
   (begin
     (void
      (add-core-form!*
@@ -82969,7 +83036,7 @@
             (if obs_0
               (call-expand-observe obs_0 'prim-case-lambda s_0)
               (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -82977,12 +83044,12 @@
                   (if (pair? s_1)
                     (let ((case-lambda67_0 (let ((s_2 (car s_1))) s_2)))
                       (let ((s_2 (cdr s_1)))
-                        (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                        (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                           (let ((flat-s_0 (to-syntax-list.1 s_3)))
                             (call-with-values
                              (lambda ()
                                (if (not flat-s_0)
-                                 (raise-syntax-error$1 #f "bad syntax" s_0)
+                                 (1/raise-syntax-error #f "bad syntax" s_0)
                                  (call-with-values
                                   (lambda ()
                                     (letrec*
@@ -82995,7 +83062,7 @@
                                               (let ((rest_0
                                                      (unsafe-cdr lst_0)))
                                                 (let ((s_5
-                                                       (if (syntax?$1 s_4)
+                                                       (if (1/syntax? s_4)
                                                          (syntax-e$1 s_4)
                                                          s_4)))
                                                   (call-with-values
@@ -83015,7 +83082,7 @@
                                                                              (cdr
                                                                               s_5)))
                                                                         (let ((s_7
-                                                                               (if (syntax?$1
+                                                                               (if (1/syntax?
                                                                                     s_6)
                                                                                  (syntax-e$1
                                                                                   s_6)
@@ -83025,13 +83092,13 @@
                                                                                   s_7)))
                                                                             (if (not
                                                                                  flat-s_1)
-                                                                              (raise-syntax-error$1
+                                                                              (1/raise-syntax-error
                                                                                #f
                                                                                "bad syntax"
                                                                                s_0)
                                                                               (if (null?
                                                                                    flat-s_1)
-                                                                                (raise-syntax-error$1
+                                                                                (1/raise-syntax-error
                                                                                  #f
                                                                                  "bad syntax"
                                                                                  s_0)
@@ -83041,7 +83108,7 @@
                                                                    (values
                                                                     formals70_1
                                                                     body71_0))))
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               s_0)))
@@ -83075,11 +83142,11 @@
                                   case-lambda67_1
                                   formals68_0
                                   body69_0))))))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (case-lambda64_0 formals65_0 body66_0)
                   (values #t case-lambda64_0 formals65_0 body66_0))))
              (lambda (ok?_0 case-lambda64_0 formals65_0 body66_0)
-               (let ((s_2 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+               (let ((s_2 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                  (call-with-values
                   (lambda ()
                     (call-with-values
@@ -83089,19 +83156,19 @@
                            (let ((clause75_0
                                   (let ((s_3 (cdr s_2)))
                                     (let ((s_4
-                                           (if (syntax?$1 s_3)
+                                           (if (1/syntax? s_3)
                                              (syntax-e$1 s_3)
                                              s_3)))
                                       (let ((flat-s_0 (to-syntax-list.1 s_4)))
                                         (if (not flat-s_0)
-                                          (raise-syntax-error$1
+                                          (1/raise-syntax-error
                                            #f
                                            "bad syntax"
                                            s_0)
                                           flat-s_0))))))
                              (let ((case-lambda74_1 case-lambda74_0))
                                (values case-lambda74_1 clause75_0))))
-                         (raise-syntax-error$1 #f "bad syntax" s_0)))
+                         (1/raise-syntax-error #f "bad syntax" s_0)))
                      (lambda (case-lambda72_0 clause73_0)
                        (values #t case-lambda72_0 clause73_0))))
                   (lambda (ok?_1 case-lambda72_0 clause73_0)
@@ -83196,18 +83263,18 @@
         (lambda (formals_0)
           (if (identifier? formals_0)
             (list (if sc_0 (add-scope formals_0 sc_0) formals_0))
-            (if (syntax?$1 formals_0)
+            (if (1/syntax? formals_0)
               (let ((p_0 (syntax-e$1 formals_0)))
                 (if (pair? p_0)
                   (loop_0 p_0)
                   (if (null? p_0)
                     null
-                    (raise-syntax-error$1 #f "not an identifier" s_0 p_0))))
+                    (1/raise-syntax-error #f "not an identifier" s_0 p_0))))
               (if (pair? formals_0)
                 (begin
                   (if (identifier? (car formals_0))
                     (void)
-                    (raise-syntax-error$1
+                    (1/raise-syntax-error
                      #f
                      "not an identifier"
                      s_0
@@ -83219,7 +83286,7 @@
                     (cons app_0 (loop_0 (cdr formals_0)))))
                 (if (null? formals_0)
                   null
-                  (raise-syntax-error$1
+                  (1/raise-syntax-error
                    "bad argument sequence"
                    s_0
                    all-formals_0)))))))))
@@ -83238,7 +83305,7 @@
                 (cons
                  app_0
                  (let ((app_1 (cdr keys_1))) (loop_0 app_1 (cdr formals_1)))))
-              (if (syntax?$1 formals_1)
+              (if (1/syntax? formals_1)
                 (loop_0 keys_1 (syntax-e$1 formals_1))
                 (car keys_1))))))))
      (loop_0 keys_0 formals_0))))
@@ -83255,27 +83322,27 @@
          (call-with-values
           (lambda ()
             (if (if syntaxes?2_0 #t #f)
-              (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+              (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                 (call-with-values
                  (lambda ()
                    (if (pair? s_1)
                      (let ((letrec-syntaxes+values93_0
                             (let ((s_2 (car s_1))) s_2)))
                        (let ((s_2 (cdr s_1)))
-                         (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                         (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                            (call-with-values
                             (lambda ()
                               (if (pair? s_3)
                                 (let ((s_4 (car s_3)))
                                   (let ((s_5
-                                         (if (syntax?$1 s_4)
+                                         (if (1/syntax? s_4)
                                            (syntax-e$1 s_4)
                                            s_4)))
                                     (let ((flat-s_0 (to-syntax-list.1 s_5)))
                                       (call-with-values
                                        (lambda ()
                                          (if (not flat-s_0)
-                                           (raise-syntax-error$1
+                                           (1/raise-syntax-error
                                             #f
                                             "bad syntax"
                                             s_0)
@@ -83296,7 +83363,7 @@
                                                                (unsafe-cdr
                                                                 lst_0)))
                                                           (let ((s_7
-                                                                 (if (syntax?$1
+                                                                 (if (1/syntax?
                                                                       s_6)
                                                                    (syntax-e$1
                                                                     s_6)
@@ -83314,7 +83381,7 @@
                                                                                      (car
                                                                                       s_7)))
                                                                                 (let ((s_9
-                                                                                       (if (syntax?$1
+                                                                                       (if (1/syntax?
                                                                                             s_8)
                                                                                          (syntax-e$1
                                                                                           s_8)
@@ -83324,7 +83391,7 @@
                                                                                           s_9)))
                                                                                     (if (not
                                                                                          flat-s_1)
-                                                                                      (raise-syntax-error$1
+                                                                                      (1/raise-syntax-error
                                                                                        #f
                                                                                        "bad syntax"
                                                                                        s_0)
@@ -83347,7 +83414,7 @@
                                                                                                                 (let ((id:trans_2
                                                                                                                        (let ((id:trans132_0
                                                                                                                               (if (let ((or-part_0
-                                                                                                                                         (if (syntax?$1
+                                                                                                                                         (if (1/syntax?
                                                                                                                                               s_10)
                                                                                                                                            (symbol?
                                                                                                                                             (syntax-e$1
@@ -83358,7 +83425,7 @@
                                                                                                                                       (symbol?
                                                                                                                                        s_10)))
                                                                                                                                 s_10
-                                                                                                                                (raise-syntax-error$1
+                                                                                                                                (1/raise-syntax-error
                                                                                                                                  #f
                                                                                                                                  "not an identifier"
                                                                                                                                  s_0
@@ -83382,7 +83449,7 @@
                                                                                        (cdr
                                                                                         s_7)))
                                                                                   (let ((s_9
-                                                                                         (if (syntax?$1
+                                                                                         (if (1/syntax?
                                                                                               s_8)
                                                                                            (syntax-e$1
                                                                                             s_8)
@@ -83398,7 +83465,7 @@
                                                                                                (cdr
                                                                                                 s_9)))
                                                                                           (let ((s_11
-                                                                                                 (if (syntax?$1
+                                                                                                 (if (1/syntax?
                                                                                                       s_10)
                                                                                                    (syntax-e$1
                                                                                                     s_10)
@@ -83408,7 +83475,7 @@
                                                                                                (if (null?
                                                                                                     s_11)
                                                                                                  (values)
-                                                                                                 (raise-syntax-error$1
+                                                                                                 (1/raise-syntax-error
                                                                                                   #f
                                                                                                   "bad syntax"
                                                                                                   s_0)))
@@ -83417,7 +83484,7 @@
                                                                                                       trans-rhs106_0))
                                                                                                  (values
                                                                                                   trans-rhs106_1)))))))
-                                                                                      (raise-syntax-error$1
+                                                                                      (1/raise-syntax-error
                                                                                        #f
                                                                                        "bad syntax"
                                                                                        s_0))))))
@@ -83426,7 +83493,7 @@
                                                                              (values
                                                                               id:trans104_1
                                                                               trans-rhs105_0))))
-                                                                       (raise-syntax-error$1
+                                                                       (1/raise-syntax-error
                                                                         #f
                                                                         "bad syntax"
                                                                         s_0)))
@@ -83466,7 +83533,7 @@
                                        (lambda (id:trans99_0 trans-rhs100_0)
                                          (let ((s_6 (cdr s_3)))
                                            (let ((s_7
-                                                  (if (syntax?$1 s_6)
+                                                  (if (1/syntax? s_6)
                                                     (syntax-e$1 s_6)
                                                     s_6)))
                                              (call-with-values
@@ -83474,7 +83541,7 @@
                                                 (if (pair? s_7)
                                                   (let ((s_8 (car s_7)))
                                                     (let ((s_9
-                                                           (if (syntax?$1 s_8)
+                                                           (if (1/syntax? s_8)
                                                              (syntax-e$1 s_8)
                                                              s_8)))
                                                       (let ((flat-s_1
@@ -83483,7 +83550,7 @@
                                                         (call-with-values
                                                          (lambda ()
                                                            (if (not flat-s_1)
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               s_0)
@@ -83505,7 +83572,7 @@
                                                                                  (unsafe-cdr
                                                                                   lst_0)))
                                                                             (let ((s_11
-                                                                                   (if (syntax?$1
+                                                                                   (if (1/syntax?
                                                                                         s_10)
                                                                                      (syntax-e$1
                                                                                       s_10)
@@ -83523,7 +83590,7 @@
                                                                                                        (car
                                                                                                         s_11)))
                                                                                                   (let ((s_13
-                                                                                                         (if (syntax?$1
+                                                                                                         (if (1/syntax?
                                                                                                               s_12)
                                                                                                            (syntax-e$1
                                                                                                             s_12)
@@ -83533,7 +83600,7 @@
                                                                                                             s_13)))
                                                                                                       (if (not
                                                                                                            flat-s_2)
-                                                                                                        (raise-syntax-error$1
+                                                                                                        (1/raise-syntax-error
                                                                                                          #f
                                                                                                          "bad syntax"
                                                                                                          s_0)
@@ -83556,7 +83623,7 @@
                                                                                                                                   (let ((id:val_2
                                                                                                                                          (let ((id:val135_0
                                                                                                                                                 (if (let ((or-part_0
-                                                                                                                                                           (if (syntax?$1
+                                                                                                                                                           (if (1/syntax?
                                                                                                                                                                 s_14)
                                                                                                                                                              (symbol?
                                                                                                                                                               (syntax-e$1
@@ -83567,7 +83634,7 @@
                                                                                                                                                         (symbol?
                                                                                                                                                          s_14)))
                                                                                                                                                   s_14
-                                                                                                                                                  (raise-syntax-error$1
+                                                                                                                                                  (1/raise-syntax-error
                                                                                                                                                    #f
                                                                                                                                                    "not an identifier"
                                                                                                                                                    s_0
@@ -83591,7 +83658,7 @@
                                                                                                          (cdr
                                                                                                           s_11)))
                                                                                                     (let ((s_13
-                                                                                                           (if (syntax?$1
+                                                                                                           (if (1/syntax?
                                                                                                                 s_12)
                                                                                                              (syntax-e$1
                                                                                                               s_12)
@@ -83607,7 +83674,7 @@
                                                                                                                  (cdr
                                                                                                                   s_13)))
                                                                                                             (let ((s_15
-                                                                                                                   (if (syntax?$1
+                                                                                                                   (if (1/syntax?
                                                                                                                         s_14)
                                                                                                                      (syntax-e$1
                                                                                                                       s_14)
@@ -83617,7 +83684,7 @@
                                                                                                                  (if (null?
                                                                                                                       s_15)
                                                                                                                    (values)
-                                                                                                                   (raise-syntax-error$1
+                                                                                                                   (1/raise-syntax-error
                                                                                                                     #f
                                                                                                                     "bad syntax"
                                                                                                                     s_0)))
@@ -83626,7 +83693,7 @@
                                                                                                                         val-rhs112_0))
                                                                                                                    (values
                                                                                                                     val-rhs112_1)))))))
-                                                                                                        (raise-syntax-error$1
+                                                                                                        (1/raise-syntax-error
                                                                                                          #f
                                                                                                          "bad syntax"
                                                                                                          s_0))))))
@@ -83635,7 +83702,7 @@
                                                                                                (values
                                                                                                 id:val110_1
                                                                                                 val-rhs111_0))))
-                                                                                         (raise-syntax-error$1
+                                                                                         (1/raise-syntax-error
                                                                                           #f
                                                                                           "bad syntax"
                                                                                           s_0)))
@@ -83682,7 +83749,7 @@
                                                                          (cdr
                                                                           s_7)))
                                                                     (let ((s_11
-                                                                           (if (syntax?$1
+                                                                           (if (1/syntax?
                                                                                 s_10)
                                                                              (syntax-e$1
                                                                               s_10)
@@ -83692,13 +83759,13 @@
                                                                               s_11)))
                                                                         (if (not
                                                                              flat-s_2)
-                                                                          (raise-syntax-error$1
+                                                                          (1/raise-syntax-error
                                                                            #f
                                                                            "bad syntax"
                                                                            s_0)
                                                                           (if (null?
                                                                                flat-s_2)
-                                                                            (raise-syntax-error$1
+                                                                            (1/raise-syntax-error
                                                                              #f
                                                                              "bad syntax"
                                                                              s_0)
@@ -83711,7 +83778,7 @@
                                                                 id:val107_1
                                                                 val-rhs108_1
                                                                 body109_0))))))))
-                                                  (raise-syntax-error$1
+                                                  (1/raise-syntax-error
                                                    #f
                                                    "bad syntax"
                                                    s_0)))
@@ -83728,7 +83795,7 @@
                                                    id:val101_0
                                                    val-rhs102_0
                                                    body103_0)))))))))))
-                                (raise-syntax-error$1 #f "bad syntax" s_0)))
+                                (1/raise-syntax-error #f "bad syntax" s_0)))
                             (lambda (id:trans94_0
                                      trans-rhs95_0
                                      id:val96_0
@@ -83743,7 +83810,7 @@
                                  id:val96_0
                                  val-rhs97_0
                                  body98_0)))))))
-                     (raise-syntax-error$1 #f "bad syntax" s_0)))
+                     (1/raise-syntax-error #f "bad syntax" s_0)))
                  (lambda (letrec-syntaxes+values87_0
                           id:trans88_0
                           trans-rhs89_0
@@ -83769,27 +83836,27 @@
             (call-with-values
              (lambda ()
                (if (if (not syntaxes?2_0) #t #f)
-                 (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                 (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                    (call-with-values
                     (lambda ()
                       (if (pair? s_1)
                         (let ((let-values117_0 (let ((s_2 (car s_1))) s_2)))
                           (let ((s_2 (cdr s_1)))
                             (let ((s_3
-                                   (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                   (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                               (call-with-values
                                (lambda ()
                                  (if (pair? s_3)
                                    (let ((s_4 (car s_3)))
                                      (let ((s_5
-                                            (if (syntax?$1 s_4)
+                                            (if (1/syntax? s_4)
                                               (syntax-e$1 s_4)
                                               s_4)))
                                        (let ((flat-s_0 (to-syntax-list.1 s_5)))
                                          (call-with-values
                                           (lambda ()
                                             (if (not flat-s_0)
-                                              (raise-syntax-error$1
+                                              (1/raise-syntax-error
                                                #f
                                                "bad syntax"
                                                s_0)
@@ -83810,7 +83877,7 @@
                                                                   (unsafe-cdr
                                                                    lst_0)))
                                                              (let ((s_7
-                                                                    (if (syntax?$1
+                                                                    (if (1/syntax?
                                                                          s_6)
                                                                       (syntax-e$1
                                                                        s_6)
@@ -83828,7 +83895,7 @@
                                                                                         (car
                                                                                          s_7)))
                                                                                    (let ((s_9
-                                                                                          (if (syntax?$1
+                                                                                          (if (1/syntax?
                                                                                                s_8)
                                                                                             (syntax-e$1
                                                                                              s_8)
@@ -83838,7 +83905,7 @@
                                                                                              s_9)))
                                                                                        (if (not
                                                                                             flat-s_1)
-                                                                                         (raise-syntax-error$1
+                                                                                         (1/raise-syntax-error
                                                                                           #f
                                                                                           "bad syntax"
                                                                                           s_0)
@@ -83861,7 +83928,7 @@
                                                                                                                    (let ((id:val_2
                                                                                                                           (let ((id:val138_0
                                                                                                                                  (if (let ((or-part_0
-                                                                                                                                            (if (syntax?$1
+                                                                                                                                            (if (1/syntax?
                                                                                                                                                  s_10)
                                                                                                                                               (symbol?
                                                                                                                                                (syntax-e$1
@@ -83872,7 +83939,7 @@
                                                                                                                                          (symbol?
                                                                                                                                           s_10)))
                                                                                                                                    s_10
-                                                                                                                                   (raise-syntax-error$1
+                                                                                                                                   (1/raise-syntax-error
                                                                                                                                     #f
                                                                                                                                     "not an identifier"
                                                                                                                                     s_0
@@ -83896,7 +83963,7 @@
                                                                                           (cdr
                                                                                            s_7)))
                                                                                      (let ((s_9
-                                                                                            (if (syntax?$1
+                                                                                            (if (1/syntax?
                                                                                                  s_8)
                                                                                               (syntax-e$1
                                                                                                s_8)
@@ -83912,7 +83979,7 @@
                                                                                                   (cdr
                                                                                                    s_9)))
                                                                                              (let ((s_11
-                                                                                                    (if (syntax?$1
+                                                                                                    (if (1/syntax?
                                                                                                          s_10)
                                                                                                       (syntax-e$1
                                                                                                        s_10)
@@ -83922,7 +83989,7 @@
                                                                                                   (if (null?
                                                                                                        s_11)
                                                                                                     (values)
-                                                                                                    (raise-syntax-error$1
+                                                                                                    (1/raise-syntax-error
                                                                                                      #f
                                                                                                      "bad syntax"
                                                                                                      s_0)))
@@ -83931,7 +83998,7 @@
                                                                                                          val-rhs126_0))
                                                                                                     (values
                                                                                                      val-rhs126_1)))))))
-                                                                                         (raise-syntax-error$1
+                                                                                         (1/raise-syntax-error
                                                                                           #f
                                                                                           "bad syntax"
                                                                                           s_0))))))
@@ -83940,7 +84007,7 @@
                                                                                 (values
                                                                                  id:val124_1
                                                                                  val-rhs125_0))))
-                                                                          (raise-syntax-error$1
+                                                                          (1/raise-syntax-error
                                                                            #f
                                                                            "bad syntax"
                                                                            s_0)))
@@ -83981,19 +84048,19 @@
                                             (let ((body123_0
                                                    (let ((s_6 (cdr s_3)))
                                                      (let ((s_7
-                                                            (if (syntax?$1 s_6)
+                                                            (if (1/syntax? s_6)
                                                               (syntax-e$1 s_6)
                                                               s_6)))
                                                        (let ((flat-s_1
                                                               (to-syntax-list.1
                                                                s_7)))
                                                          (if (not flat-s_1)
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             s_0)
                                                            (if (null? flat-s_1)
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               s_0)
@@ -84005,7 +84072,7 @@
                                                  id:val121_1
                                                  val-rhs122_1
                                                  body123_0))))))))
-                                   (raise-syntax-error$1 #f "bad syntax" s_0)))
+                                   (1/raise-syntax-error #f "bad syntax" s_0)))
                                (lambda (id:val118_0 val-rhs119_0 body120_0)
                                  (let ((let-values117_1 let-values117_0))
                                    (values
@@ -84013,7 +84080,7 @@
                                     id:val118_0
                                     val-rhs119_0
                                     body120_0)))))))
-                        (raise-syntax-error$1 #f "bad syntax" s_0)))
+                        (1/raise-syntax-error #f "bad syntax" s_0)))
                     (lambda (let-values113_0
                              id:val114_0
                              val-rhs115_0
@@ -84039,7 +84106,7 @@
                         #f)))
                  (begin
                    (if (if syntaxes?2_0 (not sc_0) #f)
-                     (raise-syntax-error$1
+                     (1/raise-syntax-error
                       #f
                       "encountered `letrec-syntaxes` in form that should be fully expanded"
                       s_0)
@@ -84235,7 +84302,7 @@
                                      (let ((val-clauses_0
                                             (if syntaxes?2_0
                                               (let ((s_1
-                                                     (if (syntax?$1 s_0)
+                                                     (if (1/syntax? s_0)
                                                        (syntax-e$1 s_0)
                                                        s_0)))
                                                 (call-with-values
@@ -84251,7 +84318,7 @@
                                                           (let ((s_2
                                                                  (cdr s_1)))
                                                             (let ((s_3
-                                                                   (if (syntax?$1
+                                                                   (if (1/syntax?
                                                                         s_2)
                                                                      (syntax-e$1
                                                                       s_2)
@@ -84269,7 +84336,7 @@
                                                                             (cdr
                                                                              s_3)))
                                                                        (let ((s_5
-                                                                              (if (syntax?$1
+                                                                              (if (1/syntax?
                                                                                    s_4)
                                                                                 (syntax-e$1
                                                                                  s_4)
@@ -84283,7 +84350,7 @@
                                                                                             (car
                                                                                              s_5)))
                                                                                        (let ((s_7
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_6)
                                                                                                 (syntax-e$1
                                                                                                  s_6)
@@ -84293,7 +84360,7 @@
                                                                                                  s_7)))
                                                                                            (if (not
                                                                                                 flat-s_0)
-                                                                                             (raise-syntax-error$1
+                                                                                             (1/raise-syntax-error
                                                                                               #f
                                                                                               "bad syntax"
                                                                                               s_0)
@@ -84308,7 +84375,7 @@
                                                                                     (values
                                                                                      clause150_1
                                                                                      _2))))
-                                                                              (raise-syntax-error$1
+                                                                              (1/raise-syntax-error
                                                                                #f
                                                                                "bad syntax"
                                                                                s_0)))
@@ -84320,7 +84387,7 @@
                                                                                _3
                                                                                clause148_0
                                                                                _2)))))))
-                                                                   (raise-syntax-error$1
+                                                                   (1/raise-syntax-error
                                                                     #f
                                                                     "bad syntax"
                                                                     s_0)))
@@ -84333,7 +84400,7 @@
                                                                     _1
                                                                     clause145_0
                                                                     _2)))))))
-                                                        (raise-syntax-error$1
+                                                        (1/raise-syntax-error
                                                          #f
                                                          "bad syntax"
                                                          s_0)))
@@ -84354,7 +84421,7 @@
                                                           _2)
                                                    clause141_0)))
                                               (let ((s_1
-                                                     (if (syntax?$1 s_0)
+                                                     (if (1/syntax? s_0)
                                                        (syntax-e$1 s_0)
                                                        s_0)))
                                                 (call-with-values
@@ -84370,7 +84437,7 @@
                                                           (let ((s_2
                                                                  (cdr s_1)))
                                                             (let ((s_3
-                                                                   (if (syntax?$1
+                                                                   (if (1/syntax?
                                                                         s_2)
                                                                      (syntax-e$1
                                                                       s_2)
@@ -84384,7 +84451,7 @@
                                                                                  (car
                                                                                   s_3)))
                                                                             (let ((s_5
-                                                                                   (if (syntax?$1
+                                                                                   (if (1/syntax?
                                                                                         s_4)
                                                                                      (syntax-e$1
                                                                                       s_4)
@@ -84394,7 +84461,7 @@
                                                                                       s_5)))
                                                                                 (if (not
                                                                                      flat-s_0)
-                                                                                  (raise-syntax-error$1
+                                                                                  (1/raise-syntax-error
                                                                                    #f
                                                                                    "bad syntax"
                                                                                    s_0)
@@ -84409,7 +84476,7 @@
                                                                          (values
                                                                           clause158_1
                                                                           _1))))
-                                                                   (raise-syntax-error$1
+                                                                   (1/raise-syntax-error
                                                                     #f
                                                                     "bad syntax"
                                                                     s_0)))
@@ -84420,7 +84487,7 @@
                                                                     _2
                                                                     clause156_0
                                                                     _1)))))))
-                                                        (raise-syntax-error$1
+                                                        (1/raise-syntax-error
                                                          #f
                                                          "bad syntax"
                                                          s_0)))
@@ -85366,7 +85433,7 @@
       'letrec-syntaxes+values
       (make-let-values-form.1 'prim-letrec-syntaxes+values #t #t #t)))
     (void)))
-(define effect_2396
+(define effect_2824
   (begin
     (void
      (add-core-form!*
@@ -85379,7 +85446,7 @@
             (if obs_0
               (call-expand-observe obs_0 '|prim-#%stratified| s_0)
               (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -85390,14 +85457,14 @@
                       (let ((body214_0
                              (let ((s_2 (cdr s_1)))
                                (let ((s_3
-                                      (if (syntax?$1 s_2)
+                                      (if (1/syntax? s_2)
                                         (syntax-e$1 s_2)
                                         s_2)))
                                  (let ((flat-s_0 (to-syntax-list.1 s_3)))
                                    (if (not flat-s_0)
-                                     (raise-syntax-error$1 #f "bad syntax" s_0)
+                                     (1/raise-syntax-error #f "bad syntax" s_0)
                                      (if (null? flat-s_0)
-                                       (raise-syntax-error$1
+                                       (1/raise-syntax-error
                                         #f
                                         "bad syntax"
                                         s_0)
@@ -85405,7 +85472,7 @@
                         (let ((|#%stratified-body213_1|
                                |#%stratified-body213_0|))
                           (values |#%stratified-body213_1| body214_0))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (|#%stratified-body211_0| body212_0)
                   (values #t |#%stratified-body211_0| body212_0))))
              (lambda (ok?_0 |#%stratified-body211_0| body212_0)
@@ -85426,7 +85493,7 @@
                                exp-body_0))))
                        (rebuild.1 #t rebuild-s_0 temp223_0))))))))))))
     (void)))
-(define effect_2906
+(define effect_2449
   (begin
     (void
      (add-core-form!*
@@ -85437,7 +85504,7 @@
                  (expand-context/inner-observer
                   (root-expand-context/outer-inner ctx_0))))
             (if obs_0 (call-expand-observe obs_0 '|prim-#%datum| s_0) (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -85447,15 +85514,15 @@
                       (let ((datum227_0 (let ((s_2 (cdr s_1))) s_2)))
                         (let ((|#%datum226_1| |#%datum226_0|))
                           (values |#%datum226_1| datum227_0))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (|#%datum224_0| datum225_0)
                   (values #t |#%datum224_0| datum225_0))))
              (lambda (ok?_0 |#%datum224_0| datum225_0)
                (begin
-                 (if (if (syntax?$1 datum225_0)
+                 (if (if (1/syntax? datum225_0)
                        (keyword? (syntax-e$1 datum225_0))
                        #f)
-                   (raise-syntax-error$1
+                   (1/raise-syntax-error
                     '|#%datum|
                     "keyword misused as an expression"
                     #f
@@ -85479,7 +85546,7 @@
                       s_0
                       |#%datum224_0|)))))))))))
     (void)))
-(define effect_2145
+(define effect_2298
   (begin
     (void
      (add-core-form!*
@@ -85490,7 +85557,7 @@
                  (expand-context/inner-observer
                   (root-expand-context/outer-inner ctx_0))))
             (if obs_0 (call-expand-observe obs_0 '|prim-#%app| s_0) (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -85500,16 +85567,16 @@
                       (let ((e234_0
                              (let ((s_2 (cdr s_1)))
                                (let ((s_3
-                                      (if (syntax?$1 s_2)
+                                      (if (1/syntax? s_2)
                                         (syntax-e$1 s_2)
                                         s_2)))
                                  (let ((flat-s_0 (to-syntax-list.1 s_3)))
                                    (if (not flat-s_0)
-                                     (raise-syntax-error$1 #f "bad syntax" s_0)
+                                     (1/raise-syntax-error #f "bad syntax" s_0)
                                      flat-s_0))))))
                         (let ((|#%app233_1| |#%app233_0|))
                           (values |#%app233_1| e234_0))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (|#%app231_0| e232_0)
                   (values #t |#%app231_0| e232_0))))
              (lambda (ok?_0 |#%app231_0| e232_0)
@@ -85532,7 +85599,7 @@
                            s_0)))
                      (let ((prefixless_0 (cdr (syntax-e$1 s_0))))
                        (let ((rebuild-prefixless_0
-                              (if (syntax?$1 prefixless_0)
+                              (if (1/syntax? prefixless_0)
                                 (keep-as-needed.1
                                  #f
                                  #f
@@ -85620,7 +85687,7 @@
                                             rebuild-s_0
                                             temp248_0))))))))))))))))))))))
     (void)))
-(define effect_3183
+(define effect_3103
   (begin
     (void
      (add-core-form!*
@@ -85631,7 +85698,7 @@
                  (expand-context/inner-observer
                   (root-expand-context/outer-inner ctx_0))))
             (if obs_0 (call-expand-observe obs_0 'prim-quote #f) (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -85641,7 +85708,7 @@
                       (let ((datum254_0
                              (let ((s_2 (cdr s_1)))
                                (let ((s_3
-                                      (if (syntax?$1 s_2)
+                                      (if (1/syntax? s_2)
                                         (syntax-e$1 s_2)
                                         s_2)))
                                  (if (pair? s_3)
@@ -85649,27 +85716,27 @@
                                           (let ((s_4 (car s_3))) s_4)))
                                      (let ((s_4 (cdr s_3)))
                                        (let ((s_5
-                                              (if (syntax?$1 s_4)
+                                              (if (1/syntax? s_4)
                                                 (syntax-e$1 s_4)
                                                 s_4)))
                                          (call-with-values
                                           (lambda ()
                                             (if (null? s_5)
                                               (values)
-                                              (raise-syntax-error$1
+                                              (1/raise-syntax-error
                                                #f
                                                "bad syntax"
                                                s_0)))
                                           (lambda ()
                                             (let ((datum255_1 datum255_0))
                                               (values datum255_1)))))))
-                                   (raise-syntax-error$1
+                                   (1/raise-syntax-error
                                     #f
                                     "bad syntax"
                                     s_0))))))
                         (let ((quote253_1 quote253_0))
                           (values quote253_1 datum254_0))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (quote251_0 datum252_0)
                   (values #t quote251_0 datum252_0))))
              (lambda (ok?_0 quote251_0 datum252_0)
@@ -85678,7 +85745,7 @@
                  (parsed-quote14.1 '#f (syntax->datum$1 datum252_0))
                  s_0))))))))
     (void)))
-(define effect_2933
+(define effect_2125
   (begin
     (void
      (add-core-form!*
@@ -85693,28 +85760,28 @@
               (void)))
           (call-with-values
            (lambda ()
-             (if (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+             (if (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                    (if (pair? s_1)
                      (if (let ((s_2 (car s_1))) #t)
                        (let ((s_2 (cdr s_1)))
-                         (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                         (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                            (if (pair? s_3)
                              (if (let ((s_4 (car s_3))) #t)
                                (let ((s_4 (cdr s_3)))
                                  (let ((s_5
-                                        (if (syntax?$1 s_4)
+                                        (if (1/syntax? s_4)
                                           (syntax-e$1 s_4)
                                           s_4)))
                                    (if (pair? s_5)
                                      (if (let ((s_6 (car s_5)))
                                            (let ((s_7
-                                                  (if (syntax?$1 s_6)
+                                                  (if (1/syntax? s_6)
                                                     (syntax-e$1 s_6)
                                                     s_6)))
                                              (eq? kw2186 s_7)))
                                        (let ((s_6 (cdr s_5)))
                                          (let ((s_7
-                                                (if (syntax?$1 s_6)
+                                                (if (1/syntax? s_6)
                                                   (syntax-e$1 s_6)
                                                   s_6)))
                                            (null? s_7)))
@@ -85724,27 +85791,27 @@
                              #f)))
                        #f)
                      #f))
-               (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+               (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                  (let ((quote-syntax258_0 (let ((s_2 (car s_1))) s_2)))
                    (let ((datum259_0
                           (let ((s_2 (cdr s_1)))
                             (let ((s_3
-                                   (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                   (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                               (let ((datum260_0 (let ((s_4 (car s_3))) s_4)))
                                 (let ((s_4 (cdr s_3)))
                                   (let ((s_5
-                                         (if (syntax?$1 s_4)
+                                         (if (1/syntax? s_4)
                                            (syntax-e$1 s_4)
                                            s_4)))
                                     (let ((s_6 (car s_5)))
                                       (let ((s_7
-                                             (if (syntax?$1 s_6)
+                                             (if (1/syntax? s_6)
                                                (syntax-e$1 s_6)
                                                s_6)))
                                         (let ()
                                           (let ((s_8 (cdr s_5)))
                                             (let ((s_9
-                                                   (if (syntax?$1 s_8)
+                                                   (if (1/syntax? s_8)
                                                      (syntax-e$1 s_8)
                                                      s_8)))
                                               (let ()
@@ -85763,7 +85830,7 @@
              (call-with-values
               (lambda ()
                 (if (if (not ok?_0) #t #f)
-                  (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                  (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                     (call-with-values
                      (lambda ()
                        (if (pair? s_1)
@@ -85771,7 +85838,7 @@
                            (let ((datum264_0
                                   (let ((s_2 (cdr s_1)))
                                     (let ((s_3
-                                           (if (syntax?$1 s_2)
+                                           (if (1/syntax? s_2)
                                              (syntax-e$1 s_2)
                                              s_2)))
                                       (if (pair? s_3)
@@ -85779,27 +85846,27 @@
                                                (let ((s_4 (car s_3))) s_4)))
                                           (let ((s_4 (cdr s_3)))
                                             (let ((s_5
-                                                   (if (syntax?$1 s_4)
+                                                   (if (1/syntax? s_4)
                                                      (syntax-e$1 s_4)
                                                      s_4)))
                                               (call-with-values
                                                (lambda ()
                                                  (if (null? s_5)
                                                    (values)
-                                                   (raise-syntax-error$1
+                                                   (1/raise-syntax-error
                                                     #f
                                                     "bad syntax"
                                                     s_0)))
                                                (lambda ()
                                                  (let ((datum265_1 datum265_0))
                                                    (values datum265_1)))))))
-                                        (raise-syntax-error$1
+                                        (1/raise-syntax-error
                                          #f
                                          "bad syntax"
                                          s_0))))))
                              (let ((quote-syntax263_1 quote-syntax263_0))
                                (values quote-syntax263_1 datum264_0))))
-                         (raise-syntax-error$1 #f "bad syntax" s_0)))
+                         (1/raise-syntax-error #f "bad syntax" s_0)))
                      (lambda (quote-syntax261_0 datum262_0)
                        (values #t quote-syntax261_0 datum262_0))))
                   (values #f #f #f)))
@@ -85808,7 +85875,7 @@
                   (begin
                     (reference-records-all-used!
                      (expand-context/outer-reference-records ctx_0))
-                    (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                    (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                       (call-with-values
                        (lambda ()
                          (call-with-values
@@ -85817,7 +85884,7 @@
                               (let ((_0 (let ((s_2 (car s_1))) s_2)))
                                 (let ((s_2 (cdr s_1)))
                                   (let ((s_3
-                                         (if (syntax?$1 s_2)
+                                         (if (1/syntax? s_2)
                                            (syntax-e$1 s_2)
                                            s_2)))
                                     (call-with-values
@@ -85828,7 +85895,7 @@
                                            (let ((kw273_0
                                                   (let ((s_4 (cdr s_3)))
                                                     (let ((s_5
-                                                           (if (syntax?$1 s_4)
+                                                           (if (1/syntax? s_4)
                                                              (syntax-e$1 s_4)
                                                              s_4)))
                                                       (if (pair? s_5)
@@ -85840,7 +85907,7 @@
                                                           (let ((s_6
                                                                  (cdr s_5)))
                                                             (let ((s_7
-                                                                   (if (syntax?$1
+                                                                   (if (1/syntax?
                                                                         s_6)
                                                                      (syntax-e$1
                                                                       s_6)
@@ -85850,7 +85917,7 @@
                                                                  (if (null?
                                                                       s_7)
                                                                    (values)
-                                                                   (raise-syntax-error$1
+                                                                   (1/raise-syntax-error
                                                                     #f
                                                                     "bad syntax"
                                                                     s_0)))
@@ -85859,20 +85926,20 @@
                                                                         kw274_0))
                                                                    (values
                                                                     kw274_1)))))))
-                                                        (raise-syntax-error$1
+                                                        (1/raise-syntax-error
                                                          #f
                                                          "bad syntax"
                                                          s_0))))))
                                              (let ((_2 _1))
                                                (values _2 kw273_0))))
-                                         (raise-syntax-error$1
+                                         (1/raise-syntax-error
                                           #f
                                           "bad syntax"
                                           s_0)))
                                      (lambda (_1 kw271_0)
                                        (let ((_2 _0))
                                          (values _2 _1 kw271_0)))))))
-                              (raise-syntax-error$1 #f "bad syntax" s_0)))
+                              (1/raise-syntax-error #f "bad syntax" s_0)))
                           (lambda (_0 _1 kw268_0) (values #t _0 _1 kw268_0))))
                        (lambda (ok?_2 _0 _1 kw268_0)
                          (if (expand-context/inner-to-parsed?
@@ -85904,7 +85971,7 @@
                         (let ((temp278_0 (list quote-syntax261_0 datum-s_0)))
                           (rebuild.1 #t s_0 temp278_0))))))))))))))
     (void)))
-(define effect_2646
+(define effect_2569
   (begin
     (void
      (add-core-form!*
@@ -85919,23 +85986,23 @@
               (void)))
           (call-with-values
            (lambda ()
-             (if (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+             (if (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                    (if (pair? s_1)
                      (if (let ((s_2 (car s_1))) #t)
                        (let ((s_2 (cdr s_1)))
-                         (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                         (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                            (if (pair? s_3)
                              (if (let ((s_4 (car s_3))) #t)
                                (let ((s_4 (cdr s_3)))
                                  (let ((s_5
-                                        (if (syntax?$1 s_4)
+                                        (if (1/syntax? s_4)
                                           (syntax-e$1 s_4)
                                           s_4)))
                                    (if (pair? s_5)
                                      (if (let ((s_6 (car s_5))) #t)
                                        (let ((s_6 (cdr s_5)))
                                          (let ((s_7
-                                                (if (syntax?$1 s_6)
+                                                (if (1/syntax? s_6)
                                                   (syntax-e$1 s_6)
                                                   s_6)))
                                            (null? s_7)))
@@ -85945,22 +86012,22 @@
                              #f)))
                        #f)
                      #f))
-               (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+               (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                  (let ((foreign-inline282_0 (let ((s_2 (car s_1))) s_2)))
                    (let ((s_2 (cdr s_1)))
-                     (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                     (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                        (let ((datum285_0 (let ((s_4 (car s_3))) s_4)))
                          (let ((mode286_0
                                 (let ((s_4 (cdr s_3)))
                                   (let ((s_5
-                                         (if (syntax?$1 s_4)
+                                         (if (1/syntax? s_4)
                                            (syntax-e$1 s_4)
                                            s_4)))
                                     (let ((mode287_0
                                            (let ((s_6 (car s_5))) s_6)))
                                       (let ((s_6 (cdr s_5)))
                                         (let ((s_7
-                                               (if (syntax?$1 s_6)
+                                               (if (1/syntax? s_6)
                                                  (syntax-e$1 s_6)
                                                  s_6)))
                                           (let ()
@@ -85984,7 +86051,7 @@
              (call-with-values
               (lambda ()
                 (if (if (not ok?_0) #t #f)
-                  (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                  (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                     (call-with-values
                      (lambda ()
                        (if (pair? s_1)
@@ -85993,7 +86060,7 @@
                            (let ((datum291_0
                                   (let ((s_2 (cdr s_1)))
                                     (let ((s_3
-                                           (if (syntax?$1 s_2)
+                                           (if (1/syntax? s_2)
                                              (syntax-e$1 s_2)
                                              s_2)))
                                       (if (pair? s_3)
@@ -86001,27 +86068,27 @@
                                                (let ((s_4 (car s_3))) s_4)))
                                           (let ((s_4 (cdr s_3)))
                                             (let ((s_5
-                                                   (if (syntax?$1 s_4)
+                                                   (if (1/syntax? s_4)
                                                      (syntax-e$1 s_4)
                                                      s_4)))
                                               (call-with-values
                                                (lambda ()
                                                  (if (null? s_5)
                                                    (values)
-                                                   (raise-syntax-error$1
+                                                   (1/raise-syntax-error
                                                     #f
                                                     "bad syntax"
                                                     s_0)))
                                                (lambda ()
                                                  (let ((datum292_1 datum292_0))
                                                    (values datum292_1)))))))
-                                        (raise-syntax-error$1
+                                        (1/raise-syntax-error
                                          #f
                                          "bad syntax"
                                          s_0))))))
                              (let ((foreign-inline290_1 foreign-inline290_0))
                                (values foreign-inline290_1 datum291_0))))
-                         (raise-syntax-error$1 #f "bad syntax" s_0)))
+                         (1/raise-syntax-error #f "bad syntax" s_0)))
                      (lambda (foreign-inline288_0 datum289_0)
                        (values #t foreign-inline288_0 datum289_0))))
                   (values #f #f #f)))
@@ -86030,7 +86097,7 @@
                   (if ok?_0
                     (if (memq (syntax-e$1 mode281_0) kws2519)
                       (void)
-                      (raise-syntax-error$1
+                      (1/raise-syntax-error
                        #f
                        "invalid foreign-inline mode keyword"
                        s_0
@@ -86038,7 +86105,7 @@
                     (void))
                   (if (eq? (current-code-inspector) initial-code-inspector)
                     (void)
-                    (raise-syntax-error$1
+                    (1/raise-syntax-error
                      #f
                      "unsafe compilation disallowed by code inspector"
                      s_0))
@@ -86062,7 +86129,7 @@
                               kws2378)))
                         (rebuild.1 #t s_0 temp294_0)))))))))))))
     (void)))
-(define effect_2612
+(define effect_2387
   (begin
     (void
      (add-core-form!*
@@ -86075,23 +86142,23 @@
             (if obs_0 (call-expand-observe obs_0 'prim-if s_0) (void)))
           (call-with-values
            (lambda ()
-             (if (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+             (if (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                    (if (pair? s_1)
                      (if (let ((s_2 (car s_1))) #t)
                        (let ((s_2 (cdr s_1)))
-                         (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                         (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                            (if (pair? s_3)
                              (if (let ((s_4 (car s_3))) #t)
                                (let ((s_4 (cdr s_3)))
                                  (let ((s_5
-                                        (if (syntax?$1 s_4)
+                                        (if (1/syntax? s_4)
                                           (syntax-e$1 s_4)
                                           s_4)))
                                    (if (pair? s_5)
                                      (if (let ((s_6 (car s_5))) #t)
                                        (let ((s_6 (cdr s_5)))
                                          (let ((s_7
-                                                (if (syntax?$1 s_6)
+                                                (if (1/syntax? s_6)
                                                   (syntax-e$1 s_6)
                                                   s_6)))
                                            (null? s_7)))
@@ -86101,21 +86168,21 @@
                              #f)))
                        #f)
                      #f))
-               (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+               (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                  (let ((_0 (let ((s_2 (car s_1))) s_2)))
                    (let ((s_2 (cdr s_1)))
-                     (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                     (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                        (let ((_1 (let ((s_4 (car s_3))) s_4)))
                          (let ((_2
                                 (let ((s_4 (cdr s_3)))
                                   (let ((s_5
-                                         (if (syntax?$1 s_4)
+                                         (if (1/syntax? s_4)
                                            (syntax-e$1 s_4)
                                            s_4)))
                                     (let ((_2 (let ((s_6 (car s_5))) s_6)))
                                       (let ((s_6 (cdr s_5)))
                                         (let ((s_7
-                                               (if (syntax?$1 s_6)
+                                               (if (1/syntax? s_6)
                                                  (syntax-e$1 s_6)
                                                  s_6)))
                                           (let ()
@@ -86129,9 +86196,9 @@
            (lambda (ok?_0 _0 _1 _2)
              (begin
                (if ok?_0
-                 (raise-syntax-error$1 #f "missing an \"else\" expression" s_0)
+                 (1/raise-syntax-error #f "missing an \"else\" expression" s_0)
                  (void))
-               (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+               (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                  (call-with-values
                   (lambda ()
                     (call-with-values
@@ -86140,7 +86207,7 @@
                          (let ((if308_0 (let ((s_2 (car s_1))) s_2)))
                            (let ((s_2 (cdr s_1)))
                              (let ((s_3
-                                    (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                    (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                                (call-with-values
                                 (lambda ()
                                   (if (pair? s_3)
@@ -86148,7 +86215,7 @@
                                            (let ((s_4 (car s_3))) s_4)))
                                       (let ((s_4 (cdr s_3)))
                                         (let ((s_5
-                                               (if (syntax?$1 s_4)
+                                               (if (1/syntax? s_4)
                                                  (syntax-e$1 s_4)
                                                  s_4)))
                                           (call-with-values
@@ -86160,7 +86227,7 @@
                                                  (let ((els316_0
                                                         (let ((s_6 (cdr s_5)))
                                                           (let ((s_7
-                                                                 (if (syntax?$1
+                                                                 (if (1/syntax?
                                                                       s_6)
                                                                    (syntax-e$1
                                                                     s_6)
@@ -86175,7 +86242,7 @@
                                                                        (cdr
                                                                         s_7)))
                                                                   (let ((s_9
-                                                                         (if (syntax?$1
+                                                                         (if (1/syntax?
                                                                               s_8)
                                                                            (syntax-e$1
                                                                             s_8)
@@ -86185,7 +86252,7 @@
                                                                        (if (null?
                                                                             s_9)
                                                                          (values)
-                                                                         (raise-syntax-error$1
+                                                                         (1/raise-syntax-error
                                                                           #f
                                                                           "bad syntax"
                                                                           s_0)))
@@ -86194,7 +86261,7 @@
                                                                               els317_0))
                                                                          (values
                                                                           els317_1)))))))
-                                                              (raise-syntax-error$1
+                                                              (1/raise-syntax-error
                                                                #f
                                                                "bad syntax"
                                                                s_0))))))
@@ -86202,7 +86269,7 @@
                                                      (values
                                                       thn315_1
                                                       els316_0))))
-                                               (raise-syntax-error$1
+                                               (1/raise-syntax-error
                                                 #f
                                                 "bad syntax"
                                                 s_0)))
@@ -86212,7 +86279,7 @@
                                                 tst312_1
                                                 thn313_0
                                                 els314_0)))))))
-                                    (raise-syntax-error$1
+                                    (1/raise-syntax-error
                                      #f
                                      "bad syntax"
                                      s_0)))
@@ -86223,7 +86290,7 @@
                                      tst309_0
                                      thn310_0
                                      els311_0)))))))
-                         (raise-syntax-error$1 #f "bad syntax" s_0)))
+                         (1/raise-syntax-error #f "bad syntax" s_0)))
                      (lambda (if304_0 tst305_0 thn306_0 els307_0)
                        (values #t if304_0 tst305_0 thn306_0 els307_0))))
                   (lambda (ok?_1 if304_0 tst305_0 thn306_0 els307_0)
@@ -86272,7 +86339,7 @@
                                          rebuild-s_0
                                          temp329_0)))))))))))))))))))))
     (void)))
-(define effect_2890
+(define effect_2473
   (begin
     (void
      (add-core-form!*
@@ -86285,7 +86352,7 @@
             (if obs_0
               (call-expand-observe obs_0 'prim-with-continuation-mark s_0)
               (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -86294,14 +86361,14 @@
                     (let ((with-continuation-mark334_0
                            (let ((s_2 (car s_1))) s_2)))
                       (let ((s_2 (cdr s_1)))
-                        (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                        (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                           (call-with-values
                            (lambda ()
                              (if (pair? s_3)
                                (let ((key338_0 (let ((s_4 (car s_3))) s_4)))
                                  (let ((s_4 (cdr s_3)))
                                    (let ((s_5
-                                          (if (syntax?$1 s_4)
+                                          (if (1/syntax? s_4)
                                             (syntax-e$1 s_4)
                                             s_4)))
                                      (call-with-values
@@ -86312,7 +86379,7 @@
                                             (let ((body342_0
                                                    (let ((s_6 (cdr s_5)))
                                                      (let ((s_7
-                                                            (if (syntax?$1 s_6)
+                                                            (if (1/syntax? s_6)
                                                               (syntax-e$1 s_6)
                                                               s_6)))
                                                        (if (pair? s_7)
@@ -86324,7 +86391,7 @@
                                                            (let ((s_8
                                                                   (cdr s_7)))
                                                              (let ((s_9
-                                                                    (if (syntax?$1
+                                                                    (if (1/syntax?
                                                                          s_8)
                                                                       (syntax-e$1
                                                                        s_8)
@@ -86334,7 +86401,7 @@
                                                                   (if (null?
                                                                        s_9)
                                                                     (values)
-                                                                    (raise-syntax-error$1
+                                                                    (1/raise-syntax-error
                                                                      #f
                                                                      "bad syntax"
                                                                      s_0)))
@@ -86343,13 +86410,13 @@
                                                                          body343_0))
                                                                     (values
                                                                      body343_1)))))))
-                                                         (raise-syntax-error$1
+                                                         (1/raise-syntax-error
                                                           #f
                                                           "bad syntax"
                                                           s_0))))))
                                               (let ((val341_1 val341_0))
                                                 (values val341_1 body342_0))))
-                                          (raise-syntax-error$1
+                                          (1/raise-syntax-error
                                            #f
                                            "bad syntax"
                                            s_0)))
@@ -86359,7 +86426,7 @@
                                            key338_1
                                            val339_0
                                            body340_0)))))))
-                               (raise-syntax-error$1 #f "bad syntax" s_0)))
+                               (1/raise-syntax-error #f "bad syntax" s_0)))
                            (lambda (key335_0 val336_0 body337_0)
                              (let ((with-continuation-mark334_1
                                     with-continuation-mark334_0))
@@ -86368,7 +86435,7 @@
                                 key335_0
                                 val336_0
                                 body337_0)))))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (with-continuation-mark330_0
                          key331_0
                          val332_0
@@ -86432,7 +86499,7 @@
                 (expand-context/inner-observer
                  (root-expand-context/outer-inner ctx_0))))
            (if obs_0 (call-expand-observe obs_0 log-tag12_0 s_0) (void)))
-         (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+         (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
            (call-with-values
             (lambda ()
               (call-with-values
@@ -86442,21 +86509,21 @@
                      (let ((e359_0
                             (let ((s_2 (cdr s_1)))
                               (let ((s_3
-                                     (if (syntax?$1 s_2)
+                                     (if (1/syntax? s_2)
                                        (syntax-e$1 s_2)
                                        s_2)))
                                 (let ((flat-s_0 (to-syntax-list.1 s_3)))
                                   (if (not flat-s_0)
-                                    (raise-syntax-error$1 #f "bad syntax" s_0)
+                                    (1/raise-syntax-error #f "bad syntax" s_0)
                                     (if (null? flat-s_0)
-                                      (raise-syntax-error$1
+                                      (1/raise-syntax-error
                                        #f
                                        "bad syntax"
                                        s_0)
                                       flat-s_0)))))))
                        (let ((begin358_1 begin358_0))
                          (values begin358_1 e359_0))))
-                   (raise-syntax-error$1 #f "bad syntax" s_0)))
+                   (1/raise-syntax-error #f "bad syntax" s_0)))
                (lambda (begin356_0 e357_0) (values #t begin356_0 e357_0))))
             (lambda (ok?_0 begin356_0 e357_0)
               (let ((expr-ctx_0
@@ -86504,7 +86571,7 @@
                       (|#%app| parsed-begin13_0 rebuild-s_0 exp-es_0)
                       (let ((temp367_0 (cons begin356_0 exp-es_0)))
                         (rebuild.1 #t rebuild-s_0 temp367_0))))))))))))))
-(define effect_2329
+(define effect_2716
   (begin
     (void
      (add-core-form!*
@@ -86516,22 +86583,22 @@
                   (if or-part_0 or-part_0 (eq? context_0 'module)))
               (call-with-values
                (lambda ()
-                 (if (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                 (if (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                        (if (pair? s_1)
                          (if (let ((s_2 (car s_1))) #t)
                            (let ((s_2 (cdr s_1)))
                              (let ((s_3
-                                    (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                    (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                                (null? s_3)))
                            #f)
                          #f))
                    (let ((begin371_0
                           (let ((s_1
-                                 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                                 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                             (let ((begin372_0 (let ((s_2 (car s_1))) s_2)))
                               (let ((s_2 (cdr s_1)))
                                 (let ((s_3
-                                       (if (syntax?$1 s_2)
+                                       (if (1/syntax? s_2)
                                          (syntax-e$1 s_2)
                                          s_2)))
                                   (let ()
@@ -86592,13 +86659,13 @@
            (if (let ((or-part_0 (variable? t_0)))
                  (if or-part_0 or-part_0 (1/rename-transformer? t_0)))
              (void)
-             (raise-syntax-error$1
+             (1/raise-syntax-error
               #f
               "identifier does not refer to a variable"
               id_0
               s_0))
            (values t_0 primitive?_0)))))))
-(define effect_2249
+(define effect_2259
   (begin
     (void
      (add-core-form!*
@@ -86618,7 +86685,7 @@
                          (if implicit-omitted?383_0
                            s384_0
                            (let ((s_0
-                                  (if (syntax?$1 s384_0)
+                                  (if (1/syntax? s384_0)
                                     (syntax-e$1 s384_0)
                                     s384_0)))
                              (call-with-values
@@ -86631,7 +86698,7 @@
                                        (let ((id389_0
                                               (let ((s_1 (cdr s_0)))
                                                 (if (let ((or-part_0
-                                                           (if (syntax?$1 s_1)
+                                                           (if (1/syntax? s_1)
                                                              (symbol?
                                                               (syntax-e$1 s_1))
                                                              #f)))
@@ -86639,14 +86706,14 @@
                                                         or-part_0
                                                         (symbol? s_1)))
                                                   s_1
-                                                  (raise-syntax-error$1
+                                                  (1/raise-syntax-error
                                                    #f
                                                    "not an identifier"
                                                    s384_0
                                                    s_1)))))
                                          (let ((|#%top388_1| |#%top388_0|))
                                            (values |#%top388_1| id389_0))))
-                                     (raise-syntax-error$1
+                                     (1/raise-syntax-error
                                       #f
                                       "bad syntax"
                                       s384_0)))
@@ -86745,7 +86812,7 @@
                                         (if implicit-omitted?383_0
                                           id_0
                                           (let ((s_0
-                                                 (if (syntax?$1 s384_0)
+                                                 (if (1/syntax? s384_0)
                                                    (syntax-e$1 s384_0)
                                                    s384_0)))
                                             (call-with-values
@@ -86761,7 +86828,7 @@
                                                              (let ((s_1
                                                                     (cdr s_0)))
                                                                (if (let ((or-part_0
-                                                                          (if (syntax?$1
+                                                                          (if (1/syntax?
                                                                                s_1)
                                                                             (symbol?
                                                                              (syntax-e$1
@@ -86772,7 +86839,7 @@
                                                                        (symbol?
                                                                         s_1)))
                                                                  s_1
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "not an identifier"
                                                                   s384_0
@@ -86782,7 +86849,7 @@
                                                           (values
                                                            |#%top397_1|
                                                            id398_0))))
-                                                    (raise-syntax-error$1
+                                                    (1/raise-syntax-error
                                                      #f
                                                      "bad syntax"
                                                      s384_0)))
@@ -86817,7 +86884,7 @@
             ctx_0
             implicit-omitted?383_0)))))))
     (void)))
-(define effect_2857
+(define effect_2323
   (begin
     (void
      (add-core-form!*
@@ -86828,7 +86895,7 @@
                  (expand-context/inner-observer
                   (root-expand-context/outer-inner ctx_0))))
             (if obs_0 (call-expand-observe obs_0 'prim-set! s_0) (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -86836,21 +86903,21 @@
                   (if (pair? s_1)
                     (let ((set!404_0 (let ((s_2 (car s_1))) s_2)))
                       (let ((s_2 (cdr s_1)))
-                        (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                        (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                           (call-with-values
                            (lambda ()
                              (if (pair? s_3)
                                (let ((id407_0
                                       (let ((s_4 (car s_3)))
                                         (if (let ((or-part_0
-                                                   (if (syntax?$1 s_4)
+                                                   (if (1/syntax? s_4)
                                                      (symbol? (syntax-e$1 s_4))
                                                      #f)))
                                               (if or-part_0
                                                 or-part_0
                                                 (symbol? s_4)))
                                           s_4
-                                          (raise-syntax-error$1
+                                          (1/raise-syntax-error
                                            #f
                                            "not an identifier"
                                            s_0
@@ -86858,7 +86925,7 @@
                                  (let ((rhs408_0
                                         (let ((s_4 (cdr s_3)))
                                           (let ((s_5
-                                                 (if (syntax?$1 s_4)
+                                                 (if (1/syntax? s_4)
                                                    (syntax-e$1 s_4)
                                                    s_4)))
                                             (if (pair? s_5)
@@ -86867,14 +86934,14 @@
                                                        s_6)))
                                                 (let ((s_6 (cdr s_5)))
                                                   (let ((s_7
-                                                         (if (syntax?$1 s_6)
+                                                         (if (1/syntax? s_6)
                                                            (syntax-e$1 s_6)
                                                            s_6)))
                                                     (call-with-values
                                                      (lambda ()
                                                        (if (null? s_7)
                                                          (values)
-                                                         (raise-syntax-error$1
+                                                         (1/raise-syntax-error
                                                           #f
                                                           "bad syntax"
                                                           s_0)))
@@ -86883,17 +86950,17 @@
                                                               rhs409_0))
                                                          (values
                                                           rhs409_1)))))))
-                                              (raise-syntax-error$1
+                                              (1/raise-syntax-error
                                                #f
                                                "bad syntax"
                                                s_0))))))
                                    (let ((id407_1 id407_0))
                                      (values id407_1 rhs408_0))))
-                               (raise-syntax-error$1 #f "bad syntax" s_0)))
+                               (1/raise-syntax-error #f "bad syntax" s_0)))
                            (lambda (id405_0 rhs406_0)
                              (let ((set!404_1 set!404_0))
                                (values set!404_1 id405_0 rhs406_0)))))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (set!401_0 id402_0 rhs403_0)
                   (values #t set!401_0 id402_0 rhs403_0))))
              (lambda (ok?_0 set!401_0 id402_0 rhs403_0)
@@ -86958,7 +87025,7 @@
                                              (root-expand-context/outer-inner
                                               ctx_0)))))
                                         #f)
-                                    (raise-syntax-error$1
+                                    (1/raise-syntax-error
                                      #f
                                      "cannot mutate module-required identifier"
                                      s_0
@@ -87083,7 +87150,7 @@
                                           id_0
                                           ctx_0)
                                          #t))
-                                      (raise-syntax-error$1
+                                      (1/raise-syntax-error
                                        #f
                                        "cannot mutate syntax identifier"
                                        s_0
@@ -87095,7 +87162,7 @@
     (if from-rename?_0
       (datum->syntax$1 s_0 (list set!-id_0 id_0 rhs-s_0) s_0 s_0)
       s_0)))
-(define effect_2132
+(define effect_2705
   (begin
     (void
      (add-core-form!*
@@ -87110,21 +87177,21 @@
               (void)))
           (call-with-values
            (lambda ()
-             (if (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+             (if (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                    (if (pair? s_1)
                      (if (let ((s_2 (car s_1))) #t)
                        (let ((s_2 (cdr s_1)))
-                         (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                         (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                            (if (pair? s_3)
                              (if (let ((s_4 (car s_3)))
                                    (let ((or-part_0
-                                          (if (syntax?$1 s_4)
+                                          (if (1/syntax? s_4)
                                             (symbol? (syntax-e$1 s_4))
                                             #f)))
                                      (if or-part_0 or-part_0 (symbol? s_4))))
                                (let ((s_4 (cdr s_3)))
                                  (let ((s_5
-                                        (if (syntax?$1 s_4)
+                                        (if (1/syntax? s_4)
                                           (syntax-e$1 s_4)
                                           s_4)))
                                    (null? s_5)))
@@ -87132,17 +87199,17 @@
                              #f)))
                        #f)
                      #f))
-               (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+               (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                  (let ((|#%variable-reference441_0|
                         (let ((s_2 (car s_1))) s_2)))
                    (let ((id442_0
                           (let ((s_2 (cdr s_1)))
                             (let ((s_3
-                                   (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                   (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                               (let ((id443_0 (let ((s_4 (car s_3))) s_4)))
                                 (let ((s_4 (cdr s_3)))
                                   (let ((s_5
-                                         (if (syntax?$1 s_4)
+                                         (if (1/syntax? s_4)
                                            (syntax-e$1 s_4)
                                            s_4)))
                                     (let ()
@@ -87159,25 +87226,25 @@
              (call-with-values
               (lambda ()
                 (if (if (not ok?_0)
-                      (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                      (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                         (if (pair? s_1)
                           (if (let ((s_2 (car s_1))) #t)
                             (let ((s_2 (cdr s_1)))
                               (let ((s_3
-                                     (if (syntax?$1 s_2)
+                                     (if (1/syntax? s_2)
                                        (syntax-e$1 s_2)
                                        s_2)))
                                 (if (pair? s_3)
                                   (if (let ((s_4 (car s_3)))
                                         (let ((s_5
-                                               (if (syntax?$1 s_4)
+                                               (if (1/syntax? s_4)
                                                  (syntax-e$1 s_4)
                                                  s_4)))
                                           (if (pair? s_5)
                                             (if (let ((s_6 (car s_5))) #t)
                                               (let ((s_6 (cdr s_5)))
                                                 (let ((or-part_0
-                                                       (if (syntax?$1 s_6)
+                                                       (if (1/syntax? s_6)
                                                          (symbol?
                                                           (syntax-e$1 s_6))
                                                          #f)))
@@ -87188,7 +87255,7 @@
                                             #f)))
                                     (let ((s_4 (cdr s_3)))
                                       (let ((s_5
-                                             (if (syntax?$1 s_4)
+                                             (if (1/syntax? s_4)
                                                (syntax-e$1 s_4)
                                                s_4)))
                                         (null? s_5)))
@@ -87197,14 +87264,14 @@
                             #f)
                           #f))
                       #f)
-                  (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                  (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                     (let ((|#%variable-reference447_0|
                            (let ((s_2 (car s_1))) s_2)))
                       (let ((s_2 (cdr s_1)))
-                        (let ((s_3 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                        (let ((s_3 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                           (let ((s_4 (car s_3)))
                             (let ((s_5
-                                   (if (syntax?$1 s_4) (syntax-e$1 s_4) s_4)))
+                                   (if (1/syntax? s_4) (syntax-e$1 s_4) s_4)))
                               (let ((|#%top452_0| (let ((s_6 (car s_5))) s_6)))
                                 (let ((id453_0 (let ((s_6 (cdr s_5))) s_6)))
                                   (let ((|#%top452_1| |#%top452_0|))
@@ -87212,7 +87279,7 @@
                                           (id451_0 id453_0))
                                       (let ((s_6 (cdr s_3)))
                                         (let ((s_7
-                                               (if (syntax?$1 s_6)
+                                               (if (1/syntax? s_6)
                                                  (syntax-e$1 s_6)
                                                  s_6)))
                                           (let ()
@@ -87239,20 +87306,20 @@
                    (if (if (not (if ok?_0 ok?_0 ok?_1)) #t #f)
                      (let ((|#%variable-reference454_0|
                             (let ((s_1
-                                   (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+                                   (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
                               (if (pair? s_1)
                                 (let ((|#%variable-reference455_0|
                                        (let ((s_2 (car s_1))) s_2)))
                                   (let ((s_2 (cdr s_1)))
                                     (let ((s_3
-                                           (if (syntax?$1 s_2)
+                                           (if (1/syntax? s_2)
                                              (syntax-e$1 s_2)
                                              s_2)))
                                       (call-with-values
                                        (lambda ()
                                          (if (null? s_3)
                                            (values)
-                                           (raise-syntax-error$1
+                                           (1/raise-syntax-error
                                             #f
                                             "bad syntax"
                                             s_0)))
@@ -87261,7 +87328,7 @@
                                                 |#%variable-reference455_0|))
                                            (values
                                             |#%variable-reference455_1|)))))))
-                                (raise-syntax-error$1 #f "bad syntax" s_0)))))
+                                (1/raise-syntax-error #f "bad syntax" s_0)))))
                        (values #t |#%variable-reference454_0|))
                      (values #f #f)))
                  (lambda (ok?_2 |#%variable-reference454_0|)
@@ -87279,7 +87346,7 @@
                                   phase_0)
                                  #f)
                              (void)
-                             (raise-syntax-error$1 #f "bad syntax" s_0)))
+                             (1/raise-syntax-error #f "bad syntax" s_0)))
                          (void))
                        (let ((var-id_0 (if ok?_0 id440_0 id446_0)))
                          (letrec*
@@ -87422,7 +87489,7 @@
                        (|parsed-#%variable-reference11.1| '#f #f)
                        s_0))))))))))))
     (void)))
-(define effect_2242
+(define effect_1971
   (begin
     (void
      (add-core-form!*
@@ -87435,7 +87502,7 @@
             (if obs_0
               (call-expand-observe obs_0 '|prim-#%expression| s_0)
               (void)))
-          (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+          (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
             (call-with-values
              (lambda ()
                (call-with-values
@@ -87445,34 +87512,34 @@
                       (let ((e468_0
                              (let ((s_2 (cdr s_1)))
                                (let ((s_3
-                                      (if (syntax?$1 s_2)
+                                      (if (1/syntax? s_2)
                                         (syntax-e$1 s_2)
                                         s_2)))
                                  (if (pair? s_3)
                                    (let ((e469_0 (let ((s_4 (car s_3))) s_4)))
                                      (let ((s_4 (cdr s_3)))
                                        (let ((s_5
-                                              (if (syntax?$1 s_4)
+                                              (if (1/syntax? s_4)
                                                 (syntax-e$1 s_4)
                                                 s_4)))
                                          (call-with-values
                                           (lambda ()
                                             (if (null? s_5)
                                               (values)
-                                              (raise-syntax-error$1
+                                              (1/raise-syntax-error
                                                #f
                                                "bad syntax"
                                                s_0)))
                                           (lambda ()
                                             (let ((e469_1 e469_0))
                                               (values e469_1)))))))
-                                   (raise-syntax-error$1
+                                   (1/raise-syntax-error
                                     #f
                                     "bad syntax"
                                     s_0))))))
                         (let ((|#%expression467_1| |#%expression467_0|))
                           (values |#%expression467_1| e468_0))))
-                    (raise-syntax-error$1 #f "bad syntax" s_0)))
+                    (1/raise-syntax-error #f "bad syntax" s_0)))
                 (lambda (|#%expression465_0| e466_0)
                   (values #t |#%expression465_0| e466_0))))
              (lambda (ok?_0 |#%expression465_0| e466_0)
@@ -87509,19 +87576,19 @@
                                (void)))
                            result-s_0)))))))))))))
     (void)))
-(define effect_2926
+(define effect_2502
   (begin
     (void
      (add-core-form!*
       'unquote
-      (lambda (s_0 ctx_0) (raise-syntax-error$1 #f "not in quasiquote" s_0))))
+      (lambda (s_0 ctx_0) (1/raise-syntax-error #f "not in quasiquote" s_0))))
     (void)))
-(define effect_2058
+(define effect_2438
   (begin
     (void
      (add-core-form!*
       'unquote-splicing
-      (lambda (s_0 ctx_0) (raise-syntax-error$1 #f "not in quasiquote" s_0))))
+      (lambda (s_0 ctx_0) (1/raise-syntax-error #f "not in quasiquote" s_0))))
     (void)))
 (define binding-for-transformer?
   (lambda (b_0 id_0 at-phase_0 ns_0)
@@ -87594,7 +87661,7 @@
                                                want-layer_0
                                                (member layer_0 layers))
                                             (void)
-                                            (raise-syntax-error$1
+                                            (1/raise-syntax-error
                                              'provide
                                              (format
                                               "nested `~a' not allowed"
@@ -87631,7 +87698,7 @@
                                                        (values
                                                         null
                                                         (list spec_0)))
-                                                     (raise-syntax-error$1
+                                                     (1/raise-syntax-error
                                                       'provide
                                                       "bad syntax"
                                                       orig-s_1
@@ -87640,7 +87707,7 @@
                                                      (begin
                                                        (check-nested_0 'raw)
                                                        (let ((s_0
-                                                              (if (syntax?$1
+                                                              (if (1/syntax?
                                                                    spec_0)
                                                                 (syntax-e$1
                                                                  spec_0)
@@ -87659,7 +87726,7 @@
                                                                           (cdr
                                                                            s_0)))
                                                                      (let ((s_2
-                                                                            (if (syntax?$1
+                                                                            (if (1/syntax?
                                                                                  s_1)
                                                                               (syntax-e$1
                                                                                s_1)
@@ -87678,7 +87745,7 @@
                                                                                             (cdr
                                                                                              s_2)))
                                                                                        (let ((s_4
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_3)
                                                                                                 (syntax-e$1
                                                                                                  s_3)
@@ -87688,7 +87755,7 @@
                                                                                                  s_4)))
                                                                                            (if (not
                                                                                                 flat-s_0)
-                                                                                             (raise-syntax-error$1
+                                                                                             (1/raise-syntax-error
                                                                                               #f
                                                                                               "bad syntax"
                                                                                               spec_0)
@@ -87698,7 +87765,7 @@
                                                                                   (values
                                                                                    phase-level9_1
                                                                                    spec10_0))))
-                                                                            (raise-syntax-error$1
+                                                                            (1/raise-syntax-error
                                                                              #f
                                                                              "bad syntax"
                                                                              spec_0)))
@@ -87710,7 +87777,7 @@
                                                                              for-meta6_1
                                                                              phase-level7_0
                                                                              spec8_0)))))))
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   spec_0)))
@@ -87733,7 +87800,7 @@
                                                                 (if (phase?
                                                                      p_0)
                                                                   (void)
-                                                                  (raise-syntax-error$1
+                                                                  (1/raise-syntax-error
                                                                    'provide
                                                                    "bad `for-meta' phase"
                                                                    orig-s_1
@@ -87768,7 +87835,7 @@
                                                      (begin
                                                        (check-nested_0 'raw)
                                                        (let ((s_0
-                                                              (if (syntax?$1
+                                                              (if (1/syntax?
                                                                    spec_0)
                                                                 (syntax-e$1
                                                                  spec_0)
@@ -87788,7 +87855,7 @@
                                                                                  (cdr
                                                                                   s_0)))
                                                                             (let ((s_2
-                                                                                   (if (syntax?$1
+                                                                                   (if (1/syntax?
                                                                                         s_1)
                                                                                      (syntax-e$1
                                                                                       s_1)
@@ -87798,7 +87865,7 @@
                                                                                       s_2)))
                                                                                 (if (not
                                                                                      flat-s_0)
-                                                                                  (raise-syntax-error$1
+                                                                                  (1/raise-syntax-error
                                                                                    #f
                                                                                    "bad syntax"
                                                                                    spec_0)
@@ -87808,7 +87875,7 @@
                                                                        (values
                                                                         for-syntax15_1
                                                                         spec16_0))))
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   spec_0)))
@@ -87851,7 +87918,7 @@
                                                    (begin
                                                      (check-nested_0 'raw)
                                                      (let ((s_0
-                                                            (if (syntax?$1
+                                                            (if (1/syntax?
                                                                  spec_0)
                                                               (syntax-e$1
                                                                spec_0)
@@ -87871,7 +87938,7 @@
                                                                                (cdr
                                                                                 s_0)))
                                                                           (let ((s_2
-                                                                                 (if (syntax?$1
+                                                                                 (if (1/syntax?
                                                                                       s_1)
                                                                                    (syntax-e$1
                                                                                     s_1)
@@ -87881,7 +87948,7 @@
                                                                                     s_2)))
                                                                               (if (not
                                                                                    flat-s_0)
-                                                                                (raise-syntax-error$1
+                                                                                (1/raise-syntax-error
                                                                                  #f
                                                                                  "bad syntax"
                                                                                  spec_0)
@@ -87891,7 +87958,7 @@
                                                                      (values
                                                                       for-label21_1
                                                                       spec22_0))))
-                                                               (raise-syntax-error$1
+                                                               (1/raise-syntax-error
                                                                 #f
                                                                 "bad syntax"
                                                                 spec_0)))
@@ -87933,7 +88000,7 @@
                                                        (check-nested_0
                                                         'phaseless)
                                                        (let ((s_0
-                                                              (if (syntax?$1
+                                                              (if (1/syntax?
                                                                    spec_0)
                                                                 (syntax-e$1
                                                                  spec_0)
@@ -87952,7 +88019,7 @@
                                                                           (cdr
                                                                            s_0)))
                                                                      (let ((s_2
-                                                                            (if (syntax?$1
+                                                                            (if (1/syntax?
                                                                                  s_1)
                                                                               (syntax-e$1
                                                                                s_1)
@@ -87971,7 +88038,7 @@
                                                                                             (cdr
                                                                                              s_2)))
                                                                                        (let ((s_4
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_3)
                                                                                                 (syntax-e$1
                                                                                                  s_3)
@@ -87981,7 +88048,7 @@
                                                                                                  s_4)))
                                                                                            (if (not
                                                                                                 flat-s_0)
-                                                                                             (raise-syntax-error$1
+                                                                                             (1/raise-syntax-error
                                                                                               #f
                                                                                               "bad syntax"
                                                                                               spec_0)
@@ -87991,7 +88058,7 @@
                                                                                   (values
                                                                                    space31_1
                                                                                    spec32_0))))
-                                                                            (raise-syntax-error$1
+                                                                            (1/raise-syntax-error
                                                                              #f
                                                                              "bad syntax"
                                                                              spec_0)))
@@ -88003,7 +88070,7 @@
                                                                              for-space28_1
                                                                              space29_0
                                                                              spec30_0)))))))
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   spec_0)))
@@ -88026,7 +88093,7 @@
                                                                 (if (space?
                                                                      space_0)
                                                                   (void)
-                                                                  (raise-syntax-error$1
+                                                                  (1/raise-syntax-error
                                                                    'provide
                                                                    "bad `for-space' space"
                                                                    orig-s_1
@@ -88062,14 +88129,14 @@
                                                           'spaceless)
                                                          (begin
                                                            (if protected?_0
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               'provide
                                                               "nested `protect' not allowed"
                                                               orig-s_1
                                                               spec_0)
                                                              (void))
                                                            (let ((s_0
-                                                                  (if (syntax?$1
+                                                                  (if (1/syntax?
                                                                        spec_0)
                                                                     (syntax-e$1
                                                                      spec_0)
@@ -88090,7 +88157,7 @@
                                                                                      (cdr
                                                                                       s_0)))
                                                                                 (let ((s_2
-                                                                                       (if (syntax?$1
+                                                                                       (if (1/syntax?
                                                                                             s_1)
                                                                                          (syntax-e$1
                                                                                           s_1)
@@ -88100,7 +88167,7 @@
                                                                                           s_2)))
                                                                                     (if (not
                                                                                          flat-s_0)
-                                                                                      (raise-syntax-error$1
+                                                                                      (1/raise-syntax-error
                                                                                        #f
                                                                                        "bad syntax"
                                                                                        spec_0)
@@ -88110,7 +88177,7 @@
                                                                            (values
                                                                             protect37_1
                                                                             p-spec38_0))))
-                                                                     (raise-syntax-error$1
+                                                                     (1/raise-syntax-error
                                                                       #f
                                                                       "bad syntax"
                                                                       spec_0)))
@@ -88151,7 +88218,7 @@
                                                          (check-nested_0
                                                           'spaceless)
                                                          (let ((s_0
-                                                                (if (syntax?$1
+                                                                (if (1/syntax?
                                                                      spec_0)
                                                                   (syntax-e$1
                                                                    spec_0)
@@ -88171,7 +88238,7 @@
                                                                             (cdr
                                                                              s_0)))
                                                                        (let ((s_2
-                                                                              (if (syntax?$1
+                                                                              (if (1/syntax?
                                                                                    s_1)
                                                                                 (syntax-e$1
                                                                                  s_1)
@@ -88185,7 +88252,7 @@
                                                                                             (car
                                                                                              s_2)))
                                                                                        (if (let ((or-part_0
-                                                                                                  (if (syntax?$1
+                                                                                                  (if (1/syntax?
                                                                                                        s_3)
                                                                                                     (symbol?
                                                                                                      (syntax-e$1
@@ -88196,7 +88263,7 @@
                                                                                                (symbol?
                                                                                                 s_3)))
                                                                                          s_3
-                                                                                         (raise-syntax-error$1
+                                                                                         (1/raise-syntax-error
                                                                                           #f
                                                                                           "not an identifier"
                                                                                           spec_0
@@ -88206,7 +88273,7 @@
                                                                                               (cdr
                                                                                                s_2)))
                                                                                          (let ((s_4
-                                                                                                (if (syntax?$1
+                                                                                                (if (1/syntax?
                                                                                                      s_3)
                                                                                                   (syntax-e$1
                                                                                                    s_3)
@@ -88218,7 +88285,7 @@
                                                                                                            (car
                                                                                                             s_4)))
                                                                                                       (if (let ((or-part_0
-                                                                                                                 (if (syntax?$1
+                                                                                                                 (if (1/syntax?
                                                                                                                       s_5)
                                                                                                                    (symbol?
                                                                                                                     (syntax-e$1
@@ -88229,7 +88296,7 @@
                                                                                                               (symbol?
                                                                                                                s_5)))
                                                                                                         s_5
-                                                                                                        (raise-syntax-error$1
+                                                                                                        (1/raise-syntax-error
                                                                                                          #f
                                                                                                          "not an identifier"
                                                                                                          spec_0
@@ -88238,7 +88305,7 @@
                                                                                                       (cdr
                                                                                                        s_4)))
                                                                                                  (let ((s_6
-                                                                                                        (if (syntax?$1
+                                                                                                        (if (1/syntax?
                                                                                                              s_5)
                                                                                                           (syntax-e$1
                                                                                                            s_5)
@@ -88248,7 +88315,7 @@
                                                                                                       (if (null?
                                                                                                            s_6)
                                                                                                         (values)
-                                                                                                        (raise-syntax-error$1
+                                                                                                        (1/raise-syntax-error
                                                                                                          #f
                                                                                                          "bad syntax"
                                                                                                          spec_0)))
@@ -88257,7 +88324,7 @@
                                                                                                              id:to49_0))
                                                                                                         (values
                                                                                                          id:to49_1)))))))
-                                                                                             (raise-syntax-error$1
+                                                                                             (1/raise-syntax-error
                                                                                               #f
                                                                                               "bad syntax"
                                                                                               spec_0))))))
@@ -88266,7 +88333,7 @@
                                                                                     (values
                                                                                      id:from47_1
                                                                                      id:to48_0))))
-                                                                              (raise-syntax-error$1
+                                                                              (1/raise-syntax-error
                                                                                #f
                                                                                "bad syntax"
                                                                                spec_0)))
@@ -88278,7 +88345,7 @@
                                                                                rename44_1
                                                                                id:from45_0
                                                                                id:to46_0)))))))
-                                                                   (raise-syntax-error$1
+                                                                   (1/raise-syntax-error
                                                                     #f
                                                                     "bad syntax"
                                                                     spec_0)))
@@ -88315,7 +88382,7 @@
                                                      (check-nested_0
                                                       'phaseless)
                                                      (let ((s_0
-                                                            (if (syntax?$1
+                                                            (if (1/syntax?
                                                                  spec_0)
                                                               (syntax-e$1
                                                                spec_0)
@@ -88334,7 +88401,7 @@
                                                                         (cdr
                                                                          s_0)))
                                                                    (let ((s_2
-                                                                          (if (syntax?$1
+                                                                          (if (1/syntax?
                                                                                s_1)
                                                                             (syntax-e$1
                                                                              s_1)
@@ -88348,7 +88415,7 @@
                                                                                         (car
                                                                                          s_2)))
                                                                                    (if (let ((or-part_0
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_3)
                                                                                                 (symbol?
                                                                                                  (syntax-e$1
@@ -88359,7 +88426,7 @@
                                                                                            (symbol?
                                                                                             s_3)))
                                                                                      s_3
-                                                                                     (raise-syntax-error$1
+                                                                                     (1/raise-syntax-error
                                                                                       #f
                                                                                       "not an identifier"
                                                                                       spec_0
@@ -88369,7 +88436,7 @@
                                                                                           (cdr
                                                                                            s_2)))
                                                                                      (let ((s_4
-                                                                                            (if (syntax?$1
+                                                                                            (if (1/syntax?
                                                                                                  s_3)
                                                                                               (syntax-e$1
                                                                                                s_3)
@@ -88381,7 +88448,7 @@
                                                                                                        (car
                                                                                                         s_4)))
                                                                                                   (let ((s_6
-                                                                                                         (if (syntax?$1
+                                                                                                         (if (1/syntax?
                                                                                                               s_5)
                                                                                                            (syntax-e$1
                                                                                                             s_5)
@@ -88391,7 +88458,7 @@
                                                                                                             s_6)))
                                                                                                       (if (not
                                                                                                            flat-s_0)
-                                                                                                        (raise-syntax-error$1
+                                                                                                        (1/raise-syntax-error
                                                                                                          #f
                                                                                                          "bad syntax"
                                                                                                          spec_0)
@@ -88414,7 +88481,7 @@
                                                                                                                                   (let ((id:field_1
                                                                                                                                          (let ((id:field59_0
                                                                                                                                                 (if (let ((or-part_0
-                                                                                                                                                           (if (syntax?$1
+                                                                                                                                                           (if (1/syntax?
                                                                                                                                                                 s_7)
                                                                                                                                                              (symbol?
                                                                                                                                                               (syntax-e$1
@@ -88425,7 +88492,7 @@
                                                                                                                                                         (symbol?
                                                                                                                                                          s_7)))
                                                                                                                                                   s_7
-                                                                                                                                                  (raise-syntax-error$1
+                                                                                                                                                  (1/raise-syntax-error
                                                                                                                                                    #f
                                                                                                                                                    "not an identifier"
                                                                                                                                                    spec_0
@@ -88448,7 +88515,7 @@
                                                                                                   (cdr
                                                                                                    s_4)))
                                                                                              (let ((s_6
-                                                                                                    (if (syntax?$1
+                                                                                                    (if (1/syntax?
                                                                                                          s_5)
                                                                                                       (syntax-e$1
                                                                                                        s_5)
@@ -88458,7 +88525,7 @@
                                                                                                   (if (null?
                                                                                                        s_6)
                                                                                                     (values)
-                                                                                                    (raise-syntax-error$1
+                                                                                                    (1/raise-syntax-error
                                                                                                      #f
                                                                                                      "bad syntax"
                                                                                                      spec_0)))
@@ -88467,7 +88534,7 @@
                                                                                                          id:field58_0))
                                                                                                     (values
                                                                                                      id:field58_1)))))))
-                                                                                         (raise-syntax-error$1
+                                                                                         (1/raise-syntax-error
                                                                                           #f
                                                                                           "bad syntax"
                                                                                           spec_0))))))
@@ -88476,7 +88543,7 @@
                                                                                 (values
                                                                                  id:struct56_1
                                                                                  id:field57_0))))
-                                                                          (raise-syntax-error$1
+                                                                          (1/raise-syntax-error
                                                                            #f
                                                                            "bad syntax"
                                                                            spec_0)))
@@ -88488,7 +88555,7 @@
                                                                            struct53_1
                                                                            id:struct54_0
                                                                            id:field55_0)))))))
-                                                               (raise-syntax-error$1
+                                                               (1/raise-syntax-error
                                                                 #f
                                                                 "bad syntax"
                                                                 spec_0)))
@@ -88522,7 +88589,7 @@
                                                        (check-nested_0
                                                         'spaceless)
                                                        (let ((s_0
-                                                              (if (syntax?$1
+                                                              (if (1/syntax?
                                                                    spec_0)
                                                                 (syntax-e$1
                                                                  spec_0)
@@ -88542,7 +88609,7 @@
                                                                                  (cdr
                                                                                   s_0)))
                                                                             (let ((s_2
-                                                                                   (if (syntax?$1
+                                                                                   (if (1/syntax?
                                                                                         s_1)
                                                                                      (syntax-e$1
                                                                                       s_1)
@@ -88558,7 +88625,7 @@
                                                                                          (cdr
                                                                                           s_2)))
                                                                                     (let ((s_4
-                                                                                           (if (syntax?$1
+                                                                                           (if (1/syntax?
                                                                                                 s_3)
                                                                                              (syntax-e$1
                                                                                               s_3)
@@ -88568,7 +88635,7 @@
                                                                                          (if (null?
                                                                                               s_4)
                                                                                            (values)
-                                                                                           (raise-syntax-error$1
+                                                                                           (1/raise-syntax-error
                                                                                             #f
                                                                                             "bad syntax"
                                                                                             spec_0)))
@@ -88577,7 +88644,7 @@
                                                                                                 mod-path64_0))
                                                                                            (values
                                                                                             mod-path64_1)))))))
-                                                                                (raise-syntax-error$1
+                                                                                (1/raise-syntax-error
                                                                                  #f
                                                                                  "bad syntax"
                                                                                  spec_0))))))
@@ -88586,7 +88653,7 @@
                                                                        (values
                                                                         all-from62_1
                                                                         mod-path63_0))))
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   spec_0)))
@@ -88619,7 +88686,7 @@
                                                        (check-nested_0
                                                         'spaceless)
                                                        (let ((s_0
-                                                              (if (syntax?$1
+                                                              (if (1/syntax?
                                                                    spec_0)
                                                                 (syntax-e$1
                                                                  spec_0)
@@ -88638,7 +88705,7 @@
                                                                           (cdr
                                                                            s_0)))
                                                                      (let ((s_2
-                                                                            (if (syntax?$1
+                                                                            (if (1/syntax?
                                                                                  s_1)
                                                                               (syntax-e$1
                                                                                s_1)
@@ -88657,7 +88724,7 @@
                                                                                             (cdr
                                                                                              s_2)))
                                                                                        (let ((s_4
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_3)
                                                                                                 (syntax-e$1
                                                                                                  s_3)
@@ -88667,7 +88734,7 @@
                                                                                                  s_4)))
                                                                                            (if (not
                                                                                                 flat-s_0)
-                                                                                             (raise-syntax-error$1
+                                                                                             (1/raise-syntax-error
                                                                                               #f
                                                                                               "bad syntax"
                                                                                               spec_0)
@@ -88690,7 +88757,7 @@
                                                                                                                        (let ((id_1
                                                                                                                               (let ((id73_0
                                                                                                                                      (if (let ((or-part_0
-                                                                                                                                                (if (syntax?$1
+                                                                                                                                                (if (1/syntax?
                                                                                                                                                      s_5)
                                                                                                                                                   (symbol?
                                                                                                                                                    (syntax-e$1
@@ -88701,7 +88768,7 @@
                                                                                                                                              (symbol?
                                                                                                                                               s_5)))
                                                                                                                                        s_5
-                                                                                                                                       (raise-syntax-error$1
+                                                                                                                                       (1/raise-syntax-error
                                                                                                                                         #f
                                                                                                                                         "not an identifier"
                                                                                                                                         spec_0
@@ -88725,7 +88792,7 @@
                                                                                   (values
                                                                                    mod-path71_1
                                                                                    id72_0))))
-                                                                            (raise-syntax-error$1
+                                                                            (1/raise-syntax-error
                                                                              #f
                                                                              "bad syntax"
                                                                              spec_0)))
@@ -88737,7 +88804,7 @@
                                                                              all-from-except68_1
                                                                              mod-path69_0
                                                                              id70_0)))))))
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   spec_0)))
@@ -88776,7 +88843,7 @@
                                                         'spaceless)
                                                        (let ((all-defined74_0
                                                               (let ((s_0
-                                                                     (if (syntax?$1
+                                                                     (if (1/syntax?
                                                                           spec_0)
                                                                        (syntax-e$1
                                                                         spec_0)
@@ -88791,7 +88858,7 @@
                                                                            (cdr
                                                                             s_0)))
                                                                       (let ((s_2
-                                                                             (if (syntax?$1
+                                                                             (if (1/syntax?
                                                                                   s_1)
                                                                                (syntax-e$1
                                                                                 s_1)
@@ -88801,7 +88868,7 @@
                                                                            (if (null?
                                                                                 s_2)
                                                                              (values)
-                                                                             (raise-syntax-error$1
+                                                                             (1/raise-syntax-error
                                                                               #f
                                                                               "bad syntax"
                                                                               spec_0)))
@@ -88810,7 +88877,7 @@
                                                                                   all-defined75_0))
                                                                              (values
                                                                               all-defined75_1)))))))
-                                                                  (raise-syntax-error$1
+                                                                  (1/raise-syntax-error
                                                                    #f
                                                                    "bad syntax"
                                                                    spec_0)))))
@@ -88837,7 +88904,7 @@
                                                        (check-nested_0
                                                         'spaceless)
                                                        (let ((s_0
-                                                              (if (syntax?$1
+                                                              (if (1/syntax?
                                                                    spec_0)
                                                                 (syntax-e$1
                                                                  spec_0)
@@ -88857,7 +88924,7 @@
                                                                                  (cdr
                                                                                   s_0)))
                                                                             (let ((s_2
-                                                                                   (if (syntax?$1
+                                                                                   (if (1/syntax?
                                                                                         s_1)
                                                                                      (syntax-e$1
                                                                                       s_1)
@@ -88867,7 +88934,7 @@
                                                                                       s_2)))
                                                                                 (if (not
                                                                                      flat-s_0)
-                                                                                  (raise-syntax-error$1
+                                                                                  (1/raise-syntax-error
                                                                                    #f
                                                                                    "bad syntax"
                                                                                    spec_0)
@@ -88890,7 +88957,7 @@
                                                                                                             (let ((id_1
                                                                                                                    (let ((id80_0
                                                                                                                           (if (let ((or-part_0
-                                                                                                                                     (if (syntax?$1
+                                                                                                                                     (if (1/syntax?
                                                                                                                                           s_3)
                                                                                                                                        (symbol?
                                                                                                                                         (syntax-e$1
@@ -88901,7 +88968,7 @@
                                                                                                                                   (symbol?
                                                                                                                                    s_3)))
                                                                                                                             s_3
-                                                                                                                            (raise-syntax-error$1
+                                                                                                                            (1/raise-syntax-error
                                                                                                                              #f
                                                                                                                              "not an identifier"
                                                                                                                              spec_0
@@ -88925,7 +88992,7 @@
                                                                        (values
                                                                         all-defined-except78_1
                                                                         id79_0))))
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   spec_0)))
@@ -88959,7 +89026,7 @@
                                                        (check-nested_0
                                                         'spaceless)
                                                        (let ((s_0
-                                                              (if (syntax?$1
+                                                              (if (1/syntax?
                                                                    spec_0)
                                                                 (syntax-e$1
                                                                  spec_0)
@@ -88979,7 +89046,7 @@
                                                                                  (cdr
                                                                                   s_0)))
                                                                             (let ((s_2
-                                                                                   (if (syntax?$1
+                                                                                   (if (1/syntax?
                                                                                         s_1)
                                                                                      (syntax-e$1
                                                                                       s_1)
@@ -88991,7 +89058,7 @@
                                                                                               (car
                                                                                                s_2)))
                                                                                          (if (let ((or-part_0
-                                                                                                    (if (syntax?$1
+                                                                                                    (if (1/syntax?
                                                                                                          s_3)
                                                                                                       (symbol?
                                                                                                        (syntax-e$1
@@ -89002,7 +89069,7 @@
                                                                                                  (symbol?
                                                                                                   s_3)))
                                                                                            s_3
-                                                                                           (raise-syntax-error$1
+                                                                                           (1/raise-syntax-error
                                                                                             #f
                                                                                             "not an identifier"
                                                                                             spec_0
@@ -89011,7 +89078,7 @@
                                                                                          (cdr
                                                                                           s_2)))
                                                                                     (let ((s_4
-                                                                                           (if (syntax?$1
+                                                                                           (if (1/syntax?
                                                                                                 s_3)
                                                                                              (syntax-e$1
                                                                                               s_3)
@@ -89021,7 +89088,7 @@
                                                                                          (if (null?
                                                                                               s_4)
                                                                                            (values)
-                                                                                           (raise-syntax-error$1
+                                                                                           (1/raise-syntax-error
                                                                                             #f
                                                                                             "bad syntax"
                                                                                             spec_0)))
@@ -89030,7 +89097,7 @@
                                                                                                 id:prefix85_0))
                                                                                            (values
                                                                                             id:prefix85_1)))))))
-                                                                                (raise-syntax-error$1
+                                                                                (1/raise-syntax-error
                                                                                  #f
                                                                                  "bad syntax"
                                                                                  spec_0))))))
@@ -89039,7 +89106,7 @@
                                                                        (values
                                                                         prefix-all-defined83_1
                                                                         id:prefix84_0))))
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   spec_0)))
@@ -89076,7 +89143,7 @@
                                                          (check-nested_0
                                                           'spaceless)
                                                          (let ((s_0
-                                                                (if (syntax?$1
+                                                                (if (1/syntax?
                                                                      spec_0)
                                                                   (syntax-e$1
                                                                    spec_0)
@@ -89096,7 +89163,7 @@
                                                                             (cdr
                                                                              s_0)))
                                                                        (let ((s_2
-                                                                              (if (syntax?$1
+                                                                              (if (1/syntax?
                                                                                    s_1)
                                                                                 (syntax-e$1
                                                                                  s_1)
@@ -89110,7 +89177,7 @@
                                                                                             (car
                                                                                              s_2)))
                                                                                        (if (let ((or-part_0
-                                                                                                  (if (syntax?$1
+                                                                                                  (if (1/syntax?
                                                                                                        s_3)
                                                                                                     (symbol?
                                                                                                      (syntax-e$1
@@ -89121,7 +89188,7 @@
                                                                                                (symbol?
                                                                                                 s_3)))
                                                                                          s_3
-                                                                                         (raise-syntax-error$1
+                                                                                         (1/raise-syntax-error
                                                                                           #f
                                                                                           "not an identifier"
                                                                                           spec_0
@@ -89131,7 +89198,7 @@
                                                                                               (cdr
                                                                                                s_2)))
                                                                                          (let ((s_4
-                                                                                                (if (syntax?$1
+                                                                                                (if (1/syntax?
                                                                                                      s_3)
                                                                                                   (syntax-e$1
                                                                                                    s_3)
@@ -89141,7 +89208,7 @@
                                                                                                    s_4)))
                                                                                              (if (not
                                                                                                   flat-s_0)
-                                                                                               (raise-syntax-error$1
+                                                                                               (1/raise-syntax-error
                                                                                                 #f
                                                                                                 "bad syntax"
                                                                                                 spec_0)
@@ -89164,7 +89231,7 @@
                                                                                                                          (let ((id_1
                                                                                                                                 (let ((id94_0
                                                                                                                                        (if (let ((or-part_0
-                                                                                                                                                  (if (syntax?$1
+                                                                                                                                                  (if (1/syntax?
                                                                                                                                                        s_5)
                                                                                                                                                     (symbol?
                                                                                                                                                      (syntax-e$1
@@ -89175,7 +89242,7 @@
                                                                                                                                                (symbol?
                                                                                                                                                 s_5)))
                                                                                                                                          s_5
-                                                                                                                                         (raise-syntax-error$1
+                                                                                                                                         (1/raise-syntax-error
                                                                                                                                           #f
                                                                                                                                           "not an identifier"
                                                                                                                                           spec_0
@@ -89199,7 +89266,7 @@
                                                                                     (values
                                                                                      id:prefix92_1
                                                                                      id93_0))))
-                                                                              (raise-syntax-error$1
+                                                                              (1/raise-syntax-error
                                                                                #f
                                                                                "bad syntax"
                                                                                spec_0)))
@@ -89211,7 +89278,7 @@
                                                                                prefix-all-defined-except89_1
                                                                                id:prefix90_0
                                                                                id91_0)))))))
-                                                                   (raise-syntax-error$1
+                                                                   (1/raise-syntax-error
                                                                     #f
                                                                     "bad syntax"
                                                                     spec_0)))
@@ -89247,7 +89314,7 @@
                                                        (call-with-values
                                                         (lambda ()
                                                           (if (let ((s_0
-                                                                     (if (syntax?$1
+                                                                     (if (1/syntax?
                                                                           spec_0)
                                                                        (syntax-e$1
                                                                         spec_0)
@@ -89261,7 +89328,7 @@
                                                                            (cdr
                                                                             s_0)))
                                                                       (let ((s_2
-                                                                             (if (syntax?$1
+                                                                             (if (1/syntax?
                                                                                   s_1)
                                                                                (syntax-e$1
                                                                                 s_1)
@@ -89272,7 +89339,7 @@
                                                                                      (car
                                                                                       s_2)))
                                                                                 (let ((s_4
-                                                                                       (if (syntax?$1
+                                                                                       (if (1/syntax?
                                                                                             s_3)
                                                                                          (syntax-e$1
                                                                                           s_3)
@@ -89283,7 +89350,7 @@
                                                                                                (car
                                                                                                 s_4)))
                                                                                           (let ((or-part_0
-                                                                                                 (if (syntax?$1
+                                                                                                 (if (1/syntax?
                                                                                                       s_5)
                                                                                                    (symbol?
                                                                                                     (syntax-e$1
@@ -89303,7 +89370,7 @@
                                                                                    (cdr
                                                                                     s_2)))
                                                                               (let ((s_4
-                                                                                     (if (syntax?$1
+                                                                                     (if (1/syntax?
                                                                                           s_3)
                                                                                        (syntax-e$1
                                                                                         s_3)
@@ -89318,7 +89385,7 @@
                                                                                            (cdr
                                                                                             s_4)))
                                                                                       (let ((s_6
-                                                                                             (if (syntax?$1
+                                                                                             (if (1/syntax?
                                                                                                   s_5)
                                                                                                (syntax-e$1
                                                                                                 s_5)
@@ -89332,7 +89399,7 @@
                                                                     #f)
                                                                   #f))
                                                             (let ((s_0
-                                                                   (if (syntax?$1
+                                                                   (if (1/syntax?
                                                                         spec_0)
                                                                      (syntax-e$1
                                                                       spec_0)
@@ -89346,7 +89413,7 @@
                                                                        (cdr
                                                                         s_0)))
                                                                   (let ((s_2
-                                                                         (if (syntax?$1
+                                                                         (if (1/syntax?
                                                                               s_1)
                                                                            (syntax-e$1
                                                                             s_1)
@@ -89355,7 +89422,7 @@
                                                                            (car
                                                                             s_2)))
                                                                       (let ((s_4
-                                                                             (if (syntax?$1
+                                                                             (if (1/syntax?
                                                                                   s_3)
                                                                                (syntax-e$1
                                                                                 s_3)
@@ -89381,7 +89448,7 @@
                                                                                               (cdr
                                                                                                s_2)))
                                                                                          (let ((s_6
-                                                                                                (if (syntax?$1
+                                                                                                (if (1/syntax?
                                                                                                      s_5)
                                                                                                   (syntax-e$1
                                                                                                    s_5)
@@ -89395,7 +89462,7 @@
                                                                                                     (cdr
                                                                                                      s_6)))
                                                                                                (let ((s_8
-                                                                                                      (if (syntax?$1
+                                                                                                      (if (1/syntax?
                                                                                                            s_7)
                                                                                                         (syntax-e$1
                                                                                                          s_7)
@@ -89449,7 +89516,7 @@
                                                                    #t
                                                                    #f)
                                                                (let ((s_0
-                                                                      (if (syntax?$1
+                                                                      (if (1/syntax?
                                                                            spec_0)
                                                                         (syntax-e$1
                                                                          spec_0)
@@ -89467,7 +89534,7 @@
                                                                                (cdr
                                                                                 s_0)))
                                                                           (let ((s_2
-                                                                                 (if (syntax?$1
+                                                                                 (if (1/syntax?
                                                                                       s_1)
                                                                                    (syntax-e$1
                                                                                     s_1)
@@ -89480,7 +89547,7 @@
                                                                                         (car
                                                                                          s_2)))
                                                                                    (let ((s_4
-                                                                                          (if (syntax?$1
+                                                                                          (if (1/syntax?
                                                                                                s_3)
                                                                                             (syntax-e$1
                                                                                              s_3)
@@ -89494,7 +89561,7 @@
                                                                                                         (car
                                                                                                          s_4)))
                                                                                                    (if (let ((or-part_0
-                                                                                                              (if (syntax?$1
+                                                                                                              (if (1/syntax?
                                                                                                                    s_5)
                                                                                                                 (symbol?
                                                                                                                  (syntax-e$1
@@ -89505,7 +89572,7 @@
                                                                                                            (symbol?
                                                                                                             s_5)))
                                                                                                      s_5
-                                                                                                     (raise-syntax-error$1
+                                                                                                     (1/raise-syntax-error
                                                                                                       #f
                                                                                                       "not an identifier"
                                                                                                       spec_0
@@ -89520,7 +89587,7 @@
                                                                                                 (values
                                                                                                  id117_1
                                                                                                  datum118_0))))
-                                                                                          (raise-syntax-error$1
+                                                                                          (1/raise-syntax-error
                                                                                            #f
                                                                                            "bad syntax"
                                                                                            spec_0)))
@@ -89530,7 +89597,7 @@
                                                                                                (cdr
                                                                                                 s_2)))
                                                                                           (let ((s_6
-                                                                                                 (if (syntax?$1
+                                                                                                 (if (1/syntax?
                                                                                                       s_5)
                                                                                                    (syntax-e$1
                                                                                                     s_5)
@@ -89540,7 +89607,7 @@
                                                                                                (if (null?
                                                                                                     s_6)
                                                                                                  (values)
-                                                                                                 (raise-syntax-error$1
+                                                                                                 (1/raise-syntax-error
                                                                                                   #f
                                                                                                   "bad syntax"
                                                                                                   spec_0)))
@@ -89552,7 +89619,7 @@
                                                                                                  (values
                                                                                                   id115_1
                                                                                                   datum116_1))))))))))
-                                                                                 (raise-syntax-error$1
+                                                                                 (1/raise-syntax-error
                                                                                   #f
                                                                                   "bad syntax"
                                                                                   spec_0)))
@@ -89564,7 +89631,7 @@
                                                                                   expand112_1
                                                                                   id113_0
                                                                                   datum114_0)))))))
-                                                                      (raise-syntax-error$1
+                                                                      (1/raise-syntax-error
                                                                        #f
                                                                        "bad syntax"
                                                                        spec_0)))
@@ -89586,7 +89653,7 @@
                                                                     id110_0
                                                                     datum111_0)
                                                              (let ((s_0
-                                                                    (if (syntax?$1
+                                                                    (if (1/syntax?
                                                                          spec_0)
                                                                       (syntax-e$1
                                                                        spec_0)
@@ -89606,7 +89673,7 @@
                                                                                 (cdr
                                                                                  s_0)))
                                                                            (let ((s_2
-                                                                                  (if (syntax?$1
+                                                                                  (if (1/syntax?
                                                                                        s_1)
                                                                                     (syntax-e$1
                                                                                      s_1)
@@ -89630,7 +89697,7 @@
                                                                                         (values
                                                                                          form125_1
                                                                                          _0))))
-                                                                                  (raise-syntax-error$1
+                                                                                  (1/raise-syntax-error
                                                                                    #f
                                                                                    "bad syntax"
                                                                                    spec_0)))
@@ -89642,7 +89709,7 @@
                                                                                    expand122_1
                                                                                    form123_0
                                                                                    _0)))))))
-                                                                       (raise-syntax-error$1
+                                                                       (1/raise-syntax-error
                                                                         #f
                                                                         "bad syntax"
                                                                         spec_0)))
@@ -89791,13 +89858,13 @@
                                                                               #f)
                                                                             #f)
                                                                         (void)
-                                                                        (raise-syntax-error$1
+                                                                        (1/raise-syntax-error
                                                                          'provide
                                                                          "expansion was not a `begin' sequence"
                                                                          orig-s_1
                                                                          spec_0))
                                                                       (let ((s_1
-                                                                             (if (syntax?$1
+                                                                             (if (1/syntax?
                                                                                   exp-spec_0)
                                                                                (syntax-e$1
                                                                                 exp-spec_0)
@@ -89818,7 +89885,7 @@
                                                                                                 (cdr
                                                                                                  s_1)))
                                                                                            (let ((s_3
-                                                                                                  (if (syntax?$1
+                                                                                                  (if (1/syntax?
                                                                                                        s_2)
                                                                                                     (syntax-e$1
                                                                                                      s_2)
@@ -89828,7 +89895,7 @@
                                                                                                      s_3)))
                                                                                                (if (not
                                                                                                     flat-s_0)
-                                                                                                 (raise-syntax-error$1
+                                                                                                 (1/raise-syntax-error
                                                                                                   #f
                                                                                                   "bad syntax"
                                                                                                   exp-spec_0)
@@ -89838,7 +89905,7 @@
                                                                                       (values
                                                                                        begin129_1
                                                                                        spec130_0))))
-                                                                                (raise-syntax-error$1
+                                                                                (1/raise-syntax-error
                                                                                  #f
                                                                                  "bad syntax"
                                                                                  exp-spec_0)))
@@ -89914,7 +89981,7 @@
           (begin
             (if (module-binding? b_0)
               (void)
-              (raise-syntax-error$1
+              (1/raise-syntax-error
                'provide
                "provided identifier is not defined or required"
                orig-s_0
@@ -89926,7 +89993,7 @@
                      (make-interned-scope at-space_0)
                      at-phase_0)
                   (void)
-                  (raise-syntax-error$1
+                  (1/raise-syntax-error
                    'provide
                    "provided identifier is defined only outside the space"
                    orig-s_0
@@ -90039,7 +90106,7 @@
       (begin
         (if (1/module-path? mod-path_0)
           (void)
-          (raise-syntax-error$1
+          (1/raise-syntax-error
            'provide
            "not a module path"
            orig-s_0
@@ -90089,7 +90156,7 @@
           (begin
             (if requireds_0
               (void)
-              (raise-syntax-error$1
+              (1/raise-syntax-error
                'provide
                (format
                 "cannot provide from a module without a matching require~a"
@@ -90296,7 +90363,7 @@
                                                       result_0)))))
                                                (for-loop_1 #f requireds_0))))
                                         (void)
-                                        (raise-syntax-error$1
+                                        (1/raise-syntax-error
                                          'provide
                                          (format
                                           (if matching-stx_0
@@ -90341,7 +90408,7 @@
                                       (let ((or-part_1 (parsed-module? p_0)))
                                         (if or-part_1
                                           or-part_1
-                                          (syntax?$1 p_0)))))
+                                          (1/syntax? p_0)))))
                                 (void)
                                 (disallow p_0))))
                           (for-loop_0 rest_0))))
@@ -90794,7 +90861,7 @@
       #f)))
 (define disallow
   (lambda (body_0)
-    (raise-syntax-error$1
+    (1/raise-syntax-error
      'module
      "not allowed in a cross-phase persistent module"
      (if (parsed? body_0)
@@ -90807,7 +90874,7 @@
             check-phase
             (lambda (phase_0 id-or-sym_0 what_0)
               (if (not phase_0)
-                (raise-syntax-error$1
+                (1/raise-syntax-error
                  #f
                  (let ((app_0
                         (string-append
@@ -90817,11 +90884,11 @@
                    (format
                     app_0
                     what_0
-                    (if (syntax?$1 id-or-sym_0)
+                    (if (1/syntax? id-or-sym_0)
                       (syntax-e$1 id-or-sym_0)
                       id-or-sym_0)))
                  s_0
-                 (if (syntax?$1 id-or-sym_0) id-or-sym_0 #f))
+                 (if (1/syntax? id-or-sym_0) id-or-sym_0 #f))
                 (void))))))
       (let ((firsts_0 (make-hasheq)))
         (let ((candidates_0 (make-hasheq)))
@@ -91298,7 +91365,7 @@
                                                    (string-append
                                                     "binding differs across phases in an unsafe cross-phase persistent module;\n"
                                                     " a phase-0 binding and a phase-1 binding with the same name must be the same")))
-                                              (raise-syntax-error$1
+                                              (1/raise-syntax-error
                                                #f
                                                app_0
                                                s_0
@@ -91464,7 +91531,7 @@
      abort-current-continuation
      (default-continuation-prompt-tag)
      args_0)))
-(define effect_2621
+(define effect_2706
   (begin
     (void
      (add-core-form!*
@@ -91478,7 +91545,7 @@
                      (expand-context/inner-observer
                       (root-expand-context/outer-inner ctx_0))))
                 (if obs_0 (call-expand-observe obs_0 'prim-module #f) (void)))
-              (raise-syntax-error$1
+              (1/raise-syntax-error
                #f
                "allowed only at the top level or in a module top-level"
                s_0)))
@@ -91489,7 +91556,7 @@
             (expand-module.1 #f #f #f #f #f unsafe-undefined #f s_0 ctx_0 #f)
             (if log-performance? (end-performance-region) (void)))))))
     (void)))
-(define effect_2474
+(define effect_2241
   (begin
     (void
      (add-core-form!*
@@ -91500,12 +91567,12 @@
                  (expand-context/inner-observer
                   (root-expand-context/outer-inner ctx_0))))
             (if obs_0 (call-expand-observe obs_0 'prim-module #f) (void)))
-          (raise-syntax-error$1
+          (1/raise-syntax-error
            #f
            "illegal use (not in a module top-level)"
            s_0)))))
     (void)))
-(define effect_2843
+(define effect_2558
   (begin
     (void
      (add-core-form!*
@@ -91520,11 +91587,11 @@
               (void)))
           (if (eq? (expand-context/outer-context ctx_0) 'module-begin)
             (void)
-            (raise-syntax-error$1 #f "not in a module-definition context" s_0))
+            (1/raise-syntax-error #f "not in a module-definition context" s_0))
           (if (expand-context/inner-module-begin-k
                (root-expand-context/outer-inner ctx_0))
             (void)
-            (raise-syntax-error$1
+            (1/raise-syntax-error
              #f
              "not currently transforming a module"
              s_0))
@@ -91598,7 +91665,7 @@
               "expand-context/outer?"
               ctx_0)))))))
     (void)))
-(define effect_2380
+(define effect_2372
   (begin
     (void
      (add-core-form!*
@@ -91609,7 +91676,7 @@
                  (expand-context/inner-observer
                   (root-expand-context/outer-inner ctx_0))))
             (if obs_0 (call-expand-observe obs_0 'prim-declare #f) (void)))
-          (raise-syntax-error$1
+          (1/raise-syntax-error
            #f
            "not allowed outside of a module top-level"
            s_0)))))
@@ -91636,7 +91703,7 @@
                 (expand-context/inner-observer
                  (root-expand-context/outer-inner init-ctx16_0))))
            (if obs_0 (call-expand-observe obs_0 'prim-module s15_0) (void)))
-         (let ((s_0 (if (syntax?$1 s15_0) (syntax-e$1 s15_0) s15_0)))
+         (let ((s_0 (if (1/syntax? s15_0) (syntax-e$1 s15_0) s15_0)))
            (call-with-values
             (lambda ()
               (call-with-values
@@ -91644,28 +91711,28 @@
                  (if (pair? s_0)
                    (let ((module224_0 (let ((s_1 (car s_0))) s_1)))
                      (let ((s_1 (cdr s_0)))
-                       (let ((s_2 (if (syntax?$1 s_1) (syntax-e$1 s_1) s_1)))
+                       (let ((s_2 (if (1/syntax? s_1) (syntax-e$1 s_1) s_1)))
                          (call-with-values
                           (lambda ()
                             (if (pair? s_2)
                               (let ((id:module-name228_0
                                      (let ((s_3 (car s_2)))
                                        (if (let ((or-part_0
-                                                  (if (syntax?$1 s_3)
+                                                  (if (1/syntax? s_3)
                                                     (symbol? (syntax-e$1 s_3))
                                                     #f)))
                                              (if or-part_0
                                                or-part_0
                                                (symbol? s_3)))
                                          s_3
-                                         (raise-syntax-error$1
+                                         (1/raise-syntax-error
                                           #f
                                           "not an identifier"
                                           s15_0
                                           s_3)))))
                                 (let ((s_3 (cdr s_2)))
                                   (let ((s_4
-                                         (if (syntax?$1 s_3)
+                                         (if (1/syntax? s_3)
                                            (syntax-e$1 s_3)
                                            s_3)))
                                     (call-with-values
@@ -91676,14 +91743,14 @@
                                            (let ((body232_0
                                                   (let ((s_5 (cdr s_4)))
                                                     (let ((s_6
-                                                           (if (syntax?$1 s_5)
+                                                           (if (1/syntax? s_5)
                                                              (syntax-e$1 s_5)
                                                              s_5)))
                                                       (let ((flat-s_0
                                                              (to-syntax-list.1
                                                               s_6)))
                                                         (if (not flat-s_0)
-                                                          (raise-syntax-error$1
+                                                          (1/raise-syntax-error
                                                            #f
                                                            "bad syntax"
                                                            s15_0)
@@ -91693,7 +91760,7 @@
                                                (values
                                                 initial-require231_1
                                                 body232_0))))
-                                         (raise-syntax-error$1
+                                         (1/raise-syntax-error
                                           #f
                                           "bad syntax"
                                           s15_0)))
@@ -91704,7 +91771,7 @@
                                           id:module-name228_1
                                           initial-require229_0
                                           body230_0)))))))
-                              (raise-syntax-error$1 #f "bad syntax" s15_0)))
+                              (1/raise-syntax-error #f "bad syntax" s15_0)))
                           (lambda (id:module-name225_0
                                    initial-require226_0
                                    body227_0)
@@ -91714,7 +91781,7 @@
                                id:module-name225_0
                                initial-require226_0
                                body227_0)))))))
-                   (raise-syntax-error$1 #f "bad syntax" s15_0)))
+                   (1/raise-syntax-error #f "bad syntax" s15_0)))
                (lambda (module220_0
                         id:module-name221_0
                         initial-require222_0
@@ -91739,7 +91806,7 @@
                           keep-enclosing-scope-at-phase2_0
                           (1/module-path? initial-require_0))
                       (void)
-                      (raise-syntax-error$1
+                      (1/raise-syntax-error
                        #f
                        "not a module path"
                        s15_0
@@ -91957,7 +92024,7 @@
                                                                  apply-module-scopes_0
                                                                  s15_0)))
                                                            (let ((s_1
-                                                                  (if (syntax?$1
+                                                                  (if (1/syntax?
                                                                        scoped-s_0)
                                                                     (syntax-e$1
                                                                      scoped-s_0)
@@ -91977,7 +92044,7 @@
                                                                               (cdr
                                                                                s_1)))
                                                                          (let ((s_3
-                                                                                (if (syntax?$1
+                                                                                (if (1/syntax?
                                                                                      s_2)
                                                                                   (syntax-e$1
                                                                                    s_2)
@@ -91995,7 +92062,7 @@
                                                                                          (cdr
                                                                                           s_3)))
                                                                                     (let ((s_5
-                                                                                           (if (syntax?$1
+                                                                                           (if (1/syntax?
                                                                                                 s_4)
                                                                                              (syntax-e$1
                                                                                               s_4)
@@ -92014,7 +92081,7 @@
                                                                                                            (cdr
                                                                                                             s_5)))
                                                                                                       (let ((s_7
-                                                                                                             (if (syntax?$1
+                                                                                                             (if (1/syntax?
                                                                                                                   s_6)
                                                                                                                (syntax-e$1
                                                                                                                 s_6)
@@ -92024,7 +92091,7 @@
                                                                                                                 s_7)))
                                                                                                           (if (not
                                                                                                                flat-s_0)
-                                                                                                            (raise-syntax-error$1
+                                                                                                            (1/raise-syntax-error
                                                                                                              #f
                                                                                                              "bad syntax"
                                                                                                              scoped-s_0)
@@ -92034,7 +92101,7 @@
                                                                                                  (values
                                                                                                   _3
                                                                                                   body273_0))))
-                                                                                           (raise-syntax-error$1
+                                                                                           (1/raise-syntax-error
                                                                                             #f
                                                                                             "bad syntax"
                                                                                             scoped-s_0)))
@@ -92046,7 +92113,7 @@
                                                                                             _3
                                                                                             _2
                                                                                             body271_0)))))))
-                                                                                (raise-syntax-error$1
+                                                                                (1/raise-syntax-error
                                                                                  #f
                                                                                  "bad syntax"
                                                                                  scoped-s_0)))
@@ -92060,7 +92127,7 @@
                                                                                  _1
                                                                                  _2
                                                                                  body268_0)))))))
-                                                                     (raise-syntax-error$1
+                                                                     (1/raise-syntax-error
                                                                       #f
                                                                       "bad syntax"
                                                                       scoped-s_0)))
@@ -92401,7 +92468,7 @@
                                                                                                  mb-s_0
                                                                                                  inside-scope_0)))
                                                                                            (let ((s_1
-                                                                                                  (if (syntax?$1
+                                                                                                  (if (1/syntax?
                                                                                                        added-s_0)
                                                                                                     (syntax-e$1
                                                                                                      added-s_0)
@@ -92422,7 +92489,7 @@
                                                                                                                      (cdr
                                                                                                                       s_1)))
                                                                                                                 (let ((s_3
-                                                                                                                       (if (syntax?$1
+                                                                                                                       (if (1/syntax?
                                                                                                                             s_2)
                                                                                                                          (syntax-e$1
                                                                                                                           s_2)
@@ -92432,7 +92499,7 @@
                                                                                                                           s_3)))
                                                                                                                     (if (not
                                                                                                                          flat-s_0)
-                                                                                                                      (raise-syntax-error$1
+                                                                                                                      (1/raise-syntax-error
                                                                                                                        #f
                                                                                                                        "bad syntax"
                                                                                                                        added-s_0)
@@ -92442,7 +92509,7 @@
                                                                                                            (values
                                                                                                             |#%module-begin293_1|
                                                                                                             body294_0))))
-                                                                                                     (raise-syntax-error$1
+                                                                                                     (1/raise-syntax-error
                                                                                                       #f
                                                                                                       "bad syntax"
                                                                                                       added-s_0)))
@@ -92955,7 +93022,7 @@
                                                                                                                                                (|requires+provides-required-non-cross-phase-module/#f|
                                                                                                                                                 r+p_0)))
                                                                                                                                           (void)
-                                                                                                                                          (raise-syntax-error$1
+                                                                                                                                          (1/raise-syntax-error
                                                                                                                                            #f
                                                                                                                                            "cannot be cross-phase persistent because some required module isn't"
                                                                                                                                            rebuild-s_0
@@ -93361,7 +93428,7 @@
                                                                                                    enclosing-self17_0)
                                                                                                   #f)
                                                                                               (void)
-                                                                                              (raise-syntax-error$1
+                                                                                              (1/raise-syntax-error
                                                                                                #f
                                                                                                "invalid context for a compiled module from module-begin expansion"
                                                                                                bodys_0))
@@ -93369,7 +93436,7 @@
                                                                                                  (current-code-inspector)
                                                                                                  initial-code-inspector)
                                                                                               (void)
-                                                                                              (raise-syntax-error$1
+                                                                                              (1/raise-syntax-error
                                                                                                #f
                                                                                                "compiled-module generation disallowed by code inspector"
                                                                                                bodys_0))
@@ -93753,7 +93820,7 @@
        (begin
          (if (resolve.1 #f #f null #f mb-id_0 phase44_0)
            (void)
-           (raise-syntax-error$1
+           (1/raise-syntax-error
             #f
             "no #%module-begin binding in the module's language"
             s42_0))
@@ -93800,7 +93867,7 @@
                           '|#%module-begin|
                           (core-form-sym partly-expanded-mb_0 phase44_0))
                        (void)
-                       (raise-syntax-error$1
+                       (1/raise-syntax-error
                         #f
                         "expansion of #%module-begin is not a #%plain-module-begin form"
                         s42_0
@@ -94024,7 +94091,7 @@
                                                         exp-body_0)
                                                        (void)))
                                                    (let ((s_0
-                                                          (if (syntax?$1
+                                                          (if (1/syntax?
                                                                exp-body_0)
                                                             (syntax-e$1
                                                              exp-body_0)
@@ -94044,7 +94111,7 @@
                                                                              (cdr
                                                                               s_0)))
                                                                         (let ((s_2
-                                                                               (if (syntax?$1
+                                                                               (if (1/syntax?
                                                                                     s_1)
                                                                                  (syntax-e$1
                                                                                   s_1)
@@ -94054,7 +94121,7 @@
                                                                                   s_2)))
                                                                             (if (not
                                                                                  flat-s_0)
-                                                                              (raise-syntax-error$1
+                                                                              (1/raise-syntax-error
                                                                                #f
                                                                                "bad syntax"
                                                                                exp-body_0)
@@ -94064,7 +94131,7 @@
                                                                    (values
                                                                     begin479_1
                                                                     e480_0))))
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               exp-body_0)))
@@ -94119,7 +94186,7 @@
                                                           exp-body_0)
                                                          (void)))
                                                      (let ((s_0
-                                                            (if (syntax?$1
+                                                            (if (1/syntax?
                                                                  exp-body_0)
                                                               (syntax-e$1
                                                                exp-body_0)
@@ -94139,7 +94206,7 @@
                                                                                (cdr
                                                                                 s_0)))
                                                                           (let ((s_2
-                                                                                 (if (syntax?$1
+                                                                                 (if (1/syntax?
                                                                                       s_1)
                                                                                    (syntax-e$1
                                                                                     s_1)
@@ -94149,7 +94216,7 @@
                                                                                     s_2)))
                                                                               (if (not
                                                                                    flat-s_0)
-                                                                                (raise-syntax-error$1
+                                                                                (1/raise-syntax-error
                                                                                  #f
                                                                                  "bad syntax"
                                                                                  exp-body_0)
@@ -94159,7 +94226,7 @@
                                                                      (values
                                                                       begin-for-syntax483_1
                                                                       e484_0))))
-                                                               (raise-syntax-error$1
+                                                               (1/raise-syntax-error
                                                                 #f
                                                                 "bad syntax"
                                                                 exp-body_0)))
@@ -94299,7 +94366,7 @@
                                                             exp-body_0)
                                                            (void)))
                                                        (let ((s_0
-                                                              (if (syntax?$1
+                                                              (if (1/syntax?
                                                                    exp-body_0)
                                                                 (syntax-e$1
                                                                  exp-body_0)
@@ -94318,7 +94385,7 @@
                                                                           (cdr
                                                                            s_0)))
                                                                      (let ((s_2
-                                                                            (if (syntax?$1
+                                                                            (if (1/syntax?
                                                                                  s_1)
                                                                               (syntax-e$1
                                                                                s_1)
@@ -94332,7 +94399,7 @@
                                                                                           (car
                                                                                            s_2)))
                                                                                      (let ((s_4
-                                                                                            (if (syntax?$1
+                                                                                            (if (1/syntax?
                                                                                                  s_3)
                                                                                               (syntax-e$1
                                                                                                s_3)
@@ -94342,7 +94409,7 @@
                                                                                                s_4)))
                                                                                          (if (not
                                                                                               flat-s_0)
-                                                                                           (raise-syntax-error$1
+                                                                                           (1/raise-syntax-error
                                                                                             #f
                                                                                             "bad syntax"
                                                                                             exp-body_0)
@@ -94365,7 +94432,7 @@
                                                                                                                      (let ((id_1
                                                                                                                             (let ((id504_0
                                                                                                                                    (if (let ((or-part_0
-                                                                                                                                              (if (syntax?$1
+                                                                                                                                              (if (1/syntax?
                                                                                                                                                    s_5)
                                                                                                                                                 (symbol?
                                                                                                                                                  (syntax-e$1
@@ -94376,7 +94443,7 @@
                                                                                                                                            (symbol?
                                                                                                                                             s_5)))
                                                                                                                                      s_5
-                                                                                                                                     (raise-syntax-error$1
+                                                                                                                                     (1/raise-syntax-error
                                                                                                                                       #f
                                                                                                                                       "not an identifier"
                                                                                                                                       exp-body_0
@@ -94400,7 +94467,7 @@
                                                                                             (cdr
                                                                                              s_2)))
                                                                                        (let ((s_4
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_3)
                                                                                                 (syntax-e$1
                                                                                                  s_3)
@@ -94416,7 +94483,7 @@
                                                                                                     (cdr
                                                                                                      s_4)))
                                                                                                (let ((s_6
-                                                                                                      (if (syntax?$1
+                                                                                                      (if (1/syntax?
                                                                                                            s_5)
                                                                                                         (syntax-e$1
                                                                                                          s_5)
@@ -94426,7 +94493,7 @@
                                                                                                     (if (null?
                                                                                                          s_6)
                                                                                                       (values)
-                                                                                                      (raise-syntax-error$1
+                                                                                                      (1/raise-syntax-error
                                                                                                        #f
                                                                                                        "bad syntax"
                                                                                                        exp-body_0)))
@@ -94435,7 +94502,7 @@
                                                                                                            rhs493_0))
                                                                                                       (values
                                                                                                        rhs493_1)))))))
-                                                                                           (raise-syntax-error$1
+                                                                                           (1/raise-syntax-error
                                                                                             #f
                                                                                             "bad syntax"
                                                                                             exp-body_0))))))
@@ -94444,7 +94511,7 @@
                                                                                   (values
                                                                                    id491_1
                                                                                    rhs492_0))))
-                                                                            (raise-syntax-error$1
+                                                                            (1/raise-syntax-error
                                                                              #f
                                                                              "bad syntax"
                                                                              exp-body_0)))
@@ -94456,7 +94523,7 @@
                                                                              define-values488_1
                                                                              id489_0
                                                                              rhs490_0)))))))
-                                                                 (raise-syntax-error$1
+                                                                 (1/raise-syntax-error
                                                                   #f
                                                                   "bad syntax"
                                                                   exp-body_0)))
@@ -94570,7 +94637,7 @@
                                                               exp-body_0)
                                                              (void)))
                                                          (let ((s_0
-                                                                (if (syntax?$1
+                                                                (if (1/syntax?
                                                                      exp-body_0)
                                                                   (syntax-e$1
                                                                    exp-body_0)
@@ -94590,7 +94657,7 @@
                                                                             (cdr
                                                                              s_0)))
                                                                        (let ((s_2
-                                                                              (if (syntax?$1
+                                                                              (if (1/syntax?
                                                                                    s_1)
                                                                                 (syntax-e$1
                                                                                  s_1)
@@ -94604,7 +94671,7 @@
                                                                                             (car
                                                                                              s_2)))
                                                                                        (let ((s_4
-                                                                                              (if (syntax?$1
+                                                                                              (if (1/syntax?
                                                                                                    s_3)
                                                                                                 (syntax-e$1
                                                                                                  s_3)
@@ -94614,7 +94681,7 @@
                                                                                                  s_4)))
                                                                                            (if (not
                                                                                                 flat-s_0)
-                                                                                             (raise-syntax-error$1
+                                                                                             (1/raise-syntax-error
                                                                                               #f
                                                                                               "bad syntax"
                                                                                               exp-body_0)
@@ -94637,7 +94704,7 @@
                                                                                                                        (let ((id_1
                                                                                                                               (let ((id533_0
                                                                                                                                      (if (let ((or-part_0
-                                                                                                                                                (if (syntax?$1
+                                                                                                                                                (if (1/syntax?
                                                                                                                                                      s_5)
                                                                                                                                                   (symbol?
                                                                                                                                                    (syntax-e$1
@@ -94648,7 +94715,7 @@
                                                                                                                                              (symbol?
                                                                                                                                               s_5)))
                                                                                                                                        s_5
-                                                                                                                                       (raise-syntax-error$1
+                                                                                                                                       (1/raise-syntax-error
                                                                                                                                         #f
                                                                                                                                         "not an identifier"
                                                                                                                                         exp-body_0
@@ -94672,7 +94739,7 @@
                                                                                               (cdr
                                                                                                s_2)))
                                                                                          (let ((s_4
-                                                                                                (if (syntax?$1
+                                                                                                (if (1/syntax?
                                                                                                      s_3)
                                                                                                   (syntax-e$1
                                                                                                    s_3)
@@ -94688,7 +94755,7 @@
                                                                                                       (cdr
                                                                                                        s_4)))
                                                                                                  (let ((s_6
-                                                                                                        (if (syntax?$1
+                                                                                                        (if (1/syntax?
                                                                                                              s_5)
                                                                                                           (syntax-e$1
                                                                                                            s_5)
@@ -94698,7 +94765,7 @@
                                                                                                       (if (null?
                                                                                                            s_6)
                                                                                                         (values)
-                                                                                                        (raise-syntax-error$1
+                                                                                                        (1/raise-syntax-error
                                                                                                          #f
                                                                                                          "bad syntax"
                                                                                                          exp-body_0)))
@@ -94707,7 +94774,7 @@
                                                                                                              rhs521_0))
                                                                                                         (values
                                                                                                          rhs521_1)))))))
-                                                                                             (raise-syntax-error$1
+                                                                                             (1/raise-syntax-error
                                                                                               #f
                                                                                               "bad syntax"
                                                                                               exp-body_0))))))
@@ -94716,7 +94783,7 @@
                                                                                     (values
                                                                                      id519_1
                                                                                      rhs520_0))))
-                                                                              (raise-syntax-error$1
+                                                                              (1/raise-syntax-error
                                                                                #f
                                                                                "bad syntax"
                                                                                exp-body_0)))
@@ -94728,7 +94795,7 @@
                                                                                define-syntaxes516_1
                                                                                id517_0
                                                                                rhs518_0)))))))
-                                                                   (raise-syntax-error$1
+                                                                   (1/raise-syntax-error
                                                                     #f
                                                                     "bad syntax"
                                                                     exp-body_0)))
@@ -95054,7 +95121,7 @@
                                                                    exp-body_0
                                                                    ctx49_0)))
                                                              (let ((s_0
-                                                                    (if (syntax?$1
+                                                                    (if (1/syntax?
                                                                          ready-body_0)
                                                                       (syntax-e$1
                                                                        ready-body_0)
@@ -95075,7 +95142,7 @@
                                                                                        (cdr
                                                                                         s_0)))
                                                                                   (let ((s_2
-                                                                                         (if (syntax?$1
+                                                                                         (if (1/syntax?
                                                                                               s_1)
                                                                                            (syntax-e$1
                                                                                             s_1)
@@ -95085,7 +95152,7 @@
                                                                                             s_2)))
                                                                                       (if (not
                                                                                            flat-s_0)
-                                                                                        (raise-syntax-error$1
+                                                                                        (1/raise-syntax-error
                                                                                          #f
                                                                                          "bad syntax"
                                                                                          ready-body_0)
@@ -95095,7 +95162,7 @@
                                                                              (values
                                                                               |#%require558_1|
                                                                               req559_0))))
-                                                                       (raise-syntax-error$1
+                                                                       (1/raise-syntax-error
                                                                         #f
                                                                         "bad syntax"
                                                                         ready-body_0)))
@@ -95239,7 +95306,7 @@
                                                                         exp-body_0)
                                                                        (void)))
                                                                    (let ((s_0
-                                                                          (if (syntax?$1
+                                                                          (if (1/syntax?
                                                                                exp-body_0)
                                                                             (syntax-e$1
                                                                              exp-body_0)
@@ -95260,7 +95327,7 @@
                                                                                              (cdr
                                                                                               s_0)))
                                                                                         (let ((s_2
-                                                                                               (if (syntax?$1
+                                                                                               (if (1/syntax?
                                                                                                     s_1)
                                                                                                  (syntax-e$1
                                                                                                   s_1)
@@ -95270,7 +95337,7 @@
                                                                                                   s_2)))
                                                                                             (if (not
                                                                                                  flat-s_0)
-                                                                                              (raise-syntax-error$1
+                                                                                              (1/raise-syntax-error
                                                                                                #f
                                                                                                "bad syntax"
                                                                                                exp-body_0)
@@ -95280,7 +95347,7 @@
                                                                                    (values
                                                                                     |#%declare582_1|
                                                                                     kw583_0))))
-                                                                             (raise-syntax-error$1
+                                                                             (1/raise-syntax-error
                                                                               #f
                                                                               "bad syntax"
                                                                               exp-body_0)))
@@ -95310,7 +95377,7 @@
                                                                                            (syntax-e$1
                                                                                             kw_0))
                                                                                         (void)
-                                                                                        (raise-syntax-error$1
+                                                                                        (1/raise-syntax-error
                                                                                          #f
                                                                                          "expected a keyword"
                                                                                          exp-body_0
@@ -95321,7 +95388,7 @@
                                                                                               kw_0)
                                                                                              kws2217)
                                                                                           (void)
-                                                                                          (raise-syntax-error$1
+                                                                                          (1/raise-syntax-error
                                                                                            #f
                                                                                            "not an allowed declaration keyword"
                                                                                            exp-body_0
@@ -95337,7 +95404,7 @@
                                                                                                  (syntax-e$1
                                                                                                   kw_0)
                                                                                                  #f)
-                                                                                              (raise-syntax-error$1
+                                                                                              (1/raise-syntax-error
                                                                                                #f
                                                                                                "keyword declared multiple times"
                                                                                                exp-body_0
@@ -95351,7 +95418,7 @@
                                                                                                    (current-code-inspector)
                                                                                                    initial-code-inspector)
                                                                                                 (void)
-                                                                                                (raise-syntax-error$1
+                                                                                                (1/raise-syntax-error
                                                                                                  #f
                                                                                                  "unsafe compilation disallowed by code inspector"
                                                                                                  exp-body_0
@@ -95366,7 +95433,7 @@
                                                                                                      (current-code-inspector)
                                                                                                      initial-code-inspector)
                                                                                                   (void)
-                                                                                                  (raise-syntax-error$1
+                                                                                                  (1/raise-syntax-error
                                                                                                    #f
                                                                                                    "unsafe cross-phase persistence disallowed by code inspector"
                                                                                                    exp-body_0
@@ -95375,7 +95442,7 @@
                                                                                                      declared-keywords57_0
                                                                                                      kw2208
                                                                                                      #f)
-                                                                                                  (raise-syntax-error$1
+                                                                                                  (1/raise-syntax-error
                                                                                                    #f
                                                                                                    "cannot combine with `#:cross-phase-persistent`"
                                                                                                    exp-body_0
@@ -95390,7 +95457,7 @@
                                                                                                    declared-keywords57_0
                                                                                                    kw2747
                                                                                                    #f)
-                                                                                                (raise-syntax-error$1
+                                                                                                (1/raise-syntax-error
                                                                                                  #f
                                                                                                  "cannot combine with `#:unsafe-cross-phase-persistent`"
                                                                                                  exp-body_0
@@ -95409,7 +95476,7 @@
                                                                                                       kws_0))
                                                                                                     #f)
                                                                                                 (void)
-                                                                                                (raise-syntax-error$1
+                                                                                                (1/raise-syntax-error
                                                                                                  #f
                                                                                                  "expected an identifier after keyword"
                                                                                                  exp-body_0
@@ -95656,7 +95723,7 @@
                                                #t
                                                #f)
                                            (let ((s_1
-                                                  (if (syntax?$1 s_0)
+                                                  (if (1/syntax? s_0)
                                                     (syntax-e$1 s_0)
                                                     s_0)))
                                              (call-with-values
@@ -95667,7 +95734,7 @@
                                                            s_2)))
                                                     (let ((s_2 (cdr s_1)))
                                                       (let ((s_3
-                                                             (if (syntax?$1
+                                                             (if (1/syntax?
                                                                   s_2)
                                                                (syntax-e$1 s_2)
                                                                s_2)))
@@ -95684,7 +95751,7 @@
                                                                              (cdr
                                                                               s_3)))
                                                                         (let ((s_5
-                                                                               (if (syntax?$1
+                                                                               (if (1/syntax?
                                                                                     s_4)
                                                                                  (syntax-e$1
                                                                                   s_4)
@@ -95700,7 +95767,7 @@
                                                                                      (cdr
                                                                                       s_5)))
                                                                                 (let ((s_7
-                                                                                       (if (syntax?$1
+                                                                                       (if (1/syntax?
                                                                                             s_6)
                                                                                          (syntax-e$1
                                                                                           s_6)
@@ -95710,7 +95777,7 @@
                                                                                      (if (null?
                                                                                           s_7)
                                                                                        (values)
-                                                                                       (raise-syntax-error$1
+                                                                                       (1/raise-syntax-error
                                                                                         #f
                                                                                         "bad syntax"
                                                                                         s_0)))
@@ -95719,7 +95786,7 @@
                                                                                             _1))
                                                                                        (values
                                                                                         _2)))))))
-                                                                            (raise-syntax-error$1
+                                                                            (1/raise-syntax-error
                                                                              #f
                                                                              "bad syntax"
                                                                              s_0))))))
@@ -95727,7 +95794,7 @@
                                                                    (values
                                                                     _2
                                                                     _1))))
-                                                             (raise-syntax-error$1
+                                                             (1/raise-syntax-error
                                                               #f
                                                               "bad syntax"
                                                               s_0)))
@@ -95738,7 +95805,7 @@
                                                               define-values594_1
                                                               _0
                                                               _1)))))))
-                                                  (raise-syntax-error$1
+                                                  (1/raise-syntax-error
                                                    #f
                                                    "bad syntax"
                                                    s_0)))
@@ -96048,7 +96115,7 @@
                                                       (if (eq? phase_0 1)
                                                         "1; the transformer environment"
                                                         phase_0)))))
-                                               (raise-syntax-error$1
+                                               (1/raise-syntax-error
                                                 #f
                                                 app_0
                                                 id_0
@@ -96153,7 +96220,7 @@
                                     body_0))
                                  (void)))
                              (let ((s_0
-                                    (if (syntax?$1 body_0)
+                                    (if (1/syntax? body_0)
                                       (syntax-e$1 body_0)
                                       body_0)))
                                (call-with-values
@@ -96166,14 +96233,14 @@
                                          (let ((spec627_0
                                                 (let ((s_1 (cdr s_0)))
                                                   (let ((s_2
-                                                         (if (syntax?$1 s_1)
+                                                         (if (1/syntax? s_1)
                                                            (syntax-e$1 s_1)
                                                            s_1)))
                                                     (let ((flat-s_0
                                                            (to-syntax-list.1
                                                             s_2)))
                                                       (if (not flat-s_0)
-                                                        (raise-syntax-error$1
+                                                        (1/raise-syntax-error
                                                          #f
                                                          "bad syntax"
                                                          body_0)
@@ -96183,7 +96250,7 @@
                                              (values
                                               |#%provide626_1|
                                               spec627_0))))
-                                       (raise-syntax-error$1
+                                       (1/raise-syntax-error
                                         #f
                                         "bad syntax"
                                         body_0)))
@@ -96502,7 +96569,7 @@
                            (call-expand-observe obs_0 'enter-begin-for-syntax)
                            (void)))
                        (let ((s_0
-                              (if (syntax?$1 body-s_0)
+                              (if (1/syntax? body-s_0)
                                 (syntax-e$1 body-s_0)
                                 body-s_0)))
                          (call-with-values
@@ -96515,13 +96582,13 @@
                                    (let ((_0
                                           (let ((s_1 (cdr s_0)))
                                             (let ((s_2
-                                                   (if (syntax?$1 s_1)
+                                                   (if (1/syntax? s_1)
                                                      (syntax-e$1 s_1)
                                                      s_1)))
                                               (let ((flat-s_0
                                                      (to-syntax-list.1 s_2)))
                                                 (if (not flat-s_0)
-                                                  (raise-syntax-error$1
+                                                  (1/raise-syntax-error
                                                    #f
                                                    "bad syntax"
                                                    body-s_0)
@@ -96529,7 +96596,7 @@
                                      (let ((begin-for-syntax654_1
                                             begin-for-syntax654_0))
                                        (values begin-for-syntax654_1 _0))))
-                                 (raise-syntax-error$1
+                                 (1/raise-syntax-error
                                   #f
                                   "bad syntax"
                                   body-s_0)))
@@ -96598,28 +96665,28 @@
                              (call-with-values
                               (lambda ()
                                 (if (let ((s_0
-                                           (if (syntax?$1 body_0)
+                                           (if (1/syntax? body_0)
                                              (syntax-e$1 body_0)
                                              body_0)))
                                       (if (pair? s_0)
                                         (if (let ((s_1 (car s_0))) #t)
                                           (let ((s_1 (cdr s_0)))
                                             (let ((s_2
-                                                   (if (syntax?$1 s_1)
+                                                   (if (1/syntax? s_1)
                                                      (syntax-e$1 s_1)
                                                      s_1)))
                                               (if (pair? s_2)
                                                 (if (let ((s_3 (car s_2))) #t)
                                                   (let ((s_3 (cdr s_2)))
                                                     (let ((s_4
-                                                           (if (syntax?$1 s_3)
+                                                           (if (1/syntax? s_3)
                                                              (syntax-e$1 s_3)
                                                              s_3)))
                                                       (if (pair? s_4)
                                                         (if (let ((s_5
                                                                    (car s_4)))
                                                               (let ((s_6
-                                                                     (if (syntax?$1
+                                                                     (if (1/syntax?
                                                                           s_5)
                                                                        (syntax-e$1
                                                                         s_5)
@@ -96635,14 +96702,14 @@
                                           #f)
                                         #f))
                                   (let ((s_0
-                                         (if (syntax?$1 body_0)
+                                         (if (1/syntax? body_0)
                                            (syntax-e$1 body_0)
                                            body_0)))
                                     (let ((module*663_0
                                            (let ((s_1 (car s_0))) s_1)))
                                       (let ((s_1 (cdr s_0)))
                                         (let ((s_2
-                                               (if (syntax?$1 s_1)
+                                               (if (1/syntax? s_1)
                                                  (syntax-e$1 s_1)
                                                  s_1)))
                                           (let ((name666_0
@@ -96650,12 +96717,12 @@
                                             (let ((_0
                                                    (let ((s_3 (cdr s_2)))
                                                      (let ((s_4
-                                                            (if (syntax?$1 s_3)
+                                                            (if (1/syntax? s_3)
                                                               (syntax-e$1 s_3)
                                                               s_3)))
                                                        (let ((s_5 (car s_4)))
                                                          (let ((s_6
-                                                                (if (syntax?$1
+                                                                (if (1/syntax?
                                                                      s_5)
                                                                   (syntax-e$1
                                                                    s_5)
@@ -96906,7 +96973,7 @@
                                 (semi-parsed-begin-for-syntax? p_0)))
                           (void)
                           (if (let ((or-part_0 (|parsed-#%declare?| p_0)))
-                                (if or-part_0 or-part_0 (syntax?$1 p_0)))
+                                (if or-part_0 or-part_0 (1/syntax? p_0)))
                             (void)
                             (with-continuation-mark*
                              push-authentic
@@ -96965,7 +97032,7 @@
               (if is-star?172_0 'prim-submodule* 'prim-submodule)
               #f))
            (void)))
-       (let ((s_0 (if (syntax?$1 s190_0) (syntax-e$1 s190_0) s190_0)))
+       (let ((s_0 (if (1/syntax? s190_0) (syntax-e$1 s190_0) s190_0)))
          (call-with-values
           (lambda ()
             (call-with-values
@@ -96973,7 +97040,7 @@
                (if (pair? s_0)
                  (let ((module708_0 (let ((s_1 (car s_0))) s_1)))
                    (let ((s_1 (cdr s_0)))
-                     (let ((s_2 (if (syntax?$1 s_1) (syntax-e$1 s_1) s_1)))
+                     (let ((s_2 (if (1/syntax? s_1) (syntax-e$1 s_1) s_1)))
                        (call-with-values
                         (lambda ()
                           (if (pair? s_2)
@@ -96981,18 +97048,18 @@
                               (let ((_0 (let ((s_3 (cdr s_2))) s_3)))
                                 (let ((name711_1 name711_0))
                                   (values name711_1 _0))))
-                            (raise-syntax-error$1 #f "bad syntax" s190_0)))
+                            (1/raise-syntax-error #f "bad syntax" s190_0)))
                         (lambda (name709_0 _0)
                           (let ((module708_1 module708_0))
                             (values module708_1 name709_0 _0)))))))
-                 (raise-syntax-error$1 #f "bad syntax" s190_0)))
+                 (1/raise-syntax-error #f "bad syntax" s190_0)))
              (lambda (module705_0 name706_0 _0)
                (values #t module705_0 name706_0 _0))))
           (lambda (ok?_0 module705_0 name706_0 _0)
             (let ((name_0 (syntax-e$1 name706_0)))
               (begin
                 (if (hash-ref declared-submodule-names178_0 name_0 #f)
-                  (raise-syntax-error$1
+                  (1/raise-syntax-error
                    #f
                    "submodule already declared with the same name"
                    s190_0
@@ -97338,7 +97405,7 @@
             self212_0
             requires+provides213_0)
      (lambda (s_0 phase_0)
-       (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+       (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
          (call-with-values
           (lambda ()
             (call-with-values
@@ -97348,29 +97415,29 @@
                    (let ((req753_0
                           (let ((s_2 (cdr s_1)))
                             (let ((s_3
-                                   (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                   (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                               (if (pair? s_3)
                                 (let ((req754_0 (let ((s_4 (car s_3))) s_4)))
                                   (let ((s_4 (cdr s_3)))
                                     (let ((s_5
-                                           (if (syntax?$1 s_4)
+                                           (if (1/syntax? s_4)
                                              (syntax-e$1 s_4)
                                              s_4)))
                                       (call-with-values
                                        (lambda ()
                                          (if (null? s_5)
                                            (values)
-                                           (raise-syntax-error$1
+                                           (1/raise-syntax-error
                                             #f
                                             "bad syntax"
                                             s_0)))
                                        (lambda ()
                                          (let ((req754_1 req754_0))
                                            (values req754_1)))))))
-                                (raise-syntax-error$1 #f "bad syntax" s_0))))))
+                                (1/raise-syntax-error #f "bad syntax" s_0))))))
                      (let ((|#%require752_1| |#%require752_0|))
                        (values |#%require752_1| req753_0))))
-                 (raise-syntax-error$1 #f "bad syntax" s_0)))
+                 (1/raise-syntax-error #f "bad syntax" s_0)))
              (lambda (|#%require750_0| req751_0)
                (values #t |#%require750_0| req751_0))))
           (lambda (ok?_0 |#%require750_0| req751_0)
@@ -97471,7 +97538,7 @@
                     (namespace-set-transformer! m-ns_0 phase_0 sym_0 t_0)
                     (add-portal-stx! portal-syntaxes_0 t_0 sym_0 phase_0)
                     sym_0))))))))))
-(define effect_2954
+(define effect_2794
   (begin
     (void
      (add-core-form!*
@@ -97487,11 +97554,11 @@
           (begin
             (if (eq? (expand-context/outer-context ctx_0) 'top-level)
               (void)
-              (raise-syntax-error$1
+              (1/raise-syntax-error
                #f
                "not allowed in an expression position"
                s_0))
-            (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+            (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
               (call-with-values
                (lambda ()
                  (call-with-values
@@ -97500,20 +97567,20 @@
                       (let ((define-values4_0 (let ((s_2 (car s_1))) s_2)))
                         (let ((s_2 (cdr s_1)))
                           (let ((s_3
-                                 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                             (call-with-values
                              (lambda ()
                                (if (pair? s_3)
                                  (let ((id7_0
                                         (let ((s_4 (car s_3)))
                                           (let ((s_5
-                                                 (if (syntax?$1 s_4)
+                                                 (if (1/syntax? s_4)
                                                    (syntax-e$1 s_4)
                                                    s_4)))
                                             (let ((flat-s_0
                                                    (to-syntax-list.1 s_5)))
                                               (if (not flat-s_0)
-                                                (raise-syntax-error$1
+                                                (1/raise-syntax-error
                                                  #f
                                                  "bad syntax"
                                                  s_0)
@@ -97534,7 +97601,7 @@
                                                                           (let ((id_1
                                                                                  (let ((id10_0
                                                                                         (if (let ((or-part_0
-                                                                                                   (if (syntax?$1
+                                                                                                   (if (1/syntax?
                                                                                                         s_6)
                                                                                                      (symbol?
                                                                                                       (syntax-e$1
@@ -97545,7 +97612,7 @@
                                                                                                 (symbol?
                                                                                                  s_6)))
                                                                                           s_6
-                                                                                          (raise-syntax-error$1
+                                                                                          (1/raise-syntax-error
                                                                                            #f
                                                                                            "not an identifier"
                                                                                            s_0
@@ -97566,7 +97633,7 @@
                                    (let ((rhs8_0
                                           (let ((s_4 (cdr s_3)))
                                             (let ((s_5
-                                                   (if (syntax?$1 s_4)
+                                                   (if (1/syntax? s_4)
                                                      (syntax-e$1 s_4)
                                                      s_4)))
                                               (if (pair? s_5)
@@ -97575,14 +97642,14 @@
                                                          s_6)))
                                                   (let ((s_6 (cdr s_5)))
                                                     (let ((s_7
-                                                           (if (syntax?$1 s_6)
+                                                           (if (1/syntax? s_6)
                                                              (syntax-e$1 s_6)
                                                              s_6)))
                                                       (call-with-values
                                                        (lambda ()
                                                          (if (null? s_7)
                                                            (values)
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             s_0)))
@@ -97590,17 +97657,17 @@
                                                          (let ((rhs9_1 rhs9_0))
                                                            (values
                                                             rhs9_1)))))))
-                                                (raise-syntax-error$1
+                                                (1/raise-syntax-error
                                                  #f
                                                  "bad syntax"
                                                  s_0))))))
                                      (let ((id7_1 id7_0))
                                        (values id7_1 rhs8_0))))
-                                 (raise-syntax-error$1 #f "bad syntax" s_0)))
+                                 (1/raise-syntax-error #f "bad syntax" s_0)))
                              (lambda (id5_0 rhs6_0)
                                (let ((define-values4_1 define-values4_0))
                                  (values define-values4_1 id5_0 rhs6_0)))))))
-                      (raise-syntax-error$1 #f "bad syntax" s_0)))
+                      (1/raise-syntax-error #f "bad syntax" s_0)))
                   (lambda (define-values1_0 id2_0 rhs3_0)
                     (values #t define-values1_0 id2_0 rhs3_0))))
                (lambda (ok?_0 define-values1_0 id2_0 rhs3_0)
@@ -97621,7 +97688,7 @@
                                (list define-values1_0 ids_0 exp-rhs_0)))
                           (rebuild.1 #t s_0 temp14_0))))))))))))))
     (void)))
-(define effect_2397
+(define effect_2295
   (begin
     (void
      (add-core-form!*
@@ -97637,8 +97704,8 @@
           (begin
             (if (eq? (expand-context/outer-context ctx_0) 'top-level)
               (void)
-              (raise-syntax-error$1 #f "not in a definition context" s_0))
-            (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+              (1/raise-syntax-error #f "not in a definition context" s_0))
+            (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
               (call-with-values
                (lambda ()
                  (call-with-values
@@ -97647,20 +97714,20 @@
                       (let ((define-syntaxes18_0 (let ((s_2 (car s_1))) s_2)))
                         (let ((s_2 (cdr s_1)))
                           (let ((s_3
-                                 (if (syntax?$1 s_2) (syntax-e$1 s_2) s_2)))
+                                 (if (1/syntax? s_2) (syntax-e$1 s_2) s_2)))
                             (call-with-values
                              (lambda ()
                                (if (pair? s_3)
                                  (let ((id21_0
                                         (let ((s_4 (car s_3)))
                                           (let ((s_5
-                                                 (if (syntax?$1 s_4)
+                                                 (if (1/syntax? s_4)
                                                    (syntax-e$1 s_4)
                                                    s_4)))
                                             (let ((flat-s_0
                                                    (to-syntax-list.1 s_5)))
                                               (if (not flat-s_0)
-                                                (raise-syntax-error$1
+                                                (1/raise-syntax-error
                                                  #f
                                                  "bad syntax"
                                                  s_0)
@@ -97681,7 +97748,7 @@
                                                                           (let ((id_1
                                                                                  (let ((id24_0
                                                                                         (if (let ((or-part_0
-                                                                                                   (if (syntax?$1
+                                                                                                   (if (1/syntax?
                                                                                                         s_6)
                                                                                                      (symbol?
                                                                                                       (syntax-e$1
@@ -97692,7 +97759,7 @@
                                                                                                 (symbol?
                                                                                                  s_6)))
                                                                                           s_6
-                                                                                          (raise-syntax-error$1
+                                                                                          (1/raise-syntax-error
                                                                                            #f
                                                                                            "not an identifier"
                                                                                            s_0
@@ -97713,7 +97780,7 @@
                                    (let ((rhs22_0
                                           (let ((s_4 (cdr s_3)))
                                             (let ((s_5
-                                                   (if (syntax?$1 s_4)
+                                                   (if (1/syntax? s_4)
                                                      (syntax-e$1 s_4)
                                                      s_4)))
                                               (if (pair? s_5)
@@ -97722,14 +97789,14 @@
                                                          s_6)))
                                                   (let ((s_6 (cdr s_5)))
                                                     (let ((s_7
-                                                           (if (syntax?$1 s_6)
+                                                           (if (1/syntax? s_6)
                                                              (syntax-e$1 s_6)
                                                              s_6)))
                                                       (call-with-values
                                                        (lambda ()
                                                          (if (null? s_7)
                                                            (values)
-                                                           (raise-syntax-error$1
+                                                           (1/raise-syntax-error
                                                             #f
                                                             "bad syntax"
                                                             s_0)))
@@ -97738,20 +97805,20 @@
                                                                 rhs23_0))
                                                            (values
                                                             rhs23_1)))))))
-                                                (raise-syntax-error$1
+                                                (1/raise-syntax-error
                                                  #f
                                                  "bad syntax"
                                                  s_0))))))
                                      (let ((id21_1 id21_0))
                                        (values id21_1 rhs22_0))))
-                                 (raise-syntax-error$1 #f "bad syntax" s_0)))
+                                 (1/raise-syntax-error #f "bad syntax" s_0)))
                              (lambda (id19_0 rhs20_0)
                                (let ((define-syntaxes18_1 define-syntaxes18_0))
                                  (values
                                   define-syntaxes18_1
                                   id19_0
                                   rhs20_0)))))))
-                      (raise-syntax-error$1 #f "bad syntax" s_0)))
+                      (1/raise-syntax-error #f "bad syntax" s_0)))
                   (lambda (define-syntaxes15_0 id16_0 rhs17_0)
                     (values #t define-syntaxes15_0 id16_0 rhs17_0))))
                (lambda (ok?_0 define-syntaxes15_0 id16_0 rhs17_0)
@@ -97788,7 +97855,7 @@
                                  (list define-syntaxes15_0 ids_0 exp-rhs_0)))
                             (rebuild.1 #t s_0 temp28_0)))))))))))))))
     (void)))
-(define effect_3390
+(define effect_2791
   (begin
     (void
      (add-core-form!*
@@ -97804,8 +97871,8 @@
           (begin
             (if (eq? (expand-context/outer-context ctx_0) 'top-level)
               (void)
-              (raise-syntax-error$1 #f "not in a definition context" s_0))
-            (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+              (1/raise-syntax-error #f "not in a definition context" s_0))
+            (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
               (call-with-values
                (lambda ()
                  (call-with-values
@@ -97815,19 +97882,19 @@
                         (let ((form32_0
                                (let ((s_2 (cdr s_1)))
                                  (let ((s_3
-                                        (if (syntax?$1 s_2)
+                                        (if (1/syntax? s_2)
                                           (syntax-e$1 s_2)
                                           s_2)))
                                    (let ((flat-s_0 (to-syntax-list.1 s_3)))
                                      (if (not flat-s_0)
-                                       (raise-syntax-error$1
+                                       (1/raise-syntax-error
                                         #f
                                         "bad syntax"
                                         s_0)
                                        flat-s_0))))))
                           (let ((begin-for-syntax31_1 begin-for-syntax31_0))
                             (values begin-for-syntax31_1 form32_0))))
-                      (raise-syntax-error$1 #f "bad syntax" s_0)))
+                      (1/raise-syntax-error #f "bad syntax" s_0)))
                   (lambda (begin-for-syntax29_0 form30_0)
                     (values #t begin-for-syntax29_0 form30_0))))
                (lambda (ok?_0 begin-for-syntax29_0 form30_0)
@@ -98062,7 +98129,7 @@
                                      all-exp-forms_0)))
                                (rebuild.1 #t s_0 temp46_0))))))))))))))))
     (void)))
-(define effect_3140
+(define effect_1771
   (begin
     (void
      (add-core-form!*
@@ -98076,11 +98143,11 @@
           (begin
             (if (eq? (expand-context/outer-context ctx_0) 'top-level)
               (void)
-              (raise-syntax-error$1
+              (1/raise-syntax-error
                #f
                "allowed only in a module or the top level"
                s_0))
-            (let ((s_1 (if (syntax?$1 s_0) (syntax-e$1 s_0) s_0)))
+            (let ((s_1 (if (1/syntax? s_0) (syntax-e$1 s_0) s_0)))
               (call-with-values
                (lambda ()
                  (call-with-values
@@ -98090,19 +98157,19 @@
                         (let ((req50_0
                                (let ((s_2 (cdr s_1)))
                                  (let ((s_3
-                                        (if (syntax?$1 s_2)
+                                        (if (1/syntax? s_2)
                                           (syntax-e$1 s_2)
                                           s_2)))
                                    (let ((flat-s_0 (to-syntax-list.1 s_3)))
                                      (if (not flat-s_0)
-                                       (raise-syntax-error$1
+                                       (1/raise-syntax-error
                                         #f
                                         "bad syntax"
                                         s_0)
                                        flat-s_0))))))
                           (let ((|#%require49_1| |#%require49_0|))
                             (values |#%require49_1| req50_0))))
-                      (raise-syntax-error$1 #f "bad syntax" s_0)))
+                      (1/raise-syntax-error #f "bad syntax" s_0)))
                   (lambda (|#%require47_0| req48_0)
                     (values #t |#%require47_0| req48_0))))
                (lambda (ok?_0 |#%require47_0| req48_0)
@@ -98185,7 +98252,7 @@
                             (reverse$1 (unbox generated-syms_0)))
                            s_0)))))))))))))
     (void)))
-(define effect_2865
+(define effect_3211
   (begin
     (void
      (add-core-form!*
@@ -98196,7 +98263,7 @@
                  (expand-context/inner-observer
                   (root-expand-context/outer-inner ctx_0))))
             (if obs_0 (call-expand-observe obs_0 'prim-provide #f) (void)))
-          (raise-syntax-error$1
+          (1/raise-syntax-error
            #f
            "not allowed outside of a module body"
            s_0)))))
