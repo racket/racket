@@ -1802,6 +1802,16 @@
   (test "5" cast 5 _int _strnum))
 
 ;; ----------------------------------------
+;; primitive accessors check their arguments
+
+(let ()
+  (local-require (only-in '#%foreign ctype-basetype ctype-c->scheme ctype-scheme->c ffi-lib-name))
+  (err/rt-test (ctype-basetype "ab"))
+  (err/rt-test (ctype-c->scheme "ab"))
+  (err/rt-test (ctype-scheme->c "ab"))
+  (err/rt-test (ffi-lib-name "ab")))
+
+;; ----------------------------------------
 
 (report-errs)
 
