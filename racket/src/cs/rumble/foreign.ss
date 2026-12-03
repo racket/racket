@@ -244,9 +244,9 @@
   (fields host-rep    ; host-Scheme representation description, 'struct, 'union, or 'array
           in-host-rep ; usually  the same as `host-rep`, but may be generic instade of GCable
           our-rep     ; Racket representation description
-          basetype    ; parent ctype or the same as `our-rep`
-          c->scheme   ; immediate layer of c->s
-          scheme->c   ; immediate later of s->c
+          (immutable basetype unsafe-ctype-basetype)   ; parent ctype or the same as `our-rep`
+          (immutable c->scheme unsafe-ctype-c->scheme) ; immediate layer of c->s
+          (immutable scheme->c unsafe-ctype-scheme->c) ; immediate later of s->c
           c->s        ; converter of values from `basetype`
           s->c        ; converter of values to `basetype`
           ref         ; pointer-referencing operation, includes `c->s` step
@@ -259,6 +259,18 @@
           size
           alignment
           malloc-mode))
+
+(define/who (ctype-basetype c)
+  (check who ctype? c)
+  (unsafe-ctype-basetype c))
+
+(define/who (ctype-c->scheme c)
+  (check who ctype? c)
+  (unsafe-ctype-c->scheme c))
+
+(define/who (ctype-scheme->c c)
+  (check who ctype? c)
+  (unsafe-ctype-scheme->c c))
 
 (define/who (make-ctype type racket-to-c c-to-racket)
   (check who ctype? type)
@@ -849,7 +861,11 @@
 ;; ----------------------------------------
 
 (define-record-type (ffi-lib make-ffi-lib ffi-lib?)
-  (fields handle name))
+  (fields handle (immutable name unsafe-ffi-lib-name)))
+
+(define/who (ffi-lib-name lib)
+  (check who ffi-lib? lib)
+  (unsafe-ffi-lib-name lib))
 ;; Just to make printing say "ffi2-lib":
 (define-record-type (ffi2-lib make-ffi2-lib ffi2-lib?)
   (parent ffi-lib)
