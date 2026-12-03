@@ -534,7 +534,10 @@
       (delete-directory/files "cts")
       (parameterize ([current-error-port (open-output-nowhere)])
         (test #f system* (mk-dest mred?))))
-    (check-collection-path "embed-me6b.rkt" "racket/fixnum.rkt" #t)
+    ;; Pick modules that do not have relative-path reference to modules
+    ;; that are also referenced in `racket/base`, because that creates
+    ;; a mismatch that the embedded resolver cannot handle automatically.
+    (check-collection-path "embed-me6b.rkt" "racket/bool.rkt" #t)
     (check-collection-path "embed-me6.rkt" "mzlib/etc.rkt"
                            ;; "mzlib" is found via the "collects" path
                            ;; if it is accessible via the default
