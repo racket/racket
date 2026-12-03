@@ -4657,6 +4657,29 @@ case of module-leve bindings; it doesn't cover local bindings.
     (check ''ucpp-dep-user 'get)
     (check ''ucpp-lazy-user 'get-b))
 
+  ;; A module that is loaded on demand is loaded using the declaration
+  ;; inspector of the module that registers it, not a weaker inspector
+  ;; that is in place at attach time (since loading compiled code with
+  ;; a weaker inspector would fail)
+  (let ([ns1 (make-ns)]
+        [orig-insp (current-code-inspector)])
+    (parameterize ([current-namespace ns1])
+      (eval '(module ucpp-insp-dep racket/base
+               (#%declare #:unsafe-cross-phase-persistent)
+               (provide insp)
+               (define insp (current-code-inspector))))
+      (eval '(module ucpp-insp-user racket/base
+               (#%declare #:unsafe-cross-phase-persistent)
+               (require racket/lazy-require)
+               (provide insp)
+               (lazy-require ['ucpp-insp-dep (insp)])))
+      (dynamic-require ''ucpp-insp-user #f))
+    (define ns2 (make-ns))
+    (parameterize ([current-code-inspector (make-inspector)])
+      (namespace-attach-module ns1 ''ucpp-insp-user ns2))
+    (parameterize ([current-namespace ns2])
+      (test #t eq? orig-insp (dynamic-require ''ucpp-insp-dep 'insp))))
+
   ;; `variable-reference-add-attach-dependency!` has no effect for a
   ;; module that is not cross-phase persistent
   (parameterize ([current-namespace (make-ns)])

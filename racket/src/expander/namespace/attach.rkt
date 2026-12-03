@@ -125,8 +125,20 @@
               ;; they're also attached
               (cross-phase-module-instance-run-all-levels! mi)
               (define inst-ns (module-instance-namespace mi))
+              ;; Load dependencies on behalf of the shared instance, which
+              ;; means using the module's declaration-time code inspector
+              ;; (if it's stronger than the current one); otherwise, the
+              ;; loads would be subject to a weaker inspector that happens
+              ;; to be in place at attach time, and loading compiled code
+              ;; isn't allowed with a non-original inspector
+              (define dep-insp (let ([insp (module-inspector m)]
+                                     [current-insp (current-code-inspector)])
+                                 (if (inspector-superior? insp current-insp)
+                                     insp
+                                     current-insp)))
               (for ([dep-mpi (in-list (reverse (module-instance-attach-dependencies mi)))])
-                (parameterize ([current-namespace inst-ns])
+                (parameterize ([current-namespace inst-ns]
+                               [current-code-inspector dep-insp])
                   (namespace-module-instantiate! inst-ns dep-mpi 0 #:run-phase 0))))
             
             (define already-m-ns (and already-m

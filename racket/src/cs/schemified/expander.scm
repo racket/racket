@@ -59100,53 +59100,68 @@
                                                                     (let ((inst-ns_0
                                                                            (module-instance-namespace
                                                                             mi_0)))
-                                                                      (begin
-                                                                        (let ((lst_0
-                                                                               (reverse$1
-                                                                                (module-instance-attach-dependencies
-                                                                                 mi_0))))
-                                                                          (letrec*
-                                                                           ((for-loop_0
-                                                                             (|#%name|
-                                                                              for-loop
-                                                                              (lambda (lst_1)
-                                                                                (if (pair?
-                                                                                     lst_1)
-                                                                                  (let ((dep-mpi_0
-                                                                                         (unsafe-car
-                                                                                          lst_1)))
-                                                                                    (let ((rest_0
-                                                                                           (unsafe-cdr
+                                                                      (let ((dep-insp_0
+                                                                             (let ((insp_0
+                                                                                    (module-inspector
+                                                                                     m_0)))
+                                                                               (let ((current-insp_0
+                                                                                      (current-code-inspector)))
+                                                                                 (let ((insp_1
+                                                                                        insp_0))
+                                                                                   (if (inspector-superior?
+                                                                                        insp_1
+                                                                                        current-insp_0)
+                                                                                     insp_1
+                                                                                     current-insp_0))))))
+                                                                        (begin
+                                                                          (let ((lst_0
+                                                                                 (reverse$1
+                                                                                  (module-instance-attach-dependencies
+                                                                                   mi_0))))
+                                                                            (letrec*
+                                                                             ((for-loop_0
+                                                                               (|#%name|
+                                                                                for-loop
+                                                                                (lambda (lst_1)
+                                                                                  (if (pair?
+                                                                                       lst_1)
+                                                                                    (let ((dep-mpi_0
+                                                                                           (unsafe-car
                                                                                             lst_1)))
-                                                                                      (begin
-                                                                                        (with-continuation-mark*
-                                                                                         push-authentic
-                                                                                         parameterization-key
-                                                                                         (extend-parameterization
-                                                                                          (continuation-mark-set-first
-                                                                                           #f
-                                                                                           parameterization-key)
-                                                                                          1/current-namespace
-                                                                                          inst-ns_0)
-                                                                                         (namespace-module-instantiate!.1
-                                                                                          #f
-                                                                                          #f
-                                                                                          #t
-                                                                                          #t
-                                                                                          0
-                                                                                          hash2610
-                                                                                          null
-                                                                                          #f
-                                                                                          #f
-                                                                                          inst-ns_0
-                                                                                          dep-mpi_0
-                                                                                          0))
-                                                                                        (for-loop_0
-                                                                                         rest_0))))
-                                                                                  (values))))))
-                                                                           (for-loop_0
-                                                                            lst_0)))
-                                                                        (void))))
+                                                                                      (let ((rest_0
+                                                                                             (unsafe-cdr
+                                                                                              lst_1)))
+                                                                                        (begin
+                                                                                          (with-continuation-mark*
+                                                                                           push-authentic
+                                                                                           parameterization-key
+                                                                                           (extend-parameterization
+                                                                                            (continuation-mark-set-first
+                                                                                             #f
+                                                                                             parameterization-key)
+                                                                                            1/current-namespace
+                                                                                            inst-ns_0
+                                                                                            current-code-inspector
+                                                                                            dep-insp_0)
+                                                                                           (namespace-module-instantiate!.1
+                                                                                            #f
+                                                                                            #f
+                                                                                            #t
+                                                                                            #t
+                                                                                            0
+                                                                                            hash2610
+                                                                                            null
+                                                                                            #f
+                                                                                            #f
+                                                                                            inst-ns_0
+                                                                                            dep-mpi_0
+                                                                                            0))
+                                                                                          (for-loop_0
+                                                                                           rest_0))))
+                                                                                    (values))))))
+                                                                             (for-loop_0
+                                                                              lst_0)))
+                                                                          (void)))))
                                                                   (void))
                                                                 (let ((already-m-ns_0
                                                                        (if already-m_0
