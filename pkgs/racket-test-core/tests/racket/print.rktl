@@ -266,6 +266,8 @@
 (test #f unquoted-printing-string? 7)
 
 (test "a b" unquoted-printing-string-value (unquoted-printing-string "a b"))
+(err/rt-test (unquoted-printing-string-value "a b"))
+(err/rt-test (unquoted-printing-string-value 7))
 
 (test "a b" format "~s" (unquoted-printing-string "a b"))
 (test "a b" format "~a" (unquoted-printing-string "a b"))
