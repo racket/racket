@@ -46751,67 +46751,94 @@
                                     or-part_0
                                     (if (explore-next!_0) (loop_0) #f)))))))
                            (loop_0))))))
-                  (let ((rewritten_0 (make-hasheq)))
-                    (lambda (mpi_0)
-                      (letrec*
-                       ((rewrite_0
+                  (let ((lookup-mpi_0
                          (|#%name|
-                          rewrite
-                          (lambda (mpi_1)
-                            (let ((or-part_0 (hash-ref rewritten_0 mpi_1 #f)))
-                              (if or-part_0
-                                or-part_0
-                                (let ((new-mpi_0
-                                       (call-with-values
+                          lookup-mpi
+                          (lambda (mpi_0)
+                            (let ((with-handlers-handler7_0
+                                   (|#%name|
+                                    with-handlers-handler7
+                                    (lambda (exn_0) #f))))
+                              (let ((name_0
+                                     (let ((bpz_0
+                                            (continuation-mark-set-first
+                                             #f
+                                             break-enabled-key)))
+                                       (call-handled-body
+                                        bpz_0
+                                        (lambda (e_0)
+                                          (select-handler/no-breaks
+                                           e_0
+                                           bpz_0
+                                           (list
+                                            (cons
+                                             exn:fail?
+                                             with-handlers-handler7_0))))
                                         (lambda ()
-                                          (1/module-path-index-split mpi_1))
-                                        (lambda (path_0 base_0)
-                                          (if (not path_0)
-                                            mpi_1
-                                            (if (filesystem-module-path?
-                                                 path_0)
-                                              (let ((with-handlers-handler7_0
-                                                     (|#%name|
-                                                      with-handlers-handler7
-                                                      (lambda (exn_0) #f))))
-                                                (let ((name_0
-                                                       (let ((bpz_0
-                                                              (continuation-mark-set-first
-                                                               #f
-                                                               break-enabled-key)))
-                                                         (call-handled-body
-                                                          bpz_0
-                                                          (lambda (e_0)
-                                                            (select-handler/no-breaks
-                                                             e_0
-                                                             bpz_0
-                                                             (list
-                                                              (cons
-                                                               exn:fail?
-                                                               with-handlers-handler7_0))))
-                                                          (lambda ()
-                                                            (1/module-path-index-resolve
-                                                             mpi_1))))))
+                                          (1/module-path-index-resolve
+                                           mpi_0))))))
+                                (if name_0 (lookup_0 name_0) #f)))))))
+                    (let ((rewritten_0 (make-hasheq)))
+                      (lambda (mpi_0)
+                        (letrec*
+                         ((rewrite_0
+                           (|#%name|
+                            rewrite
+                            (lambda (mpi_1)
+                              (let ((or-part_0
+                                     (hash-ref rewritten_0 mpi_1 #f)))
+                                (if or-part_0
+                                  or-part_0
+                                  (let ((new-mpi_0
+                                         (call-with-values
+                                          (lambda ()
+                                            (1/module-path-index-split mpi_1))
+                                          (lambda (path_0 base_0)
+                                            (if (not path_0)
+                                              mpi_1
+                                              (if (filesystem-module-path?
+                                                   path_0)
+                                                (let ((or-part_1
+                                                       (lookup-mpi_0 mpi_1)))
+                                                  (if or-part_1
+                                                    or-part_1
+                                                    mpi_1))
+                                                (if (1/module-path-index?
+                                                     base_0)
                                                   (let ((or-part_1
-                                                         (if name_0
-                                                           (lookup_0 name_0)
+                                                         (if (filesystem-rooted?
+                                                              base_0)
+                                                           (lookup-mpi_0 mpi_1)
                                                            #f)))
                                                     (if or-part_1
                                                       or-part_1
-                                                      mpi_1))))
-                                              (if (1/module-path-index? base_0)
-                                                (let ((new-base_0
-                                                       (rewrite_0 base_0)))
-                                                  (if (eq? new-base_0 base_0)
-                                                    mpi_1
-                                                    (module-path-index-join*
-                                                     path_0
-                                                     new-base_0)))
-                                                mpi_1)))))))
-                                  (begin
-                                    (hash-set! rewritten_0 mpi_1 new-mpi_0)
-                                    new-mpi_0))))))))
-                       (rewrite_0 mpi_0)))))))))))))
+                                                      (let ((new-base_0
+                                                             (rewrite_0
+                                                              base_0)))
+                                                        (if (eq?
+                                                             new-base_0
+                                                             base_0)
+                                                          mpi_1
+                                                          (module-path-index-join*
+                                                           path_0
+                                                           new-base_0)))))
+                                                  mpi_1)))))))
+                                    (begin
+                                      (hash-set! rewritten_0 mpi_1 new-mpi_0)
+                                      new-mpi_0))))))))
+                         (rewrite_0 mpi_0))))))))))))))
+(define filesystem-rooted?
+  (lambda (mpi_0)
+    (call-with-values
+     (lambda () (1/module-path-index-split mpi_0))
+     (lambda (path_0 base_0)
+       (if (not path_0)
+         #f
+         (if (filesystem-module-path? path_0)
+           #t
+           (if (1/module-path-index? base_0)
+             (filesystem-rooted? base_0)
+             #f)))))))
 (define filesystem-module-path?
   (lambda (path_0)
     (if (path? path_0)

@@ -73,6 +73,10 @@
       (or (hash-ref found name #f)
           (and (explore-next!)
                (loop)))))
+  (define (lookup-mpi mpi)
+    (define name (with-handlers ([exn:fail? (lambda (exn) #f)])
+                   (module-path-index-resolve mpi)))
+    (and name (lookup name)))
   (define rewritten (make-hasheq))
   (lambda (mpi)
     (let rewrite ([mpi mpi])
@@ -82,18 +86,31 @@
                    (cond
                      [(not path) mpi]
                      [(filesystem-module-path? path)
-                      (define name (with-handlers ([exn:fail? (lambda (exn) #f)])
-                                     (module-path-index-resolve mpi)))
-                      (or (and name (lookup name))
+                      (or (lookup-mpi mpi)
                           mpi)]
                      [(module-path-index? base)
-                      (define new-base (rewrite base))
-                      (if (eq? new-base base)
-                          mpi
-                          (module-path-index-join* path new-base))]
+                      ;; Prefer a direct chain to the referenced module, if
+                      ;; there is one; for example, the module might require
+                      ;; `(submod "m.rkt" sub)` without requiring "m.rkt",
+                      ;; in which case only the former is found. Otherwise,
+                      ;; rewrite the base, if it's needed and possible.
+                      (or (and (filesystem-rooted? base)
+                               (lookup-mpi mpi))
+                          (let ([new-base (rewrite base)])
+                            (if (eq? new-base base)
+                                mpi
+                                (module-path-index-join* path new-base))))]
                      [else mpi]))])
             (hash-set! rewritten mpi new-mpi)
             new-mpi)))))
+
+(define (filesystem-rooted? mpi)
+  (let-values ([(path base) (module-path-index-split mpi)])
+    (cond
+      [(not path) #f]
+      [(filesystem-module-path? path) #t]
+      [(module-path-index? base) (filesystem-rooted? base)]
+      [else #f])))
 
 (define (filesystem-module-path? path)
   (cond
