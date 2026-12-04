@@ -796,6 +796,13 @@ literals (via @racket[quote-syntax]) or variable references (via
 the syntactic specification of a @tech{cross-phase persistent} module
 declaration.
 
+Since its instance is shared, a @tech{cross-phase persistent} module's
+body is run in atomic mode, so that the body runs completely or not at
+all, even if the thread that runs it is killed or suspended. The
+constraints on the module's body ensure that it does not block, as
+long as the guard procedure of any structure-type property that it
+uses does not block.
+
 A documented module should be assumed non--@tech{cross-phase persistent} unless it
 is specified as @tech{cross-phase persistent} (such as
 @racketmodname[racket/base] and @racketmodname[racket/kernel]).
@@ -837,6 +844,23 @@ behave the same as separate instances:
        different phase (for example, to keep values from crossing
        phases) does not work in an @tech{unsafe cross-phase
        persistent} module.}
+
+ @item{Each @tech{phase level} of the module body is run in atomic
+       mode, so that the body at the phase level runs completely or
+       not at all, even if the thread that runs it is killed or
+       suspended (for example, by a @tech{custodian} shutdown). A
+       partially run body would leave the shared instance broken for
+       all of its users. Consequently, the module body must not
+       block---for example, by waiting on a @tech{synchronizable
+       event} or semaphore, by loading a module on demand with
+       @racket[dynamic-require], or by writing to a port that might
+       not accept output---and it should complete quickly, since no
+       other thread runs and no @tech{break} is delivered while it
+       runs. Blocking in atomic mode is a fatal error, not an
+       exception. Functions and macros defined by the module can block
+       when they are called; the constraint applies only while the
+       body itself runs. If the body raises an exception, atomic mode
+       is ended before the exception is propagated.}
 
 ]
 

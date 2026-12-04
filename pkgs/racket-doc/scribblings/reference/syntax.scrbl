@@ -402,7 +402,8 @@ module:
        @racket[#:unsafe-cross-phase-persistent] declaration keyword
        is allowed only when the current @tech{code inspector} is the
        initial one, and it cannot be combined with
-       @racket[#:cross-phase-persistent]. See
+       @racket[#:cross-phase-persistent]. The module body is run in
+       atomic mode, so it must not block. See
        @secref["unsafe-cross-phase-persistent-modules"].}
 
 @item{@indexed-racket[#:empty-namespace] --- declares that

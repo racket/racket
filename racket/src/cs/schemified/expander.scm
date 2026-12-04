@@ -19875,67 +19875,71 @@
                                                                        or-part_0
                                                                        run-all-levels?_0))
                                                                    #f)
-                                                               (if (eq?
-                                                                    'started
-                                                                    (let ((small-ht_0
-                                                                           (module-instance-phase-level-to-state
-                                                                            mi143_0)))
-                                                                      (hash-ref
-                                                                       (unbox
-                                                                        small-ht_0)
-                                                                       pos_0
-                                                                       #f)))
-                                                                 (void)
-                                                                 (begin
-                                                                   (let ((small-ht_0
-                                                                          (module-instance-phase-level-to-state
-                                                                           mi143_0)))
-                                                                     (set-box!
-                                                                      small-ht_0
-                                                                      (hash-set
-                                                                       (unbox
-                                                                        small-ht_0)
-                                                                       pos_0
-                                                                       'started)))
-                                                                   (begin
-                                                                     (void
-                                                                      (namespace->definitions
-                                                                       m-ns_0
-                                                                       pos_0))
-                                                                     (let ((p-ns_0
-                                                                            (namespace->namespace-at-phase
-                                                                             m-ns_0
-                                                                             phase_0)))
-                                                                       (let ((insp_0
-                                                                              (module-inspector
-                                                                               m_1)))
-                                                                         (let ((data-box_0
-                                                                                (module-instance-data-box
-                                                                                 mi143_0)))
-                                                                           (let ((prep_0
-                                                                                  (module-prepare-instance
-                                                                                   m_1)))
-                                                                             (let ((go_0
-                                                                                    (module-instantiate-phase
-                                                                                     m_1)))
-                                                                               (begin
-                                                                                 (|#%app|
-                                                                                  prep_0
-                                                                                  data-box_0
-                                                                                  p-ns_0
-                                                                                  instance-phase_0
-                                                                                  mpi_0
-                                                                                  bulk-binding-registry_0
-                                                                                  insp_0)
-                                                                                 (|#%app|
-                                                                                  go_0
-                                                                                  data-box_0
-                                                                                  p-ns_0
-                                                                                  instance-phase_0
-                                                                                  pos_0
-                                                                                  mpi_0
-                                                                                  bulk-binding-registry_0
-                                                                                  insp_0))))))))))
+                                                               (call-with-atomic-mode-for-cross-phase
+                                                                (module-cross-phase-persistent?
+                                                                 m_1)
+                                                                (lambda ()
+                                                                  (if (eq?
+                                                                       'started
+                                                                       (let ((small-ht_0
+                                                                              (module-instance-phase-level-to-state
+                                                                               mi143_0)))
+                                                                         (hash-ref
+                                                                          (unbox
+                                                                           small-ht_0)
+                                                                          pos_0
+                                                                          #f)))
+                                                                    (void)
+                                                                    (begin
+                                                                      (let ((small-ht_0
+                                                                             (module-instance-phase-level-to-state
+                                                                              mi143_0)))
+                                                                        (set-box!
+                                                                         small-ht_0
+                                                                         (hash-set
+                                                                          (unbox
+                                                                           small-ht_0)
+                                                                          pos_0
+                                                                          'started)))
+                                                                      (begin
+                                                                        (void
+                                                                         (namespace->definitions
+                                                                          m-ns_0
+                                                                          pos_0))
+                                                                        (let ((p-ns_0
+                                                                               (namespace->namespace-at-phase
+                                                                                m-ns_0
+                                                                                phase_0)))
+                                                                          (let ((insp_0
+                                                                                 (module-inspector
+                                                                                  m_1)))
+                                                                            (let ((data-box_0
+                                                                                   (module-instance-data-box
+                                                                                    mi143_0)))
+                                                                              (let ((prep_0
+                                                                                     (module-prepare-instance
+                                                                                      m_1)))
+                                                                                (let ((go_0
+                                                                                       (module-instantiate-phase
+                                                                                        m_1)))
+                                                                                  (begin
+                                                                                    (|#%app|
+                                                                                     prep_0
+                                                                                     data-box_0
+                                                                                     p-ns_0
+                                                                                     instance-phase_0
+                                                                                     mpi_0
+                                                                                     bulk-binding-registry_0
+                                                                                     insp_0)
+                                                                                    (|#%app|
+                                                                                     go_0
+                                                                                     data-box_0
+                                                                                     p-ns_0
+                                                                                     instance-phase_0
+                                                                                     pos_0
+                                                                                     mpi_0
+                                                                                     bulk-binding-registry_0
+                                                                                     insp_0))))))))))))
                                                                (if (if otherwise-available?127_0
                                                                      (if (not
                                                                           (negative?
@@ -20015,6 +20019,30 @@
                                              run-phase-level_0
                                              'started)))))))))))))))))))
          (if log-performance? (end-performance-region) (void)))))))
+(define call-with-atomic-mode-for-cross-phase
+  (lambda (atomic?_0 thunk_0)
+    (if atomic?_0
+      (let ((with-handlers-predicate298_0
+             (|#%name| with-handlers-predicate298 (lambda (x_0) #t))))
+        (let ((with-handlers-handler299_0
+               (|#%name| with-handlers-handler299 (lambda (x_0) (raise x_0)))))
+          (let ((bpz_0 (continuation-mark-set-first #f break-enabled-key)))
+            (call-handled-body
+             bpz_0
+             (lambda (e_0)
+               (select-handler/no-breaks
+                e_0
+                bpz_0
+                (list
+                 (cons
+                  with-handlers-predicate298_0
+                  with-handlers-handler299_0))))
+             (lambda ()
+               (dynamic-wind
+                unsafe-start-atomic
+                thunk_0
+                unsafe-end-atomic))))))
+      (|#%app| thunk_0))))
 (define namespace-visit-available-modules!
   (let ((namespace-visit-available-modules!_0
          (|#%name|
@@ -20129,8 +20157,8 @@
 (define namespace-primitive-module-visit!
   (lambda (ns_0 name_0)
     (let ((mi_0
-           (let ((temp316_0 (1/make-resolved-module-path name_0)))
-             (namespace->module-instance.1 #f #f void ns_0 temp316_0 0))))
+           (let ((temp318_0 (1/make-resolved-module-path name_0)))
+             (namespace->module-instance.1 #f #f void ns_0 temp318_0 0))))
       (run-module-instance!.1 #f #f #t #t 1 hash2610 null #f #f mi_0 ns_0))))
 (define namespace-clear-shifted-requires!
   (lambda (ns_0 mod-name_0)

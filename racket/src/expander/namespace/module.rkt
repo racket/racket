@@ -15,7 +15,10 @@
          "namespace.rkt"
          "provided.rkt"
          "registry.rkt"
-         (submod "namespace.rkt" for-module))
+         (submod "namespace.rkt" for-module)
+         (only-in '#%unsafe
+                  unsafe-start-atomic
+                  unsafe-end-atomic))
 
 (provide make-module-namespace
          raise-unknown-module-error
@@ -775,16 +778,19 @@
                 (or (eqv? phase run-phase)
                     run-all-levels?))
            ;; This is the phase to make sure that we've run
-           (unless (eq? 'started (small-hash-ref (module-instance-phase-level-to-state mi) phase-level #f))
-             (small-hash-set! (module-instance-phase-level-to-state mi) phase-level 'started)
-             (void (namespace->definitions m-ns phase-level))
-             (define p-ns (namespace->namespace-at-phase m-ns phase))
-             (define insp (module-inspector m))
-             (define data-box (module-instance-data-box mi))
-             (define prep (module-prepare-instance m))
-             (define go (module-instantiate-phase m))
-             (prep data-box p-ns phase-shift mpi bulk-binding-registry insp)
-             (go data-box p-ns phase-shift phase-level mpi bulk-binding-registry insp))]
+           (call-with-atomic-mode-for-cross-phase
+            (module-cross-phase-persistent? m)
+            (lambda ()
+              (unless (eq? 'started (small-hash-ref (module-instance-phase-level-to-state mi) phase-level #f))
+                (small-hash-set! (module-instance-phase-level-to-state mi) phase-level 'started)
+                (void (namespace->definitions m-ns phase-level))
+                (define p-ns (namespace->namespace-at-phase m-ns phase))
+                (define insp (module-inspector m))
+                (define data-box (module-instance-data-box mi))
+                (define prep (module-prepare-instance m))
+                (define go (module-instantiate-phase m))
+                (prep data-box p-ns phase-shift mpi bulk-binding-registry insp)
+                (go data-box p-ns phase-shift phase-level mpi bulk-binding-registry insp))))]
           [(and otherwise-available?
                 (not (negative? run-phase))
                 (not (small-hash-ref (module-instance-phase-level-to-state mi) phase-level #f)))
@@ -813,6 +819,29 @@
        ;; In case there's no such phase for this module instance, claim 'started
        ;; to short-circuit future attempts:
        (small-hash-set! (module-instance-phase-level-to-state mi) run-phase-level 'started)))))
+
+;; A phase level of a cross-phase persistent module instance is run in
+;; atomic mode, so that it's run completely or not at all, even if the
+;; running thread is killed or suspended (e.g., by a custodian
+;; shutdown): the instance is shared, so a partially run phase level
+;; would break every other user of the instance, and other threads must
+;; not see the level as started while it's still running. The cost is
+;; that the body of a cross-phase persistent module must not block,
+;; which is part of the contract for `#:unsafe-cross-phase-persistent`
+;; and is ensured by the grammar for `#:cross-phase-persistent` (except
+;; for a structure-type property guard, which could do anything).
+;; An exception or other escape ends atomic mode before any exception
+;; handler outside of the body runs, since a handler (such as one that
+;; prints an error message) might block.
+(define (call-with-atomic-mode-for-cross-phase atomic? thunk)
+  (cond
+    [atomic?
+     (with-handlers ([(lambda (x) #t) (lambda (x) (raise x))])
+       (dynamic-wind
+        unsafe-start-atomic
+        thunk
+        unsafe-end-atomic))]
+    [else (thunk)]))
 
 (define (namespace-visit-available-modules! ns [run-phase (namespace-phase ns)])
   (namespace-run-available-modules! ns (add1 run-phase)))
