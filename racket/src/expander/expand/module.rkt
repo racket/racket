@@ -454,6 +454,8 @@
                        (expanded+parsed s (parsed-#%declare s)))
                    fully-expanded-bodys-except-post-submodules/not-inherited))
            fully-expanded-bodys-except-post-submodules/not-inherited))
+     (when inherited-unsafe-cross-phase-persistent-s
+       (log-expand ctx 'tag inherited-unsafe-cross-phase-persistent-s))
 
      ;; Validate any cross-phase persistence request
      (define unsafe-cross-phase-persistent-kw (or (hash-ref declared-keywords '#:unsafe-cross-phase-persistent #f)
