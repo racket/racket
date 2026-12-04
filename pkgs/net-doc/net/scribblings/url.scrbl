@@ -119,6 +119,16 @@ The contract on @racket[str] insists that, if the URL has a scheme,
 then the scheme begins with a letter and consists only of letters,
 numbers, @litchar{+}, @litchar{-}, and @litchar{.} characters.
 
+A @litchar{\} is not part of the authority grammar in RFC 3986
+@cite["RFC3986"], and a parser that follows the WHATWG URL Standard ends
+the authority at the first @litchar{\}. Reporting a host that appears
+after a @litchar{\} would therefore disagree with such a parser about
+which host @racket[str] names, so @racket[string->url] raises an exception
+(recognized by @racket[url-exception?]) when the user or host part of
+@racket[str] contains a @litchar{\}. A @litchar{\} in the path or later
+is still allowed, as is the @litchar{file:\\} form described below,
+which has no authority part.
+
 If @racket[str] starts with @litchar{file:} (case-insensitively) and
 the value of the @racket[file-url-path-convention-type] parameter is
 @racket['windows], then special parsing rules apply to accommodate
@@ -148,7 +158,9 @@ the path.
          #:changed "6.4.0.7" @elem{Use more specific regexp for 
                                    input contract.}
          #:changed "6.5.0.3" @elem{Support a host as an IPv6 literal address
-                                   as written in @litchar{[}...@litchar{]}.}]}
+                                   as written in @litchar{[}...@litchar{]}.}
+         #:changed "9.4.0.9" @elem{Reject a @litchar{\} in the user or host
+                                   part of the authority.}]}
 
 
 @defproc[(combine-url/relative [base url?] [relative string?]) url?]{

@@ -175,6 +175,19 @@
    (url->string (url "http" #f "www.drscheme.org" #f #f (list (path/param "a" (list))) (list) #f))
    =error> exn:fail:contract?)
 
+  ;; test backslash in the authority: a parser that follows the WHATWG URL
+  ;; Standard ends the authority at the backslash, so it reads the host of
+  ;; the first string below as "evil.com" while the host part here is
+  ;; "good.com"
+  (test
+   (string->url "https://evil.com\\@good.com/") =error> url-exception?
+   (string->url "https://good.com\\@evil.com/") =error> url-exception?
+   (string->url "https://evil.com\\/good.com/") =error> url-exception?
+   (string->url "https://good.com\\")           =error> url-exception?
+   ;; a backslash after the authority is still accepted
+   (string->url/vec "https://good.com/a\\b")
+   => #("https" #f "good.com" #f #t (#("a\\b")) () #f))
+
   ;; test file: urls
   (test-s->u #("file" #f "" #f #t (#("abc") #("def.html")) () #f)
              "file:///abc/def.html")
