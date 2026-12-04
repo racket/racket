@@ -287,7 +287,7 @@
 (define kw2910 (string->keyword "empty-namespace"))
 (define kw2838 (string->keyword "unsafe"))
 (define kw3274 (string->keyword "unlimited-compile"))
-(define hash3012
+(define hash2757
   (hash
    'block->letrec
    '3
@@ -410,6 +410,8 @@
    'prim-define-syntaxes
    '1
    'prim-define-values
+   '1
+   'prim-foreign-inline
    '1
    'prim-if
    '1
@@ -1330,7 +1332,7 @@
         (void)
         (raise-argument-error 'member "(procedure-arity-includes/c 2)" eql?_0))
       (member-impl 'member v_0 ls_0 eql?_0)))))
-(define reverse$1
+(define 1/reverse
   (|#%name|
    reverse
    (lambda (l_0)
@@ -3740,7 +3742,7 @@
           loop
           (lambda (l_0 result_0)
             (if (null? l_0)
-              (reverse$1 result_0)
+              (1/reverse result_0)
               (let ((app_0 (cdr l_0)))
                 (loop_0
                  app_0
@@ -3957,7 +3959,7 @@
        (for-loop_0 s2_0 (unsafe-immutable-hash-iterate-first s2_0))))))
 (define set->list
   (lambda (s_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -4576,7 +4578,7 @@
                                      (car (unsafe-place-local-ref cell.1$11)))
                                     full-delta-memory_0))))
                               (void))))))))))))))))
-(define effect_2055
+(define effect_2329
   (begin
     (|#%call-with-values|
      (lambda ()
@@ -4599,7 +4601,7 @@
                        (lambda (b_0)
                          (let ((s_0 (number->string (quotient b_0 1024))))
                            (list->string
-                            (let ((lst_0 (reverse$1 (string->list s_0))))
+                            (let ((lst_0 (1/reverse (string->list s_0))))
                               (letrec*
                                ((for-loop_0
                                  (|#%name|
@@ -4903,7 +4905,7 @@
                                   (void))
                                 (let ((keys_0
                                        (let ((temp5_0
-                                              (reverse$1
+                                              (1/reverse
                                                (letrec*
                                                 ((for-loop_0
                                                   (|#%name|
@@ -5710,7 +5712,7 @@
                           (lambda (k_0 vals_0)
                             (let ((table_3
                                    (let ((id*_0
-                                          (reverse$1
+                                          (1/reverse
                                            (letrec*
                                             ((for-loop_1
                                               (|#%name|
@@ -5867,7 +5869,7 @@
      base_0
      (apply-string-append
       0
-      (reverse$1
+      (1/reverse
        (letrec*
         ((for-loop_0
           (|#%name|
@@ -5964,7 +5966,7 @@
           (if (pair? name_0)
             (list* 'submod root-mod-path_0 (cdr name_0))
             root-mod-path_0))))))
-(define finish_2670
+(define finish_2182
   (make-struct-type-install-properties
    '(module-path-index)
    4
@@ -6032,7 +6034,7 @@
                   (apply
                    string-append
                    app_0
-                   (reverse$1
+                   (1/reverse
                     (let ((lst_0 (cdr l_0)))
                       (letrec*
                        ((for-loop_0
@@ -6089,11 +6091,11 @@
    #f
    '(4 . 12)
    'make-struct-type
-   (finish_2670 'proc)
-   (finish_2670 'arity)
+   (finish_2182 'proc)
+   (finish_2182 'arity)
    #f
    |#%system-inspector|))
-(define effect_2892 (finish_2670 struct:module-path-index))
+(define effect_2892 (finish_2182 struct:module-path-index))
 (define module-path-index2.1
   (|#%name|
    module-path-index
@@ -6624,7 +6626,7 @@
               (error "too many \"..\"s:" orig-name_0)
               (if (= 2 (length enclosing-module-name_0))
                 (car enclosing-module-name_0)
-                (reverse$1 (cdr (reverse$1 enclosing-module-name_0)))))
+                (1/reverse (cdr (1/reverse enclosing-module-name_0)))))
             (if (not enclosing-module-name_0)
               name11_0
               (if (pair? enclosing-module-name_0)
@@ -7136,7 +7138,7 @@
                 (fx*/wraparound (mix (fixnum-bits (numerator id_0))) 31)))
            (fx+/wraparound app_0 (fixnum-bits (denominator id_0)))))))))
 (define interned-scope-id-base 576460752303423488)
-(define finish_2167
+(define finish_3033
   (make-struct-type-install-properties
    '(scope-set)
    3
@@ -7170,7 +7172,7 @@
        (begin
          (|#%app| ser-push!_0 'tag kw2929)
          (|#%app| ser-push!_0 'exact (scope-set-count s_0))
-         (let ((lst_0 (reverse$1 (scope-set-elems s_0))))
+         (let ((lst_0 (1/reverse (scope-set-elems s_0))))
            (letrec*
             ((for-loop_0
               (|#%name|
@@ -7204,11 +7206,11 @@
    #f
    '(3 . 0)
    'make-struct-type
-   (finish_2167 'proc)
-   (finish_2167 'arity)
+   (finish_3033 'proc)
+   (finish_3033 'arity)
    #f
    |#%system-inspector|))
-(define effect_2528 (finish_2167 struct:scope-set))
+(define effect_2528 (finish_3033 struct:scope-set))
 (define scope-set6.1
   (|#%name|
    scope-set
@@ -7451,7 +7453,7 @@
           (if (eq? cur_0 'remove) 'add (if (eq? cur_0 'flip) #f 'flip)))))))
 (define sorted-scopes->ops
   (lambda (scs_0 op_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -7789,7 +7791,7 @@
                            (apply
                             make-prefab-struct
                             cond-val_0
-                            (reverse$1
+                            (1/reverse
                              (call-with-values
                               (lambda ()
                                 (unsafe-normalise-inputs
@@ -9366,7 +9368,7 @@
                                app_3
                                app_4
                                app_5
-                               (reverse$1
+                               (1/reverse
                                 (call-with-values
                                  (lambda ()
                                    (make-sequence
@@ -10426,7 +10428,7 @@
               (let ((new-bulk-bindings_0
                      (if (hash? bt_0)
                        null
-                       (reverse$1
+                       (1/reverse
                         (let ((lst_0
                                (table-with-bulk-bindings-bulk-bindings bt_0)))
                           (letrec*
@@ -10914,7 +10916,7 @@
        (if (1/syntax? s_0)
          (void)
          (raise-argument-error 'syntax-property-symbol-keys "syntax" s_0))
-       (reverse$1
+       (1/reverse
         (let ((ht_0 (syntax-props s_0)))
           (letrec*
            ((for-loop_0
@@ -11046,7 +11048,7 @@
   (lambda (smss_0 f_0)
     (if (fallback? smss_0)
       (fallback1.1
-       (reverse$1
+       (1/reverse
         (let ((lst_0 (fallback-search-list smss_0)))
           (letrec*
            ((for-loop_0
@@ -11474,7 +11476,7 @@
   (lambda (ms_0) (multi-scope-to-scope-at-phase ms_0 0)))
 (define multi-scope-non-canonical-representatives
   (lambda (ms_0)
-    (reverse$1
+    (1/reverse
      (let ((ht_0 (unbox (multi-scope-scopes ms_0))))
        (letrec*
         ((for-loop_0
@@ -15242,7 +15244,7 @@
                                               #f))
                                            #f)))
                                     (let ((temp97_0
-                                           (reverse$1
+                                           (1/reverse
                                             (let ((lst_0
                                                    (module-binding-extra-nominal-bindings
                                                     b_0)))
@@ -15327,7 +15329,7 @@
                (let ((mpi_0 (module-binding-nominal-module b_0)))
                  (module-path-index-shift* mpi_0 from-mpi_0 to-mpi_0 #f))))
           (let ((temp103_0
-                 (reverse$1
+                 (1/reverse
                   (let ((lst_0 (module-binding-extra-nominal-bindings b_0)))
                     (letrec*
                      ((for-loop_0
@@ -15380,7 +15382,7 @@
    (lambda (non-source?38_0 to-s41_0 shifts42_0 inspector40_0)
      (if (if (null? shifts42_0) inspector40_0 #f)
        (syntax-set-inspector to-s41_0 inspector40_0)
-       (let ((lst_0 (reverse$1 shifts42_0)))
+       (let ((lst_0 (1/reverse shifts42_0)))
          (letrec*
           ((for-loop_0
             (|#%name|
@@ -15453,7 +15455,7 @@
               (if (1/syntax? s45_0)
                 (void)
                 (raise-argument-error 'syntax-track-origin "syntax?" s45_0))
-              (let ((lst_0 (reverse$1 (syntax-mpi-shifts s45_0))))
+              (let ((lst_0 (1/reverse (syntax-mpi-shifts s45_0))))
                 (letrec*
                  ((for-loop_0
                    (|#%name|
@@ -17829,7 +17831,7 @@
                                     app_0
                                     (apply-string-append
                                      0
-                                     (reverse$1
+                                     (1/reverse
                                       (letrec*
                                        ((for-loop_0
                                          (|#%name|
@@ -18354,7 +18356,7 @@
             supermodule-name22_0)
      (let ((recur-requires_0
             (if (eq? recur-requires6_0 unsafe-undefined)
-              (reverse$1
+              (1/reverse
                (letrec*
                 ((for-loop_0
                   (|#%name|
@@ -18366,7 +18368,7 @@
                            (let ((fold-var_1
                                   (let ((fold-var_1
                                          (cons
-                                          (reverse$1
+                                          (1/reverse
                                            (let ((lst_1 (cdr phase+mps_0)))
                                              (letrec*
                                               ((for-loop_1
@@ -20096,7 +20098,7 @@
                                 (namespace-available-module-instances ns149_0)
                                 run-phase_0
                                 null)
-                               (let ((lst_0 (reverse$1 cp-mis_0)))
+                               (let ((lst_0 (1/reverse cp-mis_0)))
                                  (letrec*
                                   ((for-loop_0
                                     (|#%name|
@@ -20122,7 +20124,7 @@
                                          (values))))))
                                   (for-loop_0 lst_0)))
                                (void)
-                               (let ((lst_0 (reverse$1 mis_0)))
+                               (let ((lst_0 (1/reverse mis_0)))
                                  (letrec*
                                   ((for-loop_0
                                     (|#%name|
@@ -20172,7 +20174,7 @@
         (let ((flattened-requires_0 (module-flattened-requires m_0)))
           (let ((freshen-cache_0 (make-hasheq)))
             (if (not flattened-requires_0)
-              (reverse$1
+              (1/reverse
                (let ((lst_0
                       (namespace-find-shifted-requires.1
                        #f
@@ -20200,7 +20202,7 @@
                                                            (car phase+mpis_0)))
                                                       (cons
                                                        app_0
-                                                       (reverse$1
+                                                       (1/reverse
                                                         (let ((lst_4
                                                                (cdr
                                                                 phase+mpis_0)))
@@ -20273,7 +20275,7 @@
                                         rest_2))))))))
                          fold-var_0)))))
                   (for-loop_0 null requires_0 recur-requires_0 lst_0))))
-              (reverse$1
+              (1/reverse
                (let ((lst_0
                       (namespace-find-shifted-requires.1
                        #t
@@ -20327,7 +20329,7 @@
          (if or-part_0
            or-part_0
            (if (not flattened?150_0)
-             (reverse$1
+             (1/reverse
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -20339,7 +20341,7 @@
                           (let ((fold-var_1
                                  (let ((fold-var_1
                                         (cons
-                                         (reverse$1
+                                         (1/reverse
                                           (let ((lst_1 (cdr phase+mpis_0)))
                                             (letrec*
                                              ((for-loop_1
@@ -20369,7 +20371,7 @@
                             (for-loop_0 fold-var_1 rest_0))))
                       fold-var_0)))))
                (for-loop_0 null requires154_0)))
-             (reverse$1
+             (1/reverse
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -20422,7 +20424,7 @@
           (set-box!
            bx_0
            (if (not (module-flattened-requires m_0))
-             (reverse$1
+             (1/reverse
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -20434,7 +20436,7 @@
                           (let ((fold-var_1
                                  (let ((fold-var_1
                                         (cons
-                                         (reverse$1
+                                         (1/reverse
                                           (let ((lst_1 (cdr phase+mpis_0)))
                                             (letrec*
                                              ((for-loop_1
@@ -20465,7 +20467,7 @@
                             (for-loop_0 fold-var_1 rest_0))))
                       fold-var_0)))))
                (for-loop_0 null shifted-requires_0)))
-             (reverse$1
+             (1/reverse
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -22161,7 +22163,7 @@
    syntax-debug-info
    (lambda (s_0 phase_0 all-bindings?_0)
      (let ((hts_0
-            (reverse$1
+            (1/reverse
              (let ((lst_0 (fallback->list (syntax-shifted-multi-scopes s_0))))
                (letrec*
                 ((for-loop_0
@@ -22447,7 +22449,7 @@
                                                                  (append
                                                                   app_0
                                                                   (if all-bindings?_0
-                                                                    (reverse$1
+                                                                    (1/reverse
                                                                      (let ((lst_2
                                                                             (scope-set-elems
                                                                              s-scs_0)))
@@ -22610,7 +22612,7 @@
 (define scope-set->context
   (lambda (scs_0)
     (let ((temp1_0
-           (reverse$1
+           (1/reverse
             (let ((lst_0 (scope-set-elems scs_0)))
               (letrec*
                ((for-loop_0
@@ -22703,7 +22705,7 @@
                             (let ((app_0 (hash-ref info_1 'context)))
                               (cons
                                app_0
-                               (reverse$1
+                               (1/reverse
                                 (let ((lst_0 (hash-ref info_1 'bindings null)))
                                   (letrec*
                                    ((for-loop_0
@@ -22730,7 +22732,7 @@
                         append
                         app_0
                         (let ((fallbacks_0 (hash-ref info_1 'fallbacks null)))
-                          (reverse$1
+                          (1/reverse
                            (let ((start_0 (add1 layer_0)))
                              (letrec*
                               ((for-loop_0
@@ -22792,7 +22794,7 @@
                              (let ((app_2
                                     (apply-string-append
                                      0
-                                     (reverse$1
+                                     (1/reverse
                                       (let ((lst_0
                                              (let ((temp1_0
                                                     (hash-ref
@@ -22882,7 +22884,7 @@
                                        (hash-ref info_1 'fallbacks null)))
                                   (apply-string-append
                                    0
-                                   (reverse$1
+                                   (1/reverse
                                     (let ((start_0 (add1 layer_0)))
                                       (letrec*
                                        ((for-loop_0
@@ -22920,7 +22922,7 @@
                  (string-append
                   "\n  common scopes...:"
                   (let ((app_1
-                         (reverse$1
+                         (1/reverse
                           (let ((lst_0 (hash-ref info_0 'context)))
                             (letrec*
                              ((for-loop_0
@@ -22952,7 +22954,7 @@
                loop
                (lambda (strs_0 scopes_1)
                  (if (null? scopes_1)
-                   (reverse$1 strs_0)
+                   (1/reverse strs_0)
                    (let ((str_0 (format " ~a" (car scopes_1))))
                      (if (if (pair? strs_0)
                            (<
@@ -22971,7 +22973,7 @@
              (if (zero? (hash-count common-scopes_0))
                scopes_0
                (let ((app_0
-                      (reverse$1
+                      (1/reverse
                        (letrec*
                         ((for-loop_0
                           (|#%name|
@@ -22998,7 +23000,7 @@
         "\n   [empty]"
         (apply-string-append
          0
-         (reverse$1
+         (1/reverse
           (letrec*
            ((for-loop_0
              (|#%name|
@@ -23124,7 +23126,7 @@
       (if (if use-sites_0 (pair? (unbox use-sites_0)) #f)
         (if (1/syntax? s_0)
           (remove-scopes s_0 (unbox use-sites_0))
-          (reverse$1
+          (1/reverse
            (letrec*
             ((for-loop_0
               (|#%name|
@@ -23522,7 +23524,7 @@
                                  loop
                                  (lambda (exploded-wrt-rel-dir_1 rel_0)
                                    (if (null? exploded-wrt-rel-dir_1)
-                                     (reverse$1
+                                     (1/reverse
                                       (letrec*
                                        ((for-loop_0
                                          (|#%name|
@@ -23558,7 +23560,7 @@
                                               (cdr exploded-wrt-rel-dir_1)))
                                          (loop_0 app_0 (cdr rel_0)))
                                        (let ((app_0
-                                              (reverse$1
+                                              (1/reverse
                                                (letrec*
                                                 ((for-loop_0
                                                   (|#%name|
@@ -23587,7 +23589,7 @@
                                                  exploded-wrt-rel-dir_1)))))
                                          (append
                                           app_0
-                                          (reverse$1
+                                          (1/reverse
                                            (letrec*
                                             ((for-loop_0
                                               (|#%name|
@@ -24601,7 +24603,7 @@
                                                                                                                      syntax-span$3
                                                                                                                      v_0)))))))
                                                                                                           (loop_0
-                                                                                                           (reverse$1
+                                                                                                           (1/reverse
                                                                                                             (let ((lst_0
                                                                                                                    (|#%app|
                                                                                                                     syntax-property-symbol-keys$3
@@ -24927,7 +24929,7 @@
                                                           or-part_0
                                                           (current-directory)))))
                                                  (let ((rel-elems_0
-                                                        (reverse$1
+                                                        (1/reverse
                                                          (let ((lst_0
                                                                 (loop_0)))
                                                            (letrec*
@@ -24989,7 +24991,7 @@
                                              (if (unsafe-fx< index_0 30)
                                                (let ((len_1
                                                       (read-fasl-integer i_0)))
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (letrec*
                                                    ((for-loop_0
                                                      (|#%name|
@@ -25236,7 +25238,7 @@
                                                  (apply
                                                   make-prefab-struct
                                                   key_0
-                                                  (reverse$1
+                                                  (1/reverse
                                                    (letrec*
                                                     ((for-loop_0
                                                       (|#%name|
@@ -26103,7 +26105,7 @@
              unique-list
              (lambda (v_0)
                (if (pair? v_0)
-                 (reverse$1
+                 (1/reverse
                   (letrec*
                    ((for-loop_0
                      (|#%name|
@@ -26559,7 +26561,7 @@
                   (list 'quote portal-stxes_0)))))))))))
 (define serialize-module-uses
   (lambda (mus_0 mpis_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -26612,7 +26614,7 @@
        'hasheqv
        (apply
         append
-        (reverse$1
+        (1/reverse
          (letrec*
           ((for-loop_0
             (|#%name|
@@ -27067,7 +27069,7 @@
                                         (hash-count mutables_0)))
                                    (let ((share-step-positions_0
                                           (let ((share-steps_0
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (letrec*
                                                    ((for-loop_0
                                                      (|#%name|
@@ -27191,7 +27193,7 @@
                                                        (lambda ()
                                                          (begin0
                                                            (list->vector
-                                                            (reverse$1
+                                                            (1/reverse
                                                              stream_0))
                                                            (set! stream_0 null)
                                                            (set! stream-size_0
@@ -28869,7 +28871,7 @@
                              (for-loop_0 null pos_1 0)))
                           (lambda (r_0 done-pos_0)
                             (values
-                             (apply make-prefab-struct key_0 (reverse$1 r_0))
+                             (apply make-prefab-struct key_0 (1/reverse r_0))
                              done-pos_0)))))))
                   (values top-level-common-scope (add1 pos_0))))
               (if (unsafe-fx< index_0 21)
@@ -32100,7 +32102,7 @@
         (void)))))
 (define remove-non-matching-requireds
   (lambda (reqds_0 id_0 phase_0 mpi_0 nominal-phase+space-shift_0 sym_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -32639,7 +32641,7 @@
             mod-name_0)))
       (let ((at-mod_0 (hash-ref (requires+provides-requires r+p_0) mpi_0 #f)))
         (if at-mod_0
-          (reverse$1
+          (1/reverse
            (let ((ht_0 (hash-ref at-mod_0 phase+space-shift_0 hash2610)))
              (letrec*
               ((for-loop_0
@@ -32701,7 +32703,7 @@
       (let ((requires_0 (requires+provides-requires r+p_0)))
         (call-with-escape-continuation
          (lambda (esc_0)
-           (reverse$1
+           (1/reverse
             (let ((lst_0
                    (if mod-name_0
                      (list
@@ -32935,7 +32937,7 @@
                           (sort.1 #f #f temp184_0 phase<?))))
                    (let ((transitive-requires_0
                           (requires+provides-transitive-requires r+p102_0)))
-                     (reverse$1
+                     (1/reverse
                       (letrec*
                        ((for-loop_0
                          (|#%name|
@@ -32948,9 +32950,9 @@
                                          (let ((fold-var_1
                                                 (cons
                                                  (let ((elems_0
-                                                        (reverse$1
+                                                        (1/reverse
                                                          (let ((lst_1
-                                                                (reverse$1
+                                                                (1/reverse
                                                                  (hash-ref
                                                                   phase-to-mpis-in-order_0
                                                                   phase_0))))
@@ -33031,7 +33033,7 @@
                                     (let ((phase_0 (unsafe-car lst_0)))
                                       (let ((rest_0 (unsafe-cdr lst_0)))
                                         (let ((lst_1
-                                               (reverse$1
+                                               (1/reverse
                                                 (hash-ref
                                                  phase-to-mpis-in-order_0
                                                  phase_0))))
@@ -33324,8 +33326,8 @@
                                                  phases_0
                                                  lst_0)
                                                 lst_0))))))))
-                                (reverse$1
-                                 (let ((lst_0 (reverse$1 all-mpis_0)))
+                                (1/reverse
+                                 (let ((lst_0 (1/reverse all-mpis_0)))
                                    (letrec*
                                     ((for-loop_0
                                       (|#%name|
@@ -34810,7 +34812,7 @@
                                                                                                (for-loop_1
                                                                                                 null
                                                                                                 flat-s_0))))
-                                                                                         (reverse$1
+                                                                                         (1/reverse
                                                                                           id_0))))))))
                                                                           (let ((spec221_1
                                                                                  spec221_0))
@@ -35107,7 +35109,7 @@
                                                                                                (for-loop_1
                                                                                                 null
                                                                                                 flat-s_0))))
-                                                                                         (reverse$1
+                                                                                         (1/reverse
                                                                                           id_0))))))))
                                                                           (let ((spec239_1
                                                                                  spec239_0))
@@ -35296,7 +35298,7 @@
                                                                                                             (for-loop_1
                                                                                                              null
                                                                                                              flat-s_0))))
-                                                                                                      (reverse$1
+                                                                                                      (1/reverse
                                                                                                        id_0))))))))
                                                                                        (let ((spec253_1
                                                                                               spec253_0))
@@ -38929,7 +38931,7 @@
                          (let ((temp21_0
                                 (vector->immutable-vector
                                  (list->vector
-                                  (reverse$1 (syntax-literals-stxes sl_0))))))
+                                  (1/reverse (syntax-literals-stxes sl_0))))))
                            (generate-deserialize.1
                             #f
                             #f
@@ -38981,7 +38983,7 @@
                       (let ((app_0 (encode-namespace-scopes ns_0)))
                         (cons
                          app_0
-                         (reverse$1 (syntax-literals-stxes sl_0))))))
+                         (1/reverse (syntax-literals-stxes sl_0))))))
                  (generate-deserialize.1
                   #f
                   #f
@@ -39024,7 +39026,7 @@
 (define generate-eager-syntax-literal-lookup
   (lambda (pos_0) (list 'unsafe-vector*-ref syntax-literals-id pos_0)))
 (define syntax-literals-as-vector
-  (lambda (sl_0) (list->vector (reverse$1 (syntax-literals-stxes sl_0)))))
+  (lambda (sl_0) (list->vector (1/reverse (syntax-literals-stxes sl_0)))))
 (define select-fresh
   (lambda (sym_0 header_0)
     (if (symbol-conflicts? sym_0 header_0)
@@ -39183,7 +39185,7 @@
               (for-loop_0 ht_1 null lst_0)))
            (lambda (mod-use-ht_0 link-mod-uses_0)
              (let ((app_0
-                    (reverse$1
+                    (1/reverse
                      (letrec*
                       ((for-loop_0
                         (|#%name|
@@ -39195,7 +39197,7 @@
                                  (let ((fold-var_1
                                         (let ((fold-var_1
                                                (cons
-                                                (reverse$1
+                                                (1/reverse
                                                  (let ((lst_2
                                                         (header-require-vars-in-order
                                                          header_0)))
@@ -39249,7 +39251,7 @@
                              fold-var_0)))))
                       (for-loop_0 null link-mod-uses_0)))))
                (let ((app_1
-                      (reverse$1
+                      (1/reverse
                        (letrec*
                         ((for-loop_0
                           (|#%name|
@@ -39348,7 +39350,7 @@
                   link-mod-uses_0
                   app_0
                   app_1
-                  (reverse$1
+                  (1/reverse
                    (let ((lst_1 (header-require-vars-in-order header_0)))
                      (letrec*
                       ((for-loop_0
@@ -39697,7 +39699,7 @@
 (define module-uses-add-extra-inspectorsss
   (lambda (mus_0 extra-inspectorsss_0)
     (if extra-inspectorsss_0
-      (reverse$1
+      (1/reverse
        (letrec*
         ((for-loop_0
           (|#%name|
@@ -39722,7 +39724,7 @@
                          (for-loop_0 fold-var_1 rest_0 rest_1))))))
                fold-var_0)))))
         (for-loop_0 null mus_0 extra-inspectorsss_0)))
-      (reverse$1
+      (1/reverse
        (letrec*
         ((for-loop_0
           (|#%name|
@@ -39747,7 +39749,7 @@
         (for-loop_0 null mus_0))))))
 (define module-uses-strip-extra-inspectorsss
   (lambda (mu*s_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -39771,7 +39773,7 @@
 (define module-uses-extract-extra-inspectorsss
   (lambda (mu*s_0 linklet_0 check-inlined-reference?_0 skip-n_0)
     (if (not check-inlined-reference?_0)
-      (reverse$1
+      (1/reverse
        (letrec*
         ((for-loop_0
           (|#%name|
@@ -39789,7 +39791,7 @@
                      (for-loop_0 fold-var_1 rest_0))))
                fold-var_0)))))
         (for-loop_0 null mu*s_0)))
-      (reverse$1
+      (1/reverse
        (let ((lst_0 (list-tail (linklet-import-variables linklet_0) skip-n_0)))
          (letrec*
           ((for-loop_0
@@ -40223,7 +40225,7 @@
                           s_0
                           (list*
                            'case-lambda
-                           (reverse$1
+                           (1/reverse
                             (let ((lst_0 (parsed-case-lambda-clauses p3_0)))
                               (letrec*
                                ((for-loop_0
@@ -40268,7 +40270,7 @@
                                     (compile$2 p_0 cctx4_0 #f #t))))
                              (cons
                               app_0
-                              (reverse$1
+                              (1/reverse
                                (letrec*
                                 ((for-loop_0
                                   (|#%name|
@@ -40367,7 +40369,7 @@
                                        (list*
                                         'begin0
                                         app_0
-                                        (reverse$1
+                                        (1/reverse
                                          (let ((lst_0
                                                 (cdr
                                                  (parsed-begin0-body p3_0))))
@@ -40512,7 +40514,7 @@
     (let ((used-pos_0 (sub1 (length es_0))))
       (list*
        'begin
-       (reverse$1
+       (1/reverse
         (letrec*
          ((for-loop_0
            (|#%name|
@@ -40597,7 +40599,7 @@
        (let ((stx_0 (parsed-s p7_0)))
          (let ((s-exp_0
                 (let ((app_0
-                       (reverse$1
+                       (1/reverse
                         (let ((lst_0 (parsed-let_-values-clauses p7_0)))
                           (let ((lst_1 (parsed-let_-values-idss p7_0)))
                             (letrec*
@@ -40615,7 +40617,7 @@
                                                           (cons
                                                            (let ((app_0
                                                                   (if rec?5_0
-                                                                    (reverse$1
+                                                                    (1/reverse
                                                                      (let ((lst_4
                                                                             (car
                                                                              clause_0)))
@@ -41121,7 +41123,7 @@
                                                                (let ((def-syms_0
                                                                       (if (compile-context-module-self
                                                                            cctx37_0)
-                                                                        (reverse$1
+                                                                        (1/reverse
                                                                          (letrec*
                                                                           ((for-loop_1
                                                                             (|#%name|
@@ -41177,7 +41179,7 @@
                                                                            null
                                                                            binding-syms_0
                                                                            ids_0)))
-                                                                        (reverse$1
+                                                                        (1/reverse
                                                                          (letrec*
                                                                           ((for-loop_1
                                                                             (|#%name|
@@ -41290,7 +41292,7 @@
                                                                            #f
                                                                            (list*
                                                                             'begin
-                                                                            (reverse$1
+                                                                            (1/reverse
                                                                              (letrec*
                                                                               ((for-loop_1
                                                                                 (|#%name|
@@ -41361,7 +41363,7 @@
                                                                          (add1
                                                                           phase_1))))
                                                                    (let ((gen-syms_0
-                                                                          (reverse$1
+                                                                          (1/reverse
                                                                            (letrec*
                                                                             ((for-loop_1
                                                                               (|#%name|
@@ -41444,7 +41446,7 @@
                                                                                 (as-required?_0
                                                                                  header_0))))
                                                                            (let ((transformer-set!s_0
-                                                                                  (reverse$1
+                                                                                  (1/reverse
                                                                                    (letrec*
                                                                                     ((for-loop_1
                                                                                       (|#%name|
@@ -41686,7 +41688,7 @@
                                          (let ((max-phase_0
                                                 (if (pair? phases-in-order_0)
                                                   (car
-                                                   (reverse$1
+                                                   (1/reverse
                                                     phases-in-order_0))
                                                   phase_0)))
                                            (let ((table_0 hash2725))
@@ -41800,7 +41802,7 @@
                                                                                                                     li_0)))
                                                                                                               (qq-append
                                                                                                                app_1
-                                                                                                               (reverse$1
+                                                                                                               (1/reverse
                                                                                                                 (let ((lst_1
                                                                                                                        (header-binding-syms-in-order
                                                                                                                         (hash-ref
@@ -41849,7 +41851,7 @@
                                                                                                         app_0
                                                                                                         app_1
                                                                                                         (qq-append
-                                                                                                         (reverse$1
+                                                                                                         (1/reverse
                                                                                                           bodys_0)
                                                                                                          body-suffix-forms4_0))))))
                                                                                               (call-with-values
@@ -42099,11 +42101,11 @@
               (let ((self-expr_0 (add-module-path-index! mpis_0 self_0)))
                 (list*
                  'begin
-                 (reverse$1
+                 (1/reverse
                   (let ((lst_0
                          (if trans-exprs_0
                            trans-exprs_0
-                           (reverse$1
+                           (1/reverse
                             (letrec*
                              ((for-loop_0
                                (|#%name|
@@ -42195,7 +42197,7 @@
                             gen-syms_0
                             (list*
                              'values
-                             (reverse$1
+                             (1/reverse
                               (letrec*
                                ((for-loop_0
                                  (|#%name|
@@ -42397,7 +42399,7 @@
                                  (let ((extra-inspectorsss_0
                                         (module-linklet-info-extra-inspectorsss
                                          mli_0)))
-                                   (reverse$1
+                                   (1/reverse
                                     (let ((lst_0
                                            (linklet-import-variables
                                             (module-linklet-info-linklet-or-instance
@@ -42575,8 +42577,8 @@
                      (let ((phase-to-link-module-uses-expr_0
                             (list*
                              'vector
-                             (reverse$1
-                              (let ((lst_0 (reverse$1 module-uses-tables_0)))
+                             (1/reverse
+                              (let ((lst_0 (1/reverse module-uses-tables_0)))
                                 (letrec*
                                  ((for-loop_0
                                    (|#%name|
@@ -42657,7 +42659,7 @@
        (|#%name|
         loop
         (lambda (cims_1)
-          (reverse$1
+          (1/reverse
            (letrec*
             ((for-loop_0
               (|#%name|
@@ -42760,7 +42762,7 @@
 (define compiled-top->compiled-tops
   (lambda (ld_0)
     (let ((ht_0 (linklet-directory->hash$1 ld_0)))
-      (reverse$1
+      (1/reverse
        (let ((end_0 (hash-count ht_0)))
          (letrec*
           ((for-loop_0
@@ -43798,11 +43800,11 @@
                                                                  (lambda (ids_0
                                                                           rhs_0)
                                                                    (let ((app_0
-                                                                          (reverse$1
+                                                                          (1/reverse
                                                                            ids_0)))
                                                                      (values
                                                                       app_0
-                                                                      (reverse$1
+                                                                      (1/reverse
                                                                        rhs_0)))))))
                                                             (lambda (ids27_0
                                                                      rhs28_0)
@@ -46656,7 +46658,7 @@
                         (begin
                           (if (null? pending_0)
                             (begin
-                              (set! pending_0 (reverse$1 queue_0))
+                              (set! pending_0 (1/reverse queue_0))
                               (set! queue_0 null))
                             (void))
                           (if (null? pending_0)
@@ -46962,7 +46964,7 @@
                 or-part_0
                 (let ((ht_0 (make-hasheq)))
                   (begin (hash-set! defined-syms12_0 phase14_0 ht_0) ht_0))))))
-       (reverse$1
+       (1/reverse
         (letrec*
          ((for-loop_0
            (|#%name|
@@ -47840,11 +47842,11 @@
                                                                                                                                 (lambda (mis_0
                                                                                                                                          is_0)
                                                                                                                                   (let ((app_0
-                                                                                                                                         (reverse$1
+                                                                                                                                         (1/reverse
                                                                                                                                           mis_0)))
                                                                                                                                     (values
                                                                                                                                      app_0
-                                                                                                                                     (reverse$1
+                                                                                                                                     (1/reverse
                                                                                                                                       is_0))))))
                                                                                                                              (lambda (import-module-instances_0
                                                                                                                                       import-instances_0)
@@ -48356,7 +48358,7 @@
               extract
               (lambda (ok?_0)
                 (let ((result-l_0
-                       (reverse$1
+                       (1/reverse
                         (letrec*
                          ((for-loop_0
                            (|#%name|
@@ -48369,7 +48371,7 @@
                                  (lambda (phase_0 at-phase_0)
                                    (let ((fold-var_1
                                           (let ((id*_0
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (letrec*
                                                    ((for-loop_1
                                                      (|#%name|
@@ -48398,7 +48400,7 @@
                                                                                             (module-binding-module
                                                                                              b_0))
                                                                                          null
-                                                                                         (reverse$1
+                                                                                         (1/reverse
                                                                                           (let ((lst_0
                                                                                                  (cons
                                                                                                   b_0
@@ -48514,7 +48516,7 @@
 (define variables->api-nonprovides
   (lambda (provides_0 all-vars_0)
     (let ((result-l_0
-           (reverse$1
+           (1/reverse
             (letrec*
              ((for-loop_0
                (|#%name|
@@ -48531,7 +48533,7 @@
                                              provides_0
                                              phase_0
                                              hash2610)))
-                                       (reverse$1
+                                       (1/reverse
                                         (letrec*
                                          ((for-loop_1
                                            (|#%name|
@@ -48715,9 +48717,9 @@
           (lambda ()
             (if (symbol? name_0)
               (values name_0 null)
-              (let ((r_0 (reverse$1 name_0)))
+              (let ((r_0 (1/reverse name_0)))
                 (let ((app_0 (car r_0)))
-                  (values app_0 (reverse$1 (cdr r_0)))))))
+                  (values app_0 (1/reverse (cdr r_0)))))))
           (lambda (i-name_0 prefix_0)
             (change-module-name c_0 i-name_0 prefix_0)))))))))
 (define module-compiled-current-name
@@ -48731,7 +48733,7 @@
 (define module-compiled-immediate-name
   (lambda (c_0)
     (let ((n_0 (module-compiled-current-name c_0)))
-      (if (pair? n_0) (car (reverse$1 n_0)) n_0))))
+      (if (pair? n_0) (car (1/reverse n_0)) n_0))))
 (define change-module-name
   (lambda (c_0 name_0 prefix_0)
     (let ((full-name_0
@@ -48932,7 +48934,7 @@
              (let ((bh_0 (linklet-bundle->hash$1 (hash-ref ht_0 #f))))
                (let ((names_0
                       (hash-ref bh_0 (if non-star?_0 'pre 'post) null)))
-                 (reverse$1
+                 (1/reverse
                   (letrec*
                    ((for-loop_0
                      (|#%name|
@@ -49263,7 +49265,7 @@
                   (|#%name|
                    get-submodules
                    (lambda (star?_0)
-                     (reverse$1
+                     (1/reverse
                       (letrec*
                        ((for-loop_0
                          (|#%name|
@@ -49318,9 +49320,9 @@
                       (lambda ()
                         (if (symbol? full-module-name_0)
                           (values full-module-name_0 null)
-                          (let ((r_0 (reverse$1 full-module-name_0)))
+                          (let ((r_0 (1/reverse full-module-name_0)))
                             (let ((app_0 (car r_0)))
-                              (values app_0 (reverse$1 (cdr r_0)))))))
+                              (values app_0 (1/reverse (cdr r_0)))))))
                       (lambda (name_0 prefix_0)
                         (let ((m_0
                                (change-module-name
@@ -50153,7 +50155,7 @@
      name_0
      (if (symbol? full-module-name_0)
        (list full-module-name_0)
-       (reverse$1 (cdr (reverse$1 full-module-name_0)))))))
+       (1/reverse (cdr (1/reverse full-module-name_0)))))))
 (define register-compiled-submodules
   (lambda (modules-being-compiled_0 pre-submodules_0 self_0)
     (begin
@@ -50412,7 +50414,7 @@
 (define extract-linklet-bundles
   (lambda (c_0 rev-path_0 accum_0)
     (if (linklet-bundle?$1 c_0)
-      (hash-set accum_0 (reverse$1 rev-path_0) c_0)
+      (hash-set accum_0 (1/reverse rev-path_0) c_0)
       (if (linklet-directory?$1 c_0)
         (let ((ht_0 (linklet-directory->hash$1 c_0)))
           (letrec*
@@ -50445,7 +50447,7 @@
 (define replace-linklet-bundles
   (lambda (c_0 rev-path_0 recompileds_0)
     (if (linklet-bundle?$1 c_0)
-      (recompiled-bundle (hash-ref recompileds_0 (reverse$1 rev-path_0)))
+      (recompiled-bundle (hash-ref recompileds_0 (1/reverse rev-path_0)))
       (if (linklet-directory?$1 c_0)
         (1/hash->linklet-directory
          (let ((table_0 hash2610))
@@ -51303,7 +51305,7 @@
                                                (|#%name|
                                                 map-construct-compiled-in-memory
                                                 (lambda (l_0 vec-pos_0)
-                                                  (reverse$1
+                                                  (1/reverse
                                                    (let ((lst_0
                                                           (vector-ref
                                                            mpi-vector-tree_0
@@ -51572,7 +51574,7 @@
             (if mod_0 (void) (error "missing main module"))
             (let ((mh_0 (linklet-bundle->hash$1 mod_0)))
               (let ((names_0 (hash-ref mh_0 names-key_0 null)))
-                (reverse$1
+                (1/reverse
                  (letrec*
                   ((for-loop_0
                     (|#%name|
@@ -51810,11 +51812,11 @@
                                                                   (lambda (mis_0
                                                                            is_0)
                                                                     (let ((app_0
-                                                                           (reverse$1
+                                                                           (1/reverse
                                                                             mis_0)))
                                                                       (values
                                                                        app_0
-                                                                       (reverse$1
+                                                                       (1/reverse
                                                                         is_0))))))
                                                                (lambda (import-module-instances_0
                                                                         import-instances_0)
@@ -52074,7 +52076,7 @@
       (let ((app_0 (direct-eval (parsed-app-rator p_0) ns_0 self-mpi_0)))
         (apply
          app_0
-         (reverse$1
+         (1/reverse
           (let ((lst_0 (parsed-app-rands p_0)))
             (letrec*
              ((for-loop_0
@@ -52199,7 +52201,7 @@
     |#%terminal|))
 (define box-cons! (lambda (b_0 v_0) (set-box! b_0 (cons v_0 (unbox b_0)))))
 (define box-clear!
-  (lambda (b_0) (begin0 (reverse$1 (unbox b_0)) (set-box! b_0 null))))
+  (lambda (b_0) (begin0 (1/reverse (unbox b_0)) (set-box! b_0 null))))
 (define finish_2589
   (make-struct-type-install-properties
    '(lift-context)
@@ -52299,7 +52301,7 @@
   (lambda (lift-env_0 counter_0 local-sym_0)
     (lambda (ids_0 rhs_0 phase_0)
       (let ((keys_0
-             (reverse$1
+             (1/reverse
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -52345,7 +52347,7 @@
                        (root-expand-context/outer-inner ctx_0)))))
                 (root-expand-context/outer-post-expansion v_0)))))
         (let ((tl-ids_0
-               (reverse$1
+               (1/reverse
                 (letrec*
                  ((for-loop_0
                    (|#%name|
@@ -52369,7 +52371,7 @@
   (lambda (lifts_0 body_0 phase_0)
     (datum->syntax$1
      #f
-     (let ((lst_0 (reverse$1 lifts_0)))
+     (let ((lst_0 (1/reverse lifts_0)))
        (letrec*
         ((for-loop_0
           (|#%name|
@@ -52420,7 +52422,7 @@
             (cons
              app_0
              (let ((app_1
-                    (reverse$1
+                    (1/reverse
                      (letrec*
                       ((for-loop_0
                         (|#%name|
@@ -52460,7 +52462,7 @@
                (append app_1 (list (|#%app| adjust-body_0 body12_0))))))))))))
 (define get-lifts-as-lists
   (lambda (lifts_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -53088,7 +53090,7 @@
             (error 'call-expand-observe "wrong arity for ~s: ~e" key_0 args_0))
           (error 'call-expand-observe "bad key: ~s" key_0)))
       (|#%app| obs_0 key_0 (if (null? args_0) #f (apply list* args_0))))))
-(define key->arity hash3012)
+(define key->arity hash2757)
 (define rebuild.1
   (|#%name|
    rebuild
@@ -53242,7 +53244,7 @@
   (lambda (s_0) (if (expanded+parsed? s_0) (expanded+parsed-s s_0) s_0)))
 (define parsed-only
   (lambda (l_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -53278,7 +53280,7 @@
       (for-loop_0 null l_0)))))
 (define syntax-only
   (lambda (l_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -55002,7 +55004,7 @@
           stop-ids_0
           (append
            stop-ids_0
-           (reverse$1
+           (1/reverse
             (letrec*
              ((for-loop_0
                (|#%name|
@@ -55039,7 +55041,7 @@
 (define module-expand-stop-ids
   (lambda (phase_0)
     (let ((p-core-stx_0 (syntax-shift-phase-level$1 core-stx phase_0)))
-      (reverse$1
+      (1/reverse
        (letrec*
         ((for-loop_0
           (|#%name|
@@ -55535,7 +55537,7 @@
                                      (cons intdef9_0 extra-intdefs6_0)
                                      (list intdef9_0 extra-intdefs6_0)))))
                             (let ((intdef-ids_0
-                                   (reverse$1
+                                   (1/reverse
                                     (letrec*
                                      ((for-loop_0
                                        (|#%name|
@@ -55595,7 +55597,7 @@
                                            'loc
                                            #f)))
                                     (let ((syms_0
-                                           (reverse$1
+                                           (1/reverse
                                             (letrec*
                                              ((for-loop_0
                                                (|#%name|
@@ -55770,7 +55772,7 @@
                                                               'exit-bind)
                                                              (void)))
                                                          vals_0))))
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (letrec*
                                                    ((for-loop_0
                                                      (|#%name|
@@ -55806,7 +55808,7 @@
                                               (set-box!
                                                env-mixins_0
                                                (let ((app_0
-                                                      (reverse$1
+                                                      (1/reverse
                                                        (letrec*
                                                         ((for-loop_0
                                                           (|#%name|
@@ -55883,7 +55885,7 @@
                                                    obs_0
                                                    'exit-local-bind)
                                                   (void)))
-                                              (reverse$1
+                                              (1/reverse
                                                (letrec*
                                                 ((for-loop_0
                                                   (|#%name|
@@ -55931,7 +55933,7 @@
           'internal-definition-context-binding-identifiers
           "internal-definition-context?"
           intdef_0))
-       (reverse$1
+       (1/reverse
         (let ((lst_0
                (unbox (internal-definition-context-env-mixins intdef_0))))
           (letrec*
@@ -56042,7 +56044,7 @@
           intdef_0))
        (let ((x_0
               (if (list? intdef_0)
-                (reverse$1 intdef_0)
+                (1/reverse intdef_0)
                 (if (not intdef_0) null (list intdef_0)))))
          (begin
            #t
@@ -56132,7 +56134,7 @@
   (lambda (env_0 intdefs_0)
     (let ((x_0
            (if (list? intdefs_0)
-             (reverse$1 intdefs_0)
+             (1/reverse intdefs_0)
              (if (not intdefs_0) null (list intdefs_0)))))
       (begin
         #t
@@ -56215,7 +56217,7 @@
             (if (eq? action17_0 unsafe-undefined) add-scope action17_0)))
        (let ((x_0
               (if (list? intdefs21_0)
-                (reverse$1 intdefs21_0)
+                (1/reverse intdefs21_0)
                 (if (not intdefs21_0) null (list intdefs21_0)))))
          (begin
            #t
@@ -56316,7 +56318,7 @@
                                          frame-id_0)))
                                   (let ((x_0
                                          (if (list? intdefs25_0)
-                                           (reverse$1 intdefs25_0)
+                                           (1/reverse intdefs25_0)
                                            (if (not intdefs25_0)
                                              null
                                              (list intdefs25_0)))))
@@ -56514,7 +56516,7 @@
     (let ((use-sites_0 (internal-definition-context-use-site-scopes intdef_0)))
       (if (1/syntax? s_0)
         (remove-scopes s_0 (unbox use-sites_0))
-        (reverse$1
+        (1/reverse
          (letrec*
           ((for-loop_0
             (|#%name|
@@ -57157,7 +57159,7 @@
                      (root-expand-context/inner-counter
                       (root-expand-context/outer-inner ctx_0))))
                 (let ((ids_0
-                       (reverse$1
+                       (1/reverse
                         (letrec*
                          ((for-loop_0
                            (|#%name|
@@ -57699,7 +57701,7 @@
                            'all
                            (intern-phase+space-shift phase+space-shift_0)))))
                    (if requireds_0
-                     (reverse$1
+                     (1/reverse
                       (let ((ht_0 (requireds->phase-ht requireds_0)))
                         (letrec*
                          ((for-loop_0
@@ -57793,7 +57795,7 @@
                     "unknown module"
                     "module name"
                     (module-name->error-string mod-name_0)))
-                 (reverse$1
+                 (1/reverse
                   (let ((ht_0 (module-provides m_0)))
                     (letrec*
                      ((for-loop_0
@@ -57809,7 +57811,7 @@
                                              (cons
                                               (cons
                                                phase_0
-                                               (reverse$1
+                                               (1/reverse
                                                 (letrec*
                                                  ((for-loop_1
                                                    (|#%name|
@@ -57852,7 +57854,7 @@
        (let ((submods_0
               (expand-context/inner-declared-submodule-names
                (root-expand-context/outer-inner ctx_0))))
-         (reverse$1
+         (1/reverse
           (letrec*
            ((for-loop_0
              (|#%name|
@@ -59210,7 +59212,7 @@
                                                                                      current-insp_0))))))
                                                                         (begin
                                                                           (let ((lst_0
-                                                                                 (reverse$1
+                                                                                 (1/reverse
                                                                                   (module-instance-attach-dependencies
                                                                                    mi_0))))
                                                                             (letrec*
@@ -59572,7 +59574,7 @@
                                                                 #f)
                                                             (begin
                                                               (let ((lst_0
-                                                                     (reverse$1
+                                                                     (1/reverse
                                                                       (module-instance-attach-dependencies
                                                                        mi_0))))
                                                                 (letrec*
@@ -59787,7 +59789,7 @@
                             (root-expand-context/outer-post-expansion
                              root-ctx_0))))
                       (let ((other-namespace-scopes_0
-                             (reverse$1
+                             (1/reverse
                               (let ((lst_0
                                      (scope-set-elems
                                       (syntax-scope-set
@@ -60438,7 +60440,7 @@
            (root-expand-context/inner-top-level-bind-scope
             (root-expand-context/outer-inner ctx_0))))
       (let ((tl-ids_0
-             (reverse$1
+             (1/reverse
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -60467,7 +60469,7 @@
              s_0
              unsafe-undefined))
           (let ((tmp-bind-ids_0
-                 (reverse$1
+                 (1/reverse
                   (letrec*
                    ((for-loop_0
                      (|#%name|
@@ -60753,7 +60755,7 @@
                     temp85_0))
                  (if (lifted-parsed-begin? exp-s_1)
                    (let ((temp90_0
-                          (reverse$1
+                          (1/reverse
                            (let ((lst_0
                                   (let ((app_0
                                          (lifted-parsed-begin-seq exp-s_1)))
@@ -61540,7 +61542,7 @@
                                                        (namespace-visit-available-modules!
                                                         next-ns_0)
                                                        (let ((l_0
-                                                              (reverse$1
+                                                              (1/reverse
                                                                (letrec*
                                                                 ((for-loop_0
                                                                   (|#%name|
@@ -61805,7 +61807,7 @@
                         ns_0
                         phase_0
                         temp188_1)))))
-               (parsed-require24.1 s_0 (reverse$1 (unbox syms_0)))))))))))
+               (parsed-require24.1 s_0 (1/reverse (unbox syms_0)))))))))))
 (define wrap-lifts-as-lifted-parsed-begin.1
   (|#%name|
    wrap-lifts-as-lifted-parsed-begin
@@ -61817,7 +61819,7 @@
      (lifted-parsed-begin11.1
       (append
        require-lifts58_0
-       (reverse$1
+       (1/reverse
         (let ((lst_0 (get-lifts-as-lists lifts59_0)))
           (letrec*
            ((for-loop_0
@@ -63562,7 +63564,7 @@
                                            (hash-set!
                                             ht_0
                                             k_0
-                                            (reverse$1 v_1))))
+                                            (1/reverse v_1))))
                                         (let ((lock_0
                                                (unsafe-place-local-ref
                                                 cell.2$1)))
@@ -65159,7 +65161,7 @@
       (let ((app_0 (if (hash-ref ht_0 c_0 #f) null (list c_0))))
         (append
          app_0
-         (reverse$1
+         (1/reverse
           (letrec*
            ((for-loop_0
              (|#%name|
@@ -66350,7 +66352,7 @@
                                              (|#%app| closing_0)
                                              (if (null? accum_0)
                                                null
-                                               (reverse$1 accum_0)))
+                                               (1/reverse accum_0)))
                                            (if (if (not first?_0)
                                                  (if (eqv? ec_0 '#\x2e)
                                                    (if (check-parameter
@@ -66446,7 +66448,7 @@
                                                                        accum_0)
                                                                     v_0
                                                                     (append
-                                                                     (reverse$1
+                                                                     (1/reverse
                                                                       accum_0)
                                                                      v_0))
                                                                   (if (if (eqv?
@@ -71808,7 +71810,7 @@
                                    (void)
                                    (begin
                                      (let ((lst_0
-                                            (reverse$1 terminator-accum_0)))
+                                            (1/reverse terminator-accum_0)))
                                        (letrec*
                                         ((for-loop_0
                                           (|#%name|
@@ -74884,7 +74886,7 @@
         v_0
         (if (list? v_0)
           (read-to-syntax
-           (reverse$1
+           (1/reverse
             (letrec*
              ((for-loop_0
                (|#%name|
@@ -75865,7 +75867,7 @@
            (if log-performance? (end-performance-region) (void))))))))
 (define transform-syntax-vals
   (lambda (f_0 vs_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -78006,7 +78008,7 @@
    (lambda (namespace37_0 reexport?36_0 name40_0 require-names41_0)
      (let ((mpi_0 (module-path-index-join* (list 'quote name40_0) #f)))
        (let ((require-mpis_0
-              (reverse$1
+              (1/reverse
                (letrec*
                 ((for-loop_0
                   (|#%name|
@@ -79361,7 +79363,7 @@
       #vu8()
       (apply-bytes-append
        0
-       (reverse$1
+       (1/reverse
         (let ((lst_0 (cdr expected-mod_0)))
           (letrec*
            ((for-loop_0
@@ -79742,7 +79744,7 @@
                           (if (null? l_0)
                             (if (null? a_0)
                               base_0
-                              (cons base_0 (reverse$1 a_0)))
+                              (cons base_0 (1/reverse a_0)))
                             (if (equal? (car l_0) "..")
                               (if (null? a_0)
                                 (error
@@ -80388,7 +80390,7 @@
                                                                                                 (cdr
                                                                                                  l_0)))))))))
                                                                                      (loop_0
-                                                                                      (reverse$1
+                                                                                      (1/reverse
                                                                                        loading_1)))))
                                                                                   (void)))
                                                                               loading_1)
@@ -80651,7 +80653,7 @@
                  'intdef
                  empty-binding-table))))
          (let ((init-bodys_0
-                (reverse$1
+                (1/reverse
                  (letrec*
                   ((for-loop_0
                     (|#%name|
@@ -80783,19 +80785,19 @@
                                       dups_0
                                       just-saw-define-syntaxes?_0)
                                (if (null? bodys_0)
-                                 (let ((temp64_0 (reverse$1 val-idss_0)))
-                                   (let ((temp65_0 (reverse$1 val-keyss_0)))
-                                     (let ((temp66_0 (reverse$1 val-rhss_0)))
+                                 (let ((temp64_0 (1/reverse val-idss_0)))
+                                   (let ((temp65_0 (1/reverse val-keyss_0)))
+                                     (let ((temp66_0 (1/reverse val-rhss_0)))
                                        (let ((temp67_0
-                                              (reverse$1 track-stxs_0)))
+                                              (1/reverse track-stxs_0)))
                                          (let ((temp68_0
-                                                (reverse$1 stx-clauses_0)))
+                                                (1/reverse stx-clauses_0)))
                                            (let ((temp69_0
-                                                  (reverse$1 done-bodys_0)))
+                                                  (1/reverse done-bodys_0)))
                                              (let ((temp75_0
-                                                    (reverse$1 trans-idss_0)))
+                                                    (1/reverse trans-idss_0)))
                                                (let ((temp76_0
-                                                      (reverse$1
+                                                      (1/reverse
                                                        trans-stxs_0)))
                                                  (let ((temp75_1 temp75_0)
                                                        (temp69_1 temp69_0)
@@ -81089,7 +81091,7 @@
                                                                                            (for-loop_0
                                                                                             null
                                                                                             flat-s_0))))
-                                                                                     (reverse$1
+                                                                                     (1/reverse
                                                                                       id_0))))))))
                                                                       (let ((rhs92_0
                                                                              (let ((s_3
@@ -81203,7 +81205,7 @@
                                                                      'loc
                                                                      #f)))
                                                               (let ((keys_0
-                                                                     (reverse$1
+                                                                     (1/reverse
                                                                       (letrec*
                                                                        ((for-loop_0
                                                                          (|#%name|
@@ -81336,7 +81338,7 @@
                                                                            (cons
                                                                             ids_0
                                                                             (append
-                                                                             (reverse$1
+                                                                             (1/reverse
                                                                               (letrec*
                                                                                ((for-loop_0
                                                                                  (|#%name|
@@ -81370,7 +81372,7 @@
                                                                              (cons
                                                                               keys_0
                                                                               (append
-                                                                               (reverse$1
+                                                                               (1/reverse
                                                                                 (letrec*
                                                                                  ((for-loop_0
                                                                                    (|#%name|
@@ -81404,7 +81406,7 @@
                                                                                (cons
                                                                                 rhs87_0
                                                                                 (append
-                                                                                 (reverse$1
+                                                                                 (1/reverse
                                                                                   (letrec*
                                                                                    ((for-loop_0
                                                                                      (|#%name|
@@ -81454,7 +81456,7 @@
                                                                              (cons
                                                                               app_4
                                                                               (append
-                                                                               (reverse$1
+                                                                               (1/reverse
                                                                                 (letrec*
                                                                                  ((for-loop_0
                                                                                    (|#%name|
@@ -81595,7 +81597,7 @@
                                                                                              (for-loop_0
                                                                                               null
                                                                                               flat-s_0))))
-                                                                                       (reverse$1
+                                                                                       (1/reverse
                                                                                         id_0))))))))
                                                                         (let ((rhs118_0
                                                                                (let ((s_3
@@ -81709,7 +81711,7 @@
                                                                        'mac
                                                                        #f)))
                                                                 (let ((keys_0
-                                                                       (reverse$1
+                                                                       (1/reverse
                                                                         (letrec*
                                                                          ((for-loop_0
                                                                            (|#%name|
@@ -81937,7 +81939,7 @@
                                                     (if (if (null? val-idss_0)
                                                           (null? trans-idss_0)
                                                           #f)
-                                                      (reverse$1
+                                                      (1/reverse
                                                        (cons
                                                         exp-body_0
                                                         rest-bodys_0))
@@ -82083,7 +82085,7 @@
                               done-bodys30_0)
                              (void)))
                          (let ((exp-bodys_0
-                                (reverse$1
+                                (1/reverse
                                  (letrec*
                                   ((for-loop_0
                                     (|#%name|
@@ -82300,11 +82302,11 @@
                                null
                                exp-body_0)
                               (let ((app_0 (keep-properties-only source35_0)))
-                                (let ((app_1 (reverse$1 accum-idss_0)))
+                                (let ((app_1 (1/reverse accum-idss_0)))
                                   (parsed-letrec-values19.1
                                    app_0
                                    app_1
-                                   (reverse$1
+                                   (1/reverse
                                     (map_2353 list accum-keyss_0 accum-rhss_0))
                                    exp-body_0))))
                             (let ((temp161_0
@@ -82444,14 +82446,14 @@
                                                         (keep-properties-only
                                                          source35_0)))
                                                    (let ((app_2
-                                                          (reverse$1
+                                                          (1/reverse
                                                            (cons
                                                             ids_0
                                                             accum-idss_0))))
                                                      (parsed-letrec-values19.1
                                                       app_1
                                                       app_2
-                                                      (reverse$1
+                                                      (1/reverse
                                                        (let ((app_3
                                                               (list
                                                                (car keyss_0)
@@ -82541,7 +82543,7 @@
                 'local
                 empty-binding-table))))
         (let ((new-idss_0
-               (reverse$1
+               (1/reverse
                 (letrec*
                  ((for-loop_0
                    (|#%name|
@@ -82553,7 +82555,7 @@
                             (let ((fold-var_1
                                    (let ((fold-var_1
                                           (cons
-                                           (reverse$1
+                                           (1/reverse
                                             (letrec*
                                              ((for-loop_1
                                                (|#%name|
@@ -82664,9 +82666,9 @@
                   ctx_0))))))))))
 (define build-clauses
   (lambda (accum-idss_0 accum-rhss_0 accum-track-stxs_0)
-    (let ((app_0 (reverse$1 accum-idss_0)))
-      (let ((app_1 (reverse$1 accum-rhss_0)))
-        (map_2353 build-clause app_0 app_1 (reverse$1 accum-track-stxs_0))))))
+    (let ((app_0 (1/reverse accum-idss_0)))
+      (let ((app_1 (1/reverse accum-rhss_0)))
+        (map_2353 build-clause app_0 app_1 (1/reverse accum-track-stxs_0))))))
 (define build-clause
   (lambda (ids_0 rhs_0 track-stx_0)
     (let ((clause_0 (datum->syntax$1 #f (list ids_0 rhs_0))))
@@ -82717,7 +82719,7 @@
                        'arg
                        #f)))
                 (let ((keys_0
-                       (reverse$1
+                       (1/reverse
                         (letrec*
                          ((for-loop_0
                            (|#%name|
@@ -82780,7 +82782,7 @@
                            (if sc_0 (add-scope formals_0 sc_0) formals_0)))
                       (let ((sc-bodys_0
                              (if sc_0
-                               (reverse$1
+                               (1/reverse
                                 (letrec*
                                  ((for-loop_0
                                    (|#%name|
@@ -82879,7 +82881,7 @@
                                         #f
                                         sc-bodys_0
                                         body-ctx_0))
-                                     (reverse$1
+                                     (1/reverse
                                       (letrec*
                                        ((for-loop_0
                                          (|#%name|
@@ -83051,7 +83053,7 @@
                       s_0
                       s_0)))))))))))
     (void)))
-(define effect_2674
+(define effect_2463
   (begin
     (void
      (add-core-form!*
@@ -83162,8 +83164,8 @@
                                             (values formals_0 body_0))))))
                                      (for-loop_0 null null flat-s_0)))
                                   (lambda (formals_0 body_0)
-                                    (let ((app_0 (reverse$1 formals_0)))
-                                      (values app_0 (reverse$1 body_0)))))))
+                                    (let ((app_0 (1/reverse formals_0)))
+                                      (values app_0 (1/reverse body_0)))))))
                              (lambda (formals68_0 body69_0)
                                (let ((case-lambda67_1 case-lambda67_0))
                                  (values
@@ -83202,7 +83204,7 @@
                   (lambda (ok?_1 case-lambda72_0 clause73_0)
                     (let ((rebuild-s_0 (keep-as-needed.1 #f #f #t ctx_0 s_0)))
                       (let ((clauses_0
-                             (reverse$1
+                             (1/reverse
                               (letrec*
                                ((for-loop_0
                                  (|#%name|
@@ -83470,7 +83472,7 @@
                                                                                               (for-loop_1
                                                                                                null
                                                                                                flat-s_1))))
-                                                                                        (reverse$1
+                                                                                        (1/reverse
                                                                                          id:trans_1))))))))
                                                                          (let ((trans-rhs105_0
                                                                                 (let ((s_8
@@ -83554,10 +83556,10 @@
                                                 flat-s_0)))
                                             (lambda (id:trans_0 trans-rhs_0)
                                               (let ((app_0
-                                                     (reverse$1 id:trans_0)))
+                                                     (1/reverse id:trans_0)))
                                                 (values
                                                  app_0
-                                                 (reverse$1 trans-rhs_0)))))))
+                                                 (1/reverse trans-rhs_0)))))))
                                        (lambda (id:trans99_0 trans-rhs100_0)
                                          (let ((s_6 (cdr s_3)))
                                            (let ((s_7
@@ -83679,7 +83681,7 @@
                                                                                                                 (for-loop_1
                                                                                                                  null
                                                                                                                  flat-s_2))))
-                                                                                                          (reverse$1
+                                                                                                          (1/reverse
                                                                                                            id:val_1))))))))
                                                                                            (let ((val-rhs111_0
                                                                                                   (let ((s_12
@@ -83764,11 +83766,11 @@
                                                               (lambda (id:val_0
                                                                        val-rhs_0)
                                                                 (let ((app_0
-                                                                       (reverse$1
+                                                                       (1/reverse
                                                                         id:val_0)))
                                                                   (values
                                                                    app_0
-                                                                   (reverse$1
+                                                                   (1/reverse
                                                                     val-rhs_0)))))))
                                                          (lambda (id:val107_0
                                                                   val-rhs108_0)
@@ -83984,7 +83986,7 @@
                                                                                                  (for-loop_1
                                                                                                   null
                                                                                                   flat-s_1))))
-                                                                                           (reverse$1
+                                                                                           (1/reverse
                                                                                             id:val_1))))))))
                                                                             (let ((val-rhs125_0
                                                                                    (let ((s_8
@@ -84068,10 +84070,10 @@
                                                    flat-s_0)))
                                                (lambda (id:val_0 val-rhs_0)
                                                  (let ((app_0
-                                                        (reverse$1 id:val_0)))
+                                                        (1/reverse id:val_0)))
                                                    (values
                                                     app_0
-                                                    (reverse$1 val-rhs_0)))))))
+                                                    (1/reverse val-rhs_0)))))))
                                           (lambda (id:val121_0 val-rhs122_0)
                                             (let ((body123_0
                                                    (let ((s_6 (cdr s_3)))
@@ -84156,7 +84158,7 @@
                        (let ((frame-id_0
                               (if syntaxes?2_0 (make-reference-record) #f)))
                          (let ((trans-idss_0
-                                (reverse$1
+                                (1/reverse
                                  (let ((lst_0
                                         (if syntaxes?2_0 id:trans88_0 null)))
                                    (letrec*
@@ -84170,7 +84172,7 @@
                                                (let ((fold-var_1
                                                       (let ((fold-var_1
                                                              (cons
-                                                              (reverse$1
+                                                              (1/reverse
                                                                (letrec*
                                                                 ((for-loop_1
                                                                   (|#%name|
@@ -84210,7 +84212,7 @@
                                     (for-loop_0 null lst_0))))))
                            (let ((trans-rhss_0
                                   (if syntaxes?2_0
-                                    (reverse$1
+                                    (1/reverse
                                      (letrec*
                                       ((for-loop_0
                                         (|#%name|
@@ -84239,7 +84241,7 @@
                                     (if syntaxes?2_0 id:val90_0 id:val114_0)))
                                (let ((val-idss_1
                                       (if sc_0
-                                        (reverse$1
+                                        (1/reverse
                                          (letrec*
                                           ((for-loop_0
                                             (|#%name|
@@ -84253,7 +84255,7 @@
                                                      (let ((fold-var_1
                                                             (let ((fold-var_1
                                                                    (cons
-                                                                    (reverse$1
+                                                                    (1/reverse
                                                                      (letrec*
                                                                       ((for-loop_1
                                                                         (|#%name|
@@ -84299,7 +84301,7 @@
                                           val-rhs115_0)))
                                    (let ((val-rhss_1
                                           (if (if rec?3_0 sc_0 #f)
-                                            (reverse$1
+                                            (1/reverse
                                              (letrec*
                                               ((for-loop_0
                                                 (|#%name|
@@ -84552,7 +84554,7 @@
                                                     'loc
                                                     #f)))
                                              (let ((trans-keyss_0
-                                                    (reverse$1
+                                                    (1/reverse
                                                      (letrec*
                                                       ((for-loop_0
                                                         (|#%name|
@@ -84569,7 +84571,7 @@
                                                                  (let ((fold-var_1
                                                                         (let ((fold-var_1
                                                                                (cons
-                                                                                (reverse$1
+                                                                                (1/reverse
                                                                                  (letrec*
                                                                                   ((for-loop_1
                                                                                     (|#%name|
@@ -84615,7 +84617,7 @@
                                                        null
                                                        trans-idss_0)))))
                                                (let ((val-keyss_0
-                                                      (reverse$1
+                                                      (1/reverse
                                                        (letrec*
                                                         ((for-loop_0
                                                           (|#%name|
@@ -84632,7 +84634,7 @@
                                                                    (let ((fold-var_1
                                                                           (let ((fold-var_1
                                                                                  (cons
-                                                                                  (reverse$1
+                                                                                  (1/reverse
                                                                                    (letrec*
                                                                                     ((for-loop_1
                                                                                       (|#%name|
@@ -84689,7 +84691,7 @@
                                                           body116_0)))
                                                    (let ((bodys_1
                                                           (if sc_0
-                                                            (reverse$1
+                                                            (1/reverse
                                                              (letrec*
                                                               ((for-loop_0
                                                                 (|#%name|
@@ -84758,7 +84760,7 @@
                                                               ctx_0))
                                                            (void))
                                                          (let ((trans-valss_0
-                                                                (reverse$1
+                                                                (1/reverse
                                                                  (letrec*
                                                                   ((for-loop_0
                                                                     (|#%name|
@@ -85134,7 +85136,7 @@
                                                                                   (if (expand-context/inner-to-parsed?
                                                                                        (root-expand-context/outer-inner
                                                                                         ctx_0))
-                                                                                    (reverse$1
+                                                                                    (1/reverse
                                                                                      (letrec*
                                                                                       ((for-loop_0
                                                                                         (|#%name|
@@ -85152,7 +85154,7 @@
                                                                                                  (let ((fold-var_1
                                                                                                         (let ((fold-var_1
                                                                                                                (cons
-                                                                                                                (reverse$1
+                                                                                                                (1/reverse
                                                                                                                  (letrec*
                                                                                                                   ((for-loop_1
                                                                                                                     (|#%name|
@@ -85204,7 +85206,7 @@
                                                                                        (if (expand-context/inner-parsing-expanded?
                                                                                             (root-expand-context/outer-inner
                                                                                              ctx_0))
-                                                                                         (reverse$1
+                                                                                         (1/reverse
                                                                                           (letrec*
                                                                                            ((for-loop_0
                                                                                              (|#%name|
@@ -85289,7 +85291,7 @@
                                                                                       (if (not
                                                                                            split-by-reference?4_0)
                                                                                         (let ((clauses_0
-                                                                                               (reverse$1
+                                                                                               (1/reverse
                                                                                                 (letrec*
                                                                                                  ((for-loop_0
                                                                                                    (|#%name|
@@ -85574,7 +85576,7 @@
                       s_0
                       |#%datum224_0|)))))))))))
     (void)))
-(define effect_2298
+(define effect_3052
   (begin
     (void
      (add-core-form!*
@@ -85653,7 +85655,7 @@
                                          temp243_0
                                          expr-ctx_0))))
                                  (let ((exp-es_0
-                                        (reverse$1
+                                        (1/reverse
                                          (letrec*
                                           ((for-loop_0
                                             (|#%name|
@@ -88537,7 +88539,7 @@
                                                                                                                 (for-loop_1
                                                                                                                  null
                                                                                                                  flat-s_0))))
-                                                                                                          (reverse$1
+                                                                                                          (1/reverse
                                                                                                            id:field_0))))))))
                                                                                            (let ((s_5
                                                                                                   (cdr
@@ -88813,7 +88815,7 @@
                                                                                                      (for-loop_1
                                                                                                       null
                                                                                                       flat-s_0))))
-                                                                                               (reverse$1
+                                                                                               (1/reverse
                                                                                                 id_0))))))))
                                                                                 (let ((mod-path71_1
                                                                                        mod-path71_0))
@@ -89013,7 +89015,7 @@
                                                                                           (for-loop_1
                                                                                            null
                                                                                            flat-s_0))))
-                                                                                    (reverse$1
+                                                                                    (1/reverse
                                                                                      id_0))))))))
                                                                      (let ((all-defined-except78_1
                                                                             all-defined-except78_0))
@@ -89287,7 +89289,7 @@
                                                                                                        (for-loop_1
                                                                                                         null
                                                                                                         flat-s_0))))
-                                                                                                 (reverse$1
+                                                                                                 (1/reverse
                                                                                                   id_0))))))))
                                                                                   (let ((id:prefix92_1
                                                                                          id:prefix92_0))
@@ -89984,8 +89986,8 @@
                           (values track-stxes_0 exp-specs_0))))))
                    (for-loop_0 null null specs_1)))
                 (lambda (track-stxes_0 exp-specs_0)
-                  (let ((app_0 (reverse$1 track-stxes_0)))
-                    (values app_0 (reverse$1 exp-specs_0))))))
+                  (let ((app_0 (1/reverse track-stxes_0)))
+                    (values app_0 (1/reverse exp-specs_0))))))
              (lambda (track-stxess_0 exp-specss_0)
                (let ((app_0 (apply append track-stxess_0)))
                  (values app_0 (apply append exp-specss_0)))))))))
@@ -91125,7 +91127,7 @@
                                (start-performance-region 'expand 'pl-resolve)
                                (void))
                              (begin0
-                               (reverse$1
+                               (1/reverse
                                 (letrec*
                                  ((for-loop_0
                                    (|#%name|
@@ -91281,7 +91283,7 @@
                                         'pl-resolve)
                                        (void))
                                      (begin0
-                                       (reverse$1
+                                       (1/reverse
                                         (letrec*
                                          ((for-loop_0
                                            (|#%name|
@@ -91408,7 +91410,7 @@
                                                    (let ((app_3
                                                           (apply-string-append
                                                            0
-                                                           (reverse$1
+                                                           (1/reverse
                                                             (letrec*
                                                              ((for-loop_0
                                                                (|#%name|
@@ -91450,7 +91452,7 @@
                                                         app_4
                                                         (apply-string-append
                                                          0
-                                                         (reverse$1
+                                                         (1/reverse
                                                           (letrec*
                                                            ((for-loop_0
                                                              (|#%name|
@@ -93015,291 +93017,304 @@
                                                                                                                                         inherited-unsafe-cross-phase-persistent-s_0)))
                                                                                                                                     fully-expanded-bodys-except-post-submodules/not-inherited_0)
                                                                                                                                    fully-expanded-bodys-except-post-submodules/not-inherited_0)))
-                                                                                                                            (let ((unsafe-cross-phase-persistent-kw_0
-                                                                                                                                   (let ((or-part_0
-                                                                                                                                          (hash-ref
-                                                                                                                                           declared-keywords_0
-                                                                                                                                           kw2747
-                                                                                                                                           #f)))
-                                                                                                                                     (if or-part_0
-                                                                                                                                       or-part_0
-                                                                                                                                       (if inherited-unsafe-cross-phase-persistent-s_0
-                                                                                                                                         (cadr
-                                                                                                                                          (syntax-e$1
-                                                                                                                                           inherited-unsafe-cross-phase-persistent-s_0))
-                                                                                                                                         #f)))))
-                                                                                                                              (let ((cross-phase-persistent-kw_0
+                                                                                                                            (begin
+                                                                                                                              (if inherited-unsafe-cross-phase-persistent-s_0
+                                                                                                                                (let ((obs_0
+                                                                                                                                       (expand-context/inner-observer
+                                                                                                                                        (root-expand-context/outer-inner
+                                                                                                                                         ctx_1))))
+                                                                                                                                  (if obs_0
+                                                                                                                                    (call-expand-observe
+                                                                                                                                     obs_0
+                                                                                                                                     'tag
+                                                                                                                                     inherited-unsafe-cross-phase-persistent-s_0)
+                                                                                                                                    (void)))
+                                                                                                                                (void))
+                                                                                                                              (let ((unsafe-cross-phase-persistent-kw_0
                                                                                                                                      (let ((or-part_0
                                                                                                                                             (hash-ref
                                                                                                                                              declared-keywords_0
-                                                                                                                                             kw2208
+                                                                                                                                             kw2747
                                                                                                                                              #f)))
                                                                                                                                        (if or-part_0
                                                                                                                                          or-part_0
-                                                                                                                                         unsafe-cross-phase-persistent-kw_0))))
-                                                                                                                                (let ((is-cross-phase-persistent?_0
-                                                                                                                                       (if cross-phase-persistent-kw_0
-                                                                                                                                         #t
-                                                                                                                                         #f)))
-                                                                                                                                  (begin
-                                                                                                                                    (if is-cross-phase-persistent?_0
-                                                                                                                                      (begin
-                                                                                                                                        (if (let ((r+p_0
-                                                                                                                                                   requires+provides_0))
-                                                                                                                                              (not
-                                                                                                                                               (|requires+provides-required-non-cross-phase-module/#f|
-                                                                                                                                                r+p_0)))
-                                                                                                                                          (void)
-                                                                                                                                          (1/raise-syntax-error
-                                                                                                                                           #f
-                                                                                                                                           "cannot be cross-phase persistent because some required module isn't"
-                                                                                                                                           rebuild-s_0
-                                                                                                                                           cross-phase-persistent-kw_0
-                                                                                                                                           null
-                                                                                                                                           (format
-                                                                                                                                            "~n  required module: ~a"
-                                                                                                                                            (requires+provides-why-not-cross-phase-persistent
-                                                                                                                                             requires+provides_0))))
-                                                                                                                                        (if unsafe-cross-phase-persistent-kw_0
-                                                                                                                                          (begin
-                                                                                                                                            (if log-performance?
-                                                                                                                                              (start-performance-region
-                                                                                                                                               'expand
-                                                                                                                                               'phaseless)
-                                                                                                                                              (void))
-                                                                                                                                            (begin0
-                                                                                                                                              (let ((app_0
-                                                                                                                                                     requires+provides_0))
-                                                                                                                                                (make-module-phaseless!
-                                                                                                                                                 inside-scope_0
-                                                                                                                                                 app_0
-                                                                                                                                                 defined-syms_0
-                                                                                                                                                 rebuild-s_0))
-                                                                                                                                              (if log-performance?
-                                                                                                                                                (end-performance-region)
-                                                                                                                                                (void))))
-                                                                                                                                          (check-cross-phase-persistent-form
-                                                                                                                                           fully-expanded-bodys-except-post-submodules_0
-                                                                                                                                           self_0)))
-                                                                                                                                      (void))
-                                                                                                                                    (let ((realm_0
-                                                                                                                                           (let ((realm-stx_0
-                                                                                                                                                  (hash-ref
-                                                                                                                                                   declared-keywords_0
-                                                                                                                                                   kw1701
-                                                                                                                                                   #f)))
-                                                                                                                                             (if realm-stx_0
-                                                                                                                                               (syntax-e$1
-                                                                                                                                                realm-stx_0)
-                                                                                                                                               (current-compile-realm)))))
-                                                                                                                                      (let ((flatten-requires?_0
-                                                                                                                                             (hash-ref
-                                                                                                                                              declared-keywords_0
-                                                                                                                                              kw2160
-                                                                                                                                              #f)))
+                                                                                                                                         (if inherited-unsafe-cross-phase-persistent-s_0
+                                                                                                                                           (cadr
+                                                                                                                                            (syntax-e$1
+                                                                                                                                             inherited-unsafe-cross-phase-persistent-s_0))
+                                                                                                                                           #f)))))
+                                                                                                                                (let ((cross-phase-persistent-kw_0
+                                                                                                                                       (let ((or-part_0
+                                                                                                                                              (hash-ref
+                                                                                                                                               declared-keywords_0
+                                                                                                                                               kw2208
+                                                                                                                                               #f)))
+                                                                                                                                         (if or-part_0
+                                                                                                                                           or-part_0
+                                                                                                                                           unsafe-cross-phase-persistent-kw_0))))
+                                                                                                                                  (let ((is-cross-phase-persistent?_0
+                                                                                                                                         (if cross-phase-persistent-kw_0
+                                                                                                                                           #t
+                                                                                                                                           #f)))
+                                                                                                                                    (begin
+                                                                                                                                      (if is-cross-phase-persistent?_0
                                                                                                                                         (begin
-                                                                                                                                          (let ((obs_0
-                                                                                                                                                 (expand-context/inner-observer
-                                                                                                                                                  (root-expand-context/outer-inner
-                                                                                                                                                   ctx_1))))
-                                                                                                                                            (if obs_0
-                                                                                                                                              (call-expand-observe
-                                                                                                                                               obs_0
-                                                                                                                                               'next-group)
-                                                                                                                                              (void)))
-                                                                                                                                          (let ((submod-m-ns_0
-                                                                                                                                                 (make-m-ns_0
-                                                                                                                                                  #t
-                                                                                                                                                  m-ns_0)))
-                                                                                                                                            (let ((submod-ctx_0
-                                                                                                                                                   (if (expand-context/outer?
-                                                                                                                                                        ctx_1)
-                                                                                                                                                     (let ((inner378_0
-                                                                                                                                                            (let ((the-struct_0
-                                                                                                                                                                   (root-expand-context/outer-inner
-                                                                                                                                                                    ctx_1)))
-                                                                                                                                                              (if (expand-context/inner?
-                                                                                                                                                                   the-struct_0)
-                                                                                                                                                                (expand-context/inner2.1
-                                                                                                                                                                 (root-expand-context/inner-self-mpi
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (root-expand-context/inner-module-scopes
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (root-expand-context/inner-top-level-bind-scope
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (root-expand-context/inner-all-scopes-stx
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (root-expand-context/inner-defined-syms
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (root-expand-context/inner-counter
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (root-expand-context/inner-lift-key
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-to-parsed?
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-phase
-                                                                                                                                                                  the-struct_0)
+                                                                                                                                          (if (let ((r+p_0
+                                                                                                                                                     requires+provides_0))
+                                                                                                                                                (not
+                                                                                                                                                 (|requires+provides-required-non-cross-phase-module/#f|
+                                                                                                                                                  r+p_0)))
+                                                                                                                                            (void)
+                                                                                                                                            (1/raise-syntax-error
+                                                                                                                                             #f
+                                                                                                                                             "cannot be cross-phase persistent because some required module isn't"
+                                                                                                                                             rebuild-s_0
+                                                                                                                                             cross-phase-persistent-kw_0
+                                                                                                                                             null
+                                                                                                                                             (format
+                                                                                                                                              "~n  required module: ~a"
+                                                                                                                                              (requires+provides-why-not-cross-phase-persistent
+                                                                                                                                               requires+provides_0))))
+                                                                                                                                          (if unsafe-cross-phase-persistent-kw_0
+                                                                                                                                            (begin
+                                                                                                                                              (if log-performance?
+                                                                                                                                                (start-performance-region
+                                                                                                                                                 'expand
+                                                                                                                                                 'phaseless)
+                                                                                                                                                (void))
+                                                                                                                                              (begin0
+                                                                                                                                                (let ((app_0
+                                                                                                                                                       requires+provides_0))
+                                                                                                                                                  (make-module-phaseless!
+                                                                                                                                                   inside-scope_0
+                                                                                                                                                   app_0
+                                                                                                                                                   defined-syms_0
+                                                                                                                                                   rebuild-s_0))
+                                                                                                                                                (if log-performance?
+                                                                                                                                                  (end-performance-region)
+                                                                                                                                                  (void))))
+                                                                                                                                            (check-cross-phase-persistent-form
+                                                                                                                                             fully-expanded-bodys-except-post-submodules_0
+                                                                                                                                             self_0)))
+                                                                                                                                        (void))
+                                                                                                                                      (let ((realm_0
+                                                                                                                                             (let ((realm-stx_0
+                                                                                                                                                    (hash-ref
+                                                                                                                                                     declared-keywords_0
+                                                                                                                                                     kw1701
+                                                                                                                                                     #f)))
+                                                                                                                                               (if realm-stx_0
+                                                                                                                                                 (syntax-e$1
+                                                                                                                                                  realm-stx_0)
+                                                                                                                                                 (current-compile-realm)))))
+                                                                                                                                        (let ((flatten-requires?_0
+                                                                                                                                               (hash-ref
+                                                                                                                                                declared-keywords_0
+                                                                                                                                                kw2160
+                                                                                                                                                #f)))
+                                                                                                                                          (begin
+                                                                                                                                            (let ((obs_0
+                                                                                                                                                   (expand-context/inner-observer
+                                                                                                                                                    (root-expand-context/outer-inner
+                                                                                                                                                     ctx_1))))
+                                                                                                                                              (if obs_0
+                                                                                                                                                (call-expand-observe
+                                                                                                                                                 obs_0
+                                                                                                                                                 'next-group)
+                                                                                                                                                (void)))
+                                                                                                                                            (let ((submod-m-ns_0
+                                                                                                                                                   (make-m-ns_0
+                                                                                                                                                    #t
+                                                                                                                                                    m-ns_0)))
+                                                                                                                                              (let ((submod-ctx_0
+                                                                                                                                                     (if (expand-context/outer?
+                                                                                                                                                          ctx_1)
+                                                                                                                                                       (let ((inner378_0
+                                                                                                                                                              (let ((the-struct_0
+                                                                                                                                                                     (root-expand-context/outer-inner
+                                                                                                                                                                      ctx_1)))
+                                                                                                                                                                (if (expand-context/inner?
+                                                                                                                                                                     the-struct_0)
+                                                                                                                                                                  (expand-context/inner2.1
+                                                                                                                                                                   (root-expand-context/inner-self-mpi
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (root-expand-context/inner-module-scopes
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (root-expand-context/inner-top-level-bind-scope
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (root-expand-context/inner-all-scopes-stx
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (root-expand-context/inner-defined-syms
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (root-expand-context/inner-counter
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (root-expand-context/inner-lift-key
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-to-parsed?
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-phase
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   submod-m-ns_0
+                                                                                                                                                                   (expand-context/inner-just-once?
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-module-begin-k
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-allow-unbound?
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-in-local-expand?
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (|expand-context/inner-keep-#%expression?|
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-stops
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-declared-submodule-names
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-lifts
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-lift-envs
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-module-lifts
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-require-lifts
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-to-module-lifts
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-requires+provides
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-observer
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-for-serializable?
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-to-correlated-linklet?
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-normalize-locals?
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-parsing-expanded?
+                                                                                                                                                                    the-struct_0)
+                                                                                                                                                                   (expand-context/inner-skip-visit-available?
+                                                                                                                                                                    the-struct_0))
+                                                                                                                                                                  (raise-argument-error
+                                                                                                                                                                   'struct-copy
+                                                                                                                                                                   "expand-context/inner?"
+                                                                                                                                                                   the-struct_0)))))
+                                                                                                                                                         (expand-context/outer1.1
+                                                                                                                                                          inner378_0
+                                                                                                                                                          #f
+                                                                                                                                                          (root-expand-context/outer-use-site-scopes
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          #f
+                                                                                                                                                          (expand-context/outer-context
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-env
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-scopes
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-def-ctx-scopes
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-binding-layer
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-reference-records
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-only-immediate?
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-need-eventually-defined
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-current-introduction-scopes
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-current-use-scopes
+                                                                                                                                                           ctx_1)
+                                                                                                                                                          (expand-context/outer-name
+                                                                                                                                                           ctx_1)))
+                                                                                                                                                       (raise-argument-error
+                                                                                                                                                        'struct-copy
+                                                                                                                                                        "expand-context/outer?"
+                                                                                                                                                        ctx_1))))
+                                                                                                                                                (let ((declare-enclosing-module_0
+                                                                                                                                                       (promise1.1
+                                                                                                                                                        (lambda ()
+                                                                                                                                                          (let ((requires+provides383_0
+                                                                                                                                                                 requires+provides_0))
+                                                                                                                                                            (let ((compiled-module-box393_0
+                                                                                                                                                                   compiled-module-box_0))
+                                                                                                                                                              (let ((requires+provides383_1
+                                                                                                                                                                     requires+provides383_0))
+                                                                                                                                                                (declare-module-for-expansion.1
+                                                                                                                                                                 submod-ctx_0
+                                                                                                                                                                 enclosing-self17_0
+                                                                                                                                                                 compiled-module-box393_0
+                                                                                                                                                                 flatten-requires?_0
+                                                                                                                                                                 id:module-name221_0
+                                                                                                                                                                 modules-being-compiled_0
                                                                                                                                                                  submod-m-ns_0
-                                                                                                                                                                 (expand-context/inner-just-once?
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-module-begin-k
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-allow-unbound?
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-in-local-expand?
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (|expand-context/inner-keep-#%expression?|
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-stops
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-declared-submodule-names
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-lifts
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-lift-envs
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-module-lifts
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-require-lifts
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-to-module-lifts
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-requires+provides
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-observer
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-for-serializable?
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-to-correlated-linklet?
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-normalize-locals?
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-parsing-expanded?
-                                                                                                                                                                  the-struct_0)
-                                                                                                                                                                 (expand-context/inner-skip-visit-available?
-                                                                                                                                                                  the-struct_0))
-                                                                                                                                                                (raise-argument-error
-                                                                                                                                                                 'struct-copy
-                                                                                                                                                                 "expand-context/inner?"
-                                                                                                                                                                 the-struct_0)))))
-                                                                                                                                                       (expand-context/outer1.1
-                                                                                                                                                        inner378_0
-                                                                                                                                                        #f
-                                                                                                                                                        (root-expand-context/outer-use-site-scopes
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        #f
-                                                                                                                                                        (expand-context/outer-context
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-env
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-scopes
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-def-ctx-scopes
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-binding-layer
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-reference-records
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-only-immediate?
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-need-eventually-defined
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-current-introduction-scopes
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-current-use-scopes
-                                                                                                                                                         ctx_1)
-                                                                                                                                                        (expand-context/outer-name
-                                                                                                                                                         ctx_1)))
-                                                                                                                                                     (raise-argument-error
-                                                                                                                                                      'struct-copy
-                                                                                                                                                      "expand-context/outer?"
-                                                                                                                                                      ctx_1))))
-                                                                                                                                              (let ((declare-enclosing-module_0
-                                                                                                                                                     (promise1.1
-                                                                                                                                                      (lambda ()
-                                                                                                                                                        (let ((requires+provides383_0
-                                                                                                                                                               requires+provides_0))
-                                                                                                                                                          (let ((compiled-module-box393_0
-                                                                                                                                                                 compiled-module-box_0))
-                                                                                                                                                            (let ((requires+provides383_1
-                                                                                                                                                                   requires+provides383_0))
-                                                                                                                                                              (declare-module-for-expansion.1
-                                                                                                                                                               submod-ctx_0
-                                                                                                                                                               enclosing-self17_0
-                                                                                                                                                               compiled-module-box393_0
-                                                                                                                                                               flatten-requires?_0
-                                                                                                                                                               id:module-name221_0
-                                                                                                                                                               modules-being-compiled_0
-                                                                                                                                                               submod-m-ns_0
-                                                                                                                                                               portal-syntaxes_0
-                                                                                                                                                               realm_0
-                                                                                                                                                               rebuild-s_0
-                                                                                                                                                               requires+provides383_1
-                                                                                                                                                               root-ctx_0
-                                                                                                                                                               self_0
-                                                                                                                                                               fully-expanded-bodys-except-post-submodules_0)))))
-                                                                                                                                                      #f)))
-                                                                                                                                                (let ((fully-expanded-bodys_0
-                                                                                                                                                       (if (stop-at-module*?
-                                                                                                                                                            submod-ctx_0)
-                                                                                                                                                         fully-expanded-bodys-except-post-submodules_0
-                                                                                                                                                         (let ((requires+provides398_0
-                                                                                                                                                                requires+provides_0))
-                                                                                                                                                           (let ((temp399_0
-                                                                                                                                                                  (if unsafe-cross-phase-persistent-kw_0
-                                                                                                                                                                    'unsafe
-                                                                                                                                                                    is-cross-phase-persistent?_0)))
-                                                                                                                                                             (let ((compiled-submodules403_0
-                                                                                                                                                                    compiled-submodules_0))
-                                                                                                                                                               (let ((temp399_1
-                                                                                                                                                                      temp399_0)
-                                                                                                                                                                     (requires+provides398_1
-                                                                                                                                                                      requires+provides398_0))
-                                                                                                                                                                 (expand-post-submodules.1
-                                                                                                                                                                  initial-require-s_0
-                                                                                                                                                                  compiled-submodules403_0
-                                                                                                                                                                  submod-ctx_0
-                                                                                                                                                                  declare-enclosing-module_0
-                                                                                                                                                                  declared-submodule-names_0
-                                                                                                                                                                  temp399_1
-                                                                                                                                                                  modules-being-compiled_0
-                                                                                                                                                                  mpis-to-reset_0
-                                                                                                                                                                  0
-                                                                                                                                                                  requires+provides398_1
-                                                                                                                                                                  self_0
-                                                                                                                                                                  fully-expanded-bodys-except-post-submodules_0))))))))
-                                                                                                                                                  (if (expand-context/inner-to-parsed?
-                                                                                                                                                       (root-expand-context/outer-inner
-                                                                                                                                                        submod-ctx_0))
-                                                                                                                                                    (|parsed-#%module-begin25.1|
-                                                                                                                                                     rebuild-mb-s_0
-                                                                                                                                                     (parsed-only
-                                                                                                                                                      fully-expanded-bodys_0)
-                                                                                                                                                     realm_0
-                                                                                                                                                     flatten-requires?_0)
-                                                                                                                                                    (let ((mb-result-s_0
-                                                                                                                                                           (let ((temp407_0
-                                                                                                                                                                  (list*
-                                                                                                                                                                   |#%module-begin291_0|
-                                                                                                                                                                   (syntax-only
-                                                                                                                                                                    fully-expanded-bodys_0))))
-                                                                                                                                                             (rebuild.1
-                                                                                                                                                              #t
-                                                                                                                                                              rebuild-mb-s_0
-                                                                                                                                                              temp407_0))))
-                                                                                                                                                      (if (not
-                                                                                                                                                           (expand-context/inner-in-local-expand?
-                                                                                                                                                            (root-expand-context/outer-inner
-                                                                                                                                                             submod-ctx_0)))
-                                                                                                                                                        (expanded+parsed1.1
-                                                                                                                                                         mb-result-s_0
-                                                                                                                                                         (|parsed-#%module-begin25.1|
-                                                                                                                                                          rebuild-mb-s_0
-                                                                                                                                                          (parsed-only
-                                                                                                                                                           fully-expanded-bodys_0)
-                                                                                                                                                          realm_0
-                                                                                                                                                          flatten-requires?_0))
-                                                                                                                                                        mb-result-s_0)))))))))))))))))))))))))))))))))))))))
+                                                                                                                                                                 portal-syntaxes_0
+                                                                                                                                                                 realm_0
+                                                                                                                                                                 rebuild-s_0
+                                                                                                                                                                 requires+provides383_1
+                                                                                                                                                                 root-ctx_0
+                                                                                                                                                                 self_0
+                                                                                                                                                                 fully-expanded-bodys-except-post-submodules_0)))))
+                                                                                                                                                        #f)))
+                                                                                                                                                  (let ((fully-expanded-bodys_0
+                                                                                                                                                         (if (stop-at-module*?
+                                                                                                                                                              submod-ctx_0)
+                                                                                                                                                           fully-expanded-bodys-except-post-submodules_0
+                                                                                                                                                           (let ((requires+provides398_0
+                                                                                                                                                                  requires+provides_0))
+                                                                                                                                                             (let ((temp399_0
+                                                                                                                                                                    (if unsafe-cross-phase-persistent-kw_0
+                                                                                                                                                                      'unsafe
+                                                                                                                                                                      is-cross-phase-persistent?_0)))
+                                                                                                                                                               (let ((compiled-submodules403_0
+                                                                                                                                                                      compiled-submodules_0))
+                                                                                                                                                                 (let ((temp399_1
+                                                                                                                                                                        temp399_0)
+                                                                                                                                                                       (requires+provides398_1
+                                                                                                                                                                        requires+provides398_0))
+                                                                                                                                                                   (expand-post-submodules.1
+                                                                                                                                                                    initial-require-s_0
+                                                                                                                                                                    compiled-submodules403_0
+                                                                                                                                                                    submod-ctx_0
+                                                                                                                                                                    declare-enclosing-module_0
+                                                                                                                                                                    declared-submodule-names_0
+                                                                                                                                                                    temp399_1
+                                                                                                                                                                    modules-being-compiled_0
+                                                                                                                                                                    mpis-to-reset_0
+                                                                                                                                                                    0
+                                                                                                                                                                    requires+provides398_1
+                                                                                                                                                                    self_0
+                                                                                                                                                                    fully-expanded-bodys-except-post-submodules_0))))))))
+                                                                                                                                                    (if (expand-context/inner-to-parsed?
+                                                                                                                                                         (root-expand-context/outer-inner
+                                                                                                                                                          submod-ctx_0))
+                                                                                                                                                      (|parsed-#%module-begin25.1|
+                                                                                                                                                       rebuild-mb-s_0
+                                                                                                                                                       (parsed-only
+                                                                                                                                                        fully-expanded-bodys_0)
+                                                                                                                                                       realm_0
+                                                                                                                                                       flatten-requires?_0)
+                                                                                                                                                      (let ((mb-result-s_0
+                                                                                                                                                             (let ((temp407_0
+                                                                                                                                                                    (list*
+                                                                                                                                                                     |#%module-begin291_0|
+                                                                                                                                                                     (syntax-only
+                                                                                                                                                                      fully-expanded-bodys_0))))
+                                                                                                                                                               (rebuild.1
+                                                                                                                                                                #t
+                                                                                                                                                                rebuild-mb-s_0
+                                                                                                                                                                temp407_0))))
+                                                                                                                                                        (if (not
+                                                                                                                                                             (expand-context/inner-in-local-expand?
+                                                                                                                                                              (root-expand-context/outer-inner
+                                                                                                                                                               submod-ctx_0)))
+                                                                                                                                                          (expanded+parsed1.1
+                                                                                                                                                           mb-result-s_0
+                                                                                                                                                           (|parsed-#%module-begin25.1|
+                                                                                                                                                            rebuild-mb-s_0
+                                                                                                                                                            (parsed-only
+                                                                                                                                                             fully-expanded-bodys_0)
+                                                                                                                                                            realm_0
+                                                                                                                                                            flatten-requires?_0))
+                                                                                                                                                          mb-result-s_0))))))))))))))))))))))))))))))))))))))))
                                                                               (let ((mb-ctx_0
                                                                                      (if (expand-context/outer?
                                                                                           ctx_0)
@@ -94336,7 +94351,7 @@
                                                                            obs_0
                                                                            'exit-case
                                                                            (let ((s-nested-bodys_0
-                                                                                  (reverse$1
+                                                                                  (1/reverse
                                                                                    (letrec*
                                                                                     ((for-loop_0
                                                                                       (|#%name|
@@ -94488,7 +94503,7 @@
                                                                                                    (for-loop_0
                                                                                                     null
                                                                                                     flat-s_0))))
-                                                                                             (reverse$1
+                                                                                             (1/reverse
                                                                                               id_0))))))))
                                                                               (let ((rhs492_0
                                                                                      (let ((s_3
@@ -94760,7 +94775,7 @@
                                                                                                      (for-loop_0
                                                                                                       null
                                                                                                       flat-s_0))))
-                                                                                               (reverse$1
+                                                                                               (1/reverse
                                                                                                 id_0))))))))
                                                                                 (let ((rhs520_0
                                                                                        (let ((s_3
@@ -95588,7 +95603,7 @@
            requires+provides_0)
     (lambda (ids_0 rhs_0 phase_0)
       (let ((scoped-ids_0
-             (reverse$1
+             (1/reverse
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -95640,7 +95655,7 @@
   (lambda (bodys_0 ctx_0)
     (let ((pe_0 (root-expand-context/outer-post-expansion ctx_0)))
       (if pe_0
-        (reverse$1
+        (1/reverse
          (letrec*
           ((for-loop_0
             (|#%name|
@@ -96085,7 +96100,7 @@
                (lambda (phase_0 l_0)
                  (begin
                    (begin
-                     (let ((lst_0 (reverse$1 l_0)))
+                     (let ((lst_0 (1/reverse l_0)))
                        (letrec*
                         ((for-loop_1
                           (|#%name|
@@ -97382,7 +97397,7 @@
             phase203_0
             self204_0
             ctx205_0)
-     (reverse$1
+     (1/reverse
       (letrec*
        ((for-loop_0
          (|#%name|
@@ -97503,7 +97518,7 @@
       (datum->syntax$1 #f app_0 (semi-parsed-define-values-s defn_0)))))
 (define lifted-defns-extract-syntax
   (lambda (lifted-defns_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -97566,7 +97581,7 @@
                     (namespace-set-transformer! m-ns_0 phase_0 sym_0 t_0)
                     (add-portal-stx! portal-syntaxes_0 t_0 sym_0 phase_0)
                     sym_0))))))))))
-(define effect_2794
+(define effect_2894
   (begin
     (void
      (add-core-form!*
@@ -97657,7 +97672,7 @@
                                                         (for-loop_0
                                                          null
                                                          flat-s_0))))
-                                                  (reverse$1 id_0))))))))
+                                                  (1/reverse id_0))))))))
                                    (let ((rhs8_0
                                           (let ((s_4 (cdr s_3)))
                                             (let ((s_5
@@ -97716,7 +97731,7 @@
                                (list define-values1_0 ids_0 exp-rhs_0)))
                           (rebuild.1 #t s_0 temp14_0))))))))))))))
     (void)))
-(define effect_2295
+(define effect_2271
   (begin
     (void
      (add-core-form!*
@@ -97804,7 +97819,7 @@
                                                         (for-loop_0
                                                          null
                                                          flat-s_0))))
-                                                  (reverse$1 id_0))))))))
+                                                  (1/reverse id_0))))))))
                                    (let ((rhs22_0
                                           (let ((s_4 (cdr s_3)))
                                             (let ((s_5
@@ -97883,7 +97898,7 @@
                                  (list define-syntaxes15_0 ids_0 exp-rhs_0)))
                             (rebuild.1 #t s_0 temp28_0)))))))))))))))
     (void)))
-(define effect_2791
+(define effect_2858
   (begin
     (void
      (add-core-form!*
@@ -98067,7 +98082,7 @@
                                                    (lambda (forms_1 accum_0)
                                                      (if (null? forms_1)
                                                        (let ((forms_2
-                                                              (reverse$1
+                                                              (1/reverse
                                                                accum_0)))
                                                          (begin
                                                            (let ((obs_0
@@ -98138,9 +98153,9 @@
                                                           #f
                                                           temp44_0))))
                                                   (let ((exprs_0
-                                                         (reverse$1
+                                                         (1/reverse
                                                           (cdr
-                                                           (reverse$1
+                                                           (1/reverse
                                                             (cdr
                                                              (syntax-e$1
                                                               beg_0)))))))
@@ -98157,7 +98172,7 @@
                                      all-exp-forms_0)))
                                (rebuild.1 #t s_0 temp46_0))))))))))))))))
     (void)))
-(define effect_1771
+(define effect_2308
   (begin
     (void
      (add-core-form!*
@@ -98214,7 +98229,7 @@
                      (let ((generated-syms_0 (box null)))
                        (begin
                          (let ((temp51_0
-                                (reverse$1
+                                (1/reverse
                                  (letrec*
                                   ((for-loop_0
                                     (|#%name|
@@ -98277,7 +98292,7 @@
                               (root-expand-context/outer-inner ctx_0))
                            (parsed-require24.1
                             s_0
-                            (reverse$1 (unbox generated-syms_0)))
+                            (1/reverse (unbox generated-syms_0)))
                            s_0)))))))))))))
     (void)))
 (define effect_3211
