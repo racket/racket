@@ -220,6 +220,16 @@
      (when (and scheme (not (regexp-match? #rx"^[a-zA-Z][a-zA-Z0-9+.-]*$"
                                            scheme)))
        (url-error "invalid URL string; bad scheme\n  scheme: ~e\n  in: ~e" scheme str))
+     ;; A backslash does not appear in RFC 3986's authority grammar, and a
+     ;; parser that follows the WHATWG URL Standard ends the authority at the
+     ;; first backslash, so keeping one in the user or host part would mean
+     ;; reporting a different host than such a parser reads:
+     (when (or (and user (string-contains? user "\\"))
+               (and host (string-contains? host "\\")))
+       (url-error (string-append "invalid URL string;\n"
+                                 " backslash in the user or host part of the authority\n"
+                                 "  in: ~e")
+                  str))
      ;; Windows => "file://xxx:/...." specifies a "xxx:/..." path
      (let ([win-file? (and (or (equal? "" port) (not port))
                            (equal? "file" (and scheme (string-downcase scheme)))
