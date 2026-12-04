@@ -137,6 +137,7 @@
         (prim-module-begin  . 1)
         (prim-define-syntaxes . 1)
         (prim-define-values . 1)
+        (prim-foreign-inline . 1)
         (prim-if            . 1)
         (prim-with-continuation-mark . 1)
         (prim-begin         . 1)
