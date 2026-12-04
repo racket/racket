@@ -119,7 +119,7 @@
           (raise-argument-error name_0 "(or/c struct-type? #f)" what_0))
         (void))
       what_0)))
-(define reverse$1
+(define 1/reverse
   (|#%name|
    reverse
    (lambda (l_0)
@@ -6773,7 +6773,7 @@
                                           (for-loop_0 argss_1 rest_0)))))
                                   argss_0)))))
                            (for-loop_0 null d_0))))
-                     (reverse$1 argss_0)))))
+                     (1/reverse argss_0)))))
             (letrec*
              ((for-loop_0
                (|#%name|
@@ -7379,10 +7379,10 @@
                                                        rhss_0))))))
                                                (for-loop_0 null null a_0)))
                                             (lambda (idss_0 rhss_0)
-                                              (let ((app_0 (reverse$1 idss_0)))
+                                              (let ((app_0 (1/reverse idss_0)))
                                                 (values
                                                  app_0
-                                                 (reverse$1 rhss_0))))))
+                                                 (1/reverse rhss_0))))))
                                          (lambda (idss_0 rhss_0)
                                            (let ((body_0
                                                   (let ((d_1 (cdr p_0)))
@@ -7674,7 +7674,7 @@
                                                                       rest_0)))))
                                                              rhss_0)))))
                                                       (for-loop_0 null a_0))))
-                                                (reverse$1 rhss_0)))))
+                                                (1/reverse rhss_0)))))
                                        (let ((body_0
                                               (let ((d_1 (cdr p_0)))
                                                 (let ((a_0 (car (unwrap d_1))))
@@ -7989,10 +7989,10 @@
                                                    (for-loop_0 null null a_0)))
                                                 (lambda (idss_0 rhss_0)
                                                   (let ((app_0
-                                                         (reverse$1 idss_0)))
+                                                         (1/reverse idss_0)))
                                                     (values
                                                      app_0
-                                                     (reverse$1 rhss_0))))))
+                                                     (1/reverse rhss_0))))))
                                              (lambda (idss_0 rhss_0)
                                                (let ((body_0
                                                       (let ((d_1 (cdr p_0)))
@@ -8332,10 +8332,10 @@
                                                       a_0)))
                                                   (lambda (ids_0 rhss_0)
                                                     (let ((app_0
-                                                           (reverse$1 ids_0)))
+                                                           (1/reverse ids_0)))
                                                       (values
                                                        app_0
-                                                       (reverse$1 rhss_0))))))
+                                                       (1/reverse rhss_0))))))
                                                (lambda (ids_0 rhss_0)
                                                  (let ((body_0
                                                         (let ((d_1 (cdr p_0)))
@@ -10457,11 +10457,11 @@
                                                                                                      (lambda (props_0
                                                                                                               vals_0)
                                                                                                        (let ((app_0
-                                                                                                              (reverse$1
+                                                                                                              (1/reverse
                                                                                                                props_0)))
                                                                                                          (values
                                                                                                           app_0
-                                                                                                          (reverse$1
+                                                                                                          (1/reverse
                                                                                                            vals_0))))))
                                                                                                   (lambda (props_0
                                                                                                            vals_0)
@@ -11379,7 +11379,7 @@
                                                            #f
                                                            #f
                                                            #f
-                                                           (reverse$1
+                                                           (1/reverse
                                                             (letrec*
                                                              ((for-loop_0
                                                                (|#%name|
@@ -11521,10 +11521,10 @@
                         (values props_0 vals_0))))))
                  (for-loop_0 null null d_0)))
               (lambda (props_0 vals_0)
-                (let ((app_0 (reverse$1 props_0)))
-                  (values app_0 (reverse$1 vals_0))))))
+                (let ((app_0 (1/reverse props_0)))
+                  (values app_0 (1/reverse vals_0))))))
            (lambda (props_0 vals_0)
-             (reverse$1
+             (1/reverse
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -11970,7 +11970,7 @@
                (hash-ref prim-knowns_0 prim-sym_0 #f)
                orig-k_0)))
         (let ((vals_0
-               (reverse$1
+               (1/reverse
                 (letrec*
                  ((for-loop_0
                    (|#%name|
@@ -12155,7 +12155,7 @@
                            (known-literal #t)
                            k_0)))))))))
          (let ((arg-ks_0
-                (reverse$1
+                (1/reverse
                  (letrec*
                   ((for-loop_0
                     (|#%name|
@@ -13161,7 +13161,7 @@
                    (|#%name|
                     optimize*-body
                     (lambda (body_0)
-                      (reverse$1
+                      (1/reverse
                        (letrec*
                         ((for-loop_0
                           (|#%name|
@@ -13190,7 +13190,7 @@
                      (|#%name|
                       optimize*-body/unsafe
                       (lambda (body_0)
-                        (reverse$1
+                        (1/reverse
                          (letrec*
                           ((for-loop_0
                             (|#%name|
@@ -13417,10 +13417,10 @@
                                                       a_0)))
                                                   (lambda (idss_0 rhss_0)
                                                     (let ((app_0
-                                                           (reverse$1 idss_0)))
+                                                           (1/reverse idss_0)))
                                                       (values
                                                        app_0
-                                                       (reverse$1 rhss_0))))))
+                                                       (1/reverse rhss_0))))))
                                                (lambda (idss_0 rhss_0)
                                                  (let ((body_0
                                                         (let ((d_1 (cdr p_1)))
@@ -13532,7 +13532,7 @@
                                                     rhss_0))))
                                              (if (eq? new-env_0 env_0)
                                                (let ((app_0
-                                                      (reverse$1
+                                                      (1/reverse
                                                        (letrec*
                                                         ((for-loop_0
                                                           (|#%name|
@@ -13583,7 +13583,7 @@
                                                (do-optimize_0
                                                 (list*
                                                  let-id_1
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (letrec*
                                                    ((for-loop_0
                                                      (|#%name|
@@ -13796,14 +13796,14 @@
                                                  bodys_0))))))
                                          (for-loop_0 null null d_0)))
                                       (lambda (formalss_0 bodys_0)
-                                        (let ((app_0 (reverse$1 formalss_0)))
+                                        (let ((app_0 (1/reverse formalss_0)))
                                           (values
                                            app_0
-                                           (reverse$1 bodys_0))))))
+                                           (1/reverse bodys_0))))))
                                    (lambda (formalss_0 bodys_0)
                                      (list*
                                       'case-lambda
-                                      (reverse$1
+                                      (1/reverse
                                        (letrec*
                                         ((for-loop_0
                                           (|#%name|
@@ -14632,8 +14632,8 @@
                           (values argss_0 bodyss_0))))))
                    (for-loop_0 null null d_0)))
                 (lambda (argss_0 bodyss_0)
-                  (let ((app_0 (reverse$1 argss_0)))
-                    (values app_0 (reverse$1 bodyss_0))))))
+                  (let ((app_0 (1/reverse argss_0)))
+                    (values app_0 (1/reverse bodyss_0))))))
              (lambda (argss_0 bodyss_0)
                (letrec*
                 ((for-loop_0
@@ -14818,12 +14818,12 @@
                                  (values argss_0 bodyss_0))))))
                           (for-loop_0 null null d_0)))
                        (lambda (argss_0 bodyss_0)
-                         (let ((app_0 (reverse$1 argss_0)))
-                           (values app_0 (reverse$1 bodyss_0))))))
+                         (let ((app_0 (1/reverse argss_0)))
+                           (values app_0 (1/reverse bodyss_0))))))
                     (lambda (argss_0 bodyss_0)
                       (list*
                        'case-lambda
-                       (reverse$1
+                       (1/reverse
                         (letrec*
                          ((for-loop_0
                            (|#%name|
@@ -14996,7 +14996,7 @@
        env_0))))
 (define clone-body
   (lambda (l_0 env_0 mutated_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -15135,8 +15135,8 @@
                                     (values idss_0 rhss_0))))))
                              (for-loop_0 null null a_0)))
                           (lambda (idss_0 rhss_0)
-                            (let ((app_0 (reverse$1 idss_0)))
-                              (values app_0 (reverse$1 rhss_0))))))
+                            (let ((app_0 (1/reverse idss_0)))
+                              (values app_0 (1/reverse rhss_0))))))
                        (lambda (idss_0 rhss_0)
                          (let ((bodys_0
                                 (let ((d_1 (cdr p_1))) (unwrap-list d_1))))
@@ -15178,8 +15178,8 @@
                        (for-loop_0 null env_0 idss_0)))
                     (lambda (rev-new-idss_0 new-env_0)
                       (let ((app_0
-                             (reverse$1
-                              (let ((lst_0 (reverse$1 rev-new-idss_0)))
+                             (1/reverse
+                              (let ((lst_0 (1/reverse rev-new-idss_0)))
                                 (letrec*
                                  ((for-loop_0
                                    (|#%name|
@@ -15310,12 +15310,12 @@
                            (values argss_0 bodyss_0))))))
                     (for-loop_0 null null d_0)))
                  (lambda (argss_0 bodyss_0)
-                   (let ((app_0 (reverse$1 argss_0)))
-                     (values app_0 (reverse$1 bodyss_0))))))
+                   (let ((app_0 (1/reverse argss_0)))
+                     (values app_0 (1/reverse bodyss_0))))))
               (lambda (argss_0 bodyss_0)
                 (list*
                  'case-lambda
-                 (reverse$1
+                 (1/reverse
                   (letrec*
                    ((for-loop_0
                      (|#%name|
@@ -15864,8 +15864,8 @@
                             (values argss_0 bodyss_0))))))
                      (for-loop_0 null null d_0)))
                   (lambda (argss_0 bodyss_0)
-                    (let ((app_0 (reverse$1 argss_0)))
-                      (values app_0 (reverse$1 bodyss_0))))))
+                    (let ((app_0 (1/reverse argss_0)))
+                      (values app_0 (1/reverse bodyss_0))))))
                (lambda (argss_0 bodyss_0)
                  (letrec*
                   ((for-loop_0
@@ -16457,8 +16457,8 @@
                                     (values idss_0 rhss_0))))))
                              (for-loop_0 null null a_0)))
                           (lambda (idss_0 rhss_0)
-                            (let ((app_0 (reverse$1 idss_0)))
-                              (values app_0 (reverse$1 rhss_0))))))
+                            (let ((app_0 (1/reverse idss_0)))
+                              (values app_0 (1/reverse rhss_0))))))
                        (lambda (idss_0 rhss_0)
                          (let ((bodys_0
                                 (let ((d_1 (cdr p_1))) (unwrap-list d_1))))
@@ -16678,7 +16678,7 @@
                                           (for-loop_0 bodys_1 rest_0)))))
                                   bodys_0)))))
                            (for-loop_0 null d_0))))
-                     (reverse$1 bodys_0)))))
+                     (1/reverse bodys_0)))))
             (letrec*
              ((for-loop_0
                (|#%name|
@@ -17394,12 +17394,12 @@
                            (values argss_0 bodys_0))))))
                     (for-loop_0 null null d_0)))
                  (lambda (argss_0 bodys_0)
-                   (let ((app_0 (reverse$1 argss_0)))
-                     (values app_0 (reverse$1 bodys_0))))))
+                   (let ((app_0 (1/reverse argss_0)))
+                     (values app_0 (1/reverse bodys_0))))))
               (lambda (argss_0 bodys_0)
                 (list*
                  'case-lambda
-                 (reverse$1
+                 (1/reverse
                   (letrec*
                    ((for-loop_0
                      (|#%name|
@@ -22645,7 +22645,7 @@
                                                             app_7
                                                             (if (struct-type-info-base-rtd
                                                                  sti_0)
-                                                              (reverse$1
+                                                              (1/reverse
                                                                (let ((lst_0
                                                                       (if (struct-type-info-is-meta?
                                                                            sti_0)
@@ -22935,7 +22935,7 @@
                                                         null)))
                                                  (qq-append
                                                   app_5
-                                                  (reverse$1
+                                                  (1/reverse
                                                    (letrec*
                                                     ((for-loop_0
                                                       (|#%name|
@@ -26115,7 +26115,7 @@
   (|#%name|
    schemify-body
    (lambda (schemify_0 knowns_0 l_0)
-     (reverse$1
+     (1/reverse
       (letrec*
        ((for-loop_0
          (|#%name|
@@ -26280,7 +26280,7 @@
   (lambda (idss_0 rhss_0 bodys_0)
     (list*
      'letrec-values
-     (reverse$1
+     (1/reverse
       (let ((lst_0 (car idss_0)))
         (let ((lst_1 (wrap-cdr (car rhss_0))))
           (let ((lst_2 lst_0))
@@ -26432,15 +26432,15 @@
                                  (values ids_1 rhss_0))))))
                           (for-loop_0 null null a_0)))
                        (lambda (ids_1 rhss_0)
-                         (let ((app_0 (reverse$1 ids_1)))
-                           (values app_0 (reverse$1 rhss_0))))))
+                         (let ((app_0 (1/reverse ids_1)))
+                           (values app_0 (1/reverse rhss_0))))))
                     (lambda (ids_1 rhss_0)
                       (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                         (let ((ids_2 ids_1) (rhss_1 rhss_0))
                           (values ids_2 rhss_1 body_0))))))
                  (lambda (ids_1 rhss_0 body_0)
                    (let ((app_0
-                          (reverse$1
+                          (1/reverse
                            (letrec*
                             ((for-loop_0
                               (|#%name|
@@ -26462,7 +26462,7 @@
                       'let
                       app_0
                       (qq-append
-                       (reverse$1
+                       (1/reverse
                         (letrec*
                          ((for-loop_0
                            (|#%name|
@@ -26541,7 +26541,7 @@
          #f
          (list*
           'letrec-values
-          (reverse$1
+          (1/reverse
            (letrec*
             ((for-loop_0
               (|#%name|
@@ -27418,8 +27418,8 @@
                                   (values formalss_0 bodys_0))))))
                            (for-loop_0 null null d_0)))
                         (lambda (formalss_0 bodys_0)
-                          (let ((app_0 (reverse$1 formalss_0)))
-                            (values app_0 (reverse$1 bodys_0))))))
+                          (let ((app_0 (1/reverse formalss_0)))
+                            (values app_0 (1/reverse bodys_0))))))
                      (lambda (formalss_0 bodys_0)
                        (begin
                          (letrec*
@@ -27580,8 +27580,8 @@
                                              (values idss_0 rhss_0))))))
                                       (for-loop_0 null null a_0)))
                                    (lambda (idss_0 rhss_0)
-                                     (let ((app_0 (reverse$1 idss_0)))
-                                       (values app_0 (reverse$1 rhss_0))))))
+                                     (let ((app_0 (1/reverse idss_0)))
+                                       (values app_0 (1/reverse rhss_0))))))
                                 (lambda (idss_0 rhss_0)
                                   (let ((bodys_0
                                          (let ((d_1 (cdr p_0)))
@@ -27743,8 +27743,8 @@
                                                (values idss_0 rhss_0))))))
                                         (for-loop_0 null null a_0)))
                                      (lambda (idss_0 rhss_0)
-                                       (let ((app_0 (reverse$1 idss_0)))
-                                         (values app_0 (reverse$1 rhss_0))))))
+                                       (let ((app_0 (1/reverse idss_0)))
+                                         (values app_0 (1/reverse rhss_0))))))
                                   (lambda (idss_0 rhss_0)
                                     (let ((bodys_0
                                            (let ((d_1 (cdr p_0)))
@@ -28133,8 +28133,8 @@
                                     (values formalss_0 bodys_0))))))
                              (for-loop_0 null null d_0)))
                           (lambda (formalss_0 bodys_0)
-                            (let ((app_0 (reverse$1 formalss_0)))
-                              (values app_0 (reverse$1 bodys_0))))))
+                            (let ((app_0 (1/reverse formalss_0)))
+                              (values app_0 (1/reverse bodys_0))))))
                        (lambda (formalss_0 bodys_0)
                          (if ids_1
                            (delay!_0
@@ -28318,8 +28318,8 @@
                                                (values idss_0 rhss_0))))))
                                         (for-loop_0 null null a_0)))
                                      (lambda (idss_0 rhss_0)
-                                       (let ((app_0 (reverse$1 idss_0)))
-                                         (values app_0 (reverse$1 rhss_0))))))
+                                       (let ((app_0 (1/reverse idss_0)))
+                                         (values app_0 (1/reverse rhss_0))))))
                                   (lambda (idss_0 rhss_0)
                                     (let ((bodys_0
                                            (let ((d_1 (cdr p_0)))
@@ -28493,10 +28493,10 @@
                                                  (values idss_0 rhss_0))))))
                                           (for-loop_0 null null a_0)))
                                        (lambda (idss_0 rhss_0)
-                                         (let ((app_0 (reverse$1 idss_0)))
+                                         (let ((app_0 (1/reverse idss_0)))
                                            (values
                                             app_0
-                                            (reverse$1 rhss_0))))))
+                                            (1/reverse rhss_0))))))
                                     (lambda (idss_0 rhss_0)
                                       (let ((bodys_0
                                              (let ((d_1 (cdr p_0)))
@@ -29366,7 +29366,7 @@
                         app_1
                         app_2
                         (append
-                         (reverse$1
+                         (1/reverse
                           (letrec*
                            ((for-loop_0
                              (|#%name|
@@ -29507,7 +29507,7 @@
                           (if or-part_0
                             or-part_0
                             (eq? (car modes_1) 'non-simple)))
-                      (let ((app_0 (append (reverse$1 accum_0) l_1)))
+                      (let ((app_0 (append (1/reverse accum_0) l_1)))
                         (if app-form_0 (cons app-form_0 app_0) app_0))
                       (if (eq? (car modes_1) 'bind)
                         (let ((g_0 (deterministic-gensym "app_")))
@@ -29587,7 +29587,7 @@
                            (= app_0 (length args_0)))
                        (list
                         'let
-                        (reverse$1
+                        (1/reverse
                          (letrec*
                           ((for-loop_0
                             (|#%name|
@@ -29853,7 +29853,7 @@
                                         wraps_0
                                         (list*
                                          let-id_2
-                                         (reverse$1 accum-binds_0)
+                                         (1/reverse accum-binds_0)
                                          body_2))))
                                     (let ((v_0 (car binds_4)))
                                       (if (let ((p_2 (unwrap v_0)))
@@ -30079,11 +30079,11 @@
                                                                        (lambda (ids_0
                                                                                 rhss_0)
                                                                          (let ((app_0
-                                                                                (reverse$1
+                                                                                (1/reverse
                                                                                  ids_0)))
                                                                            (values
                                                                             app_0
-                                                                            (reverse$1
+                                                                            (1/reverse
                                                                              rhss_0))))))
                                                                     (lambda (ids_0
                                                                              rhss_0)
@@ -30453,7 +30453,7 @@
                             result_1))))))
                 result_0)))))
          (for-loop_0 #t idss_0 rhss_0))
-      (reverse$1
+      (1/reverse
        (letrec*
         ((for-loop_0
           (|#%name|
@@ -31059,7 +31059,7 @@
                                            (ex-ids_3 ex-ids_2)
                                            (bodys_2 bodys_1))
                                        (let ((grps_0
-                                              (reverse$1
+                                              (1/reverse
                                                (letrec*
                                                 ((for-loop_0
                                                   (|#%name|
@@ -31129,7 +31129,7 @@
                                                                     (begin
                                                                       (set-import-group-imports!
                                                                        grp_0
-                                                                       (reverse$1
+                                                                       (1/reverse
                                                                         (letrec*
                                                                          ((for-loop_1
                                                                            (|#%name|
@@ -31357,7 +31357,7 @@
                                                                    (hash-values
                                                                     added-exports_0)))
                                                               (let ((added-export-body_0
-                                                                     (reverse$1
+                                                                     (1/reverse
                                                                       (letrec*
                                                                        ((for-loop_0
                                                                          (|#%name|
@@ -31404,7 +31404,7 @@
                                                                 (let ((all-grps_0
                                                                        (append
                                                                         grps_0
-                                                                        (reverse$1
+                                                                        (1/reverse
                                                                          new-grps_0))))
                                                                   (let ((all-ex-ids_0
                                                                          (append
@@ -31415,7 +31415,7 @@
                                                                                   (list*
                                                                                    'instance-variable-reference
                                                                                    (let ((app_0
-                                                                                          (reverse$1
+                                                                                          (1/reverse
                                                                                            (letrec*
                                                                                             ((for-loop_0
                                                                                               (|#%name|
@@ -31473,7 +31473,7 @@
                                                                                      (qq-append
                                                                                       app_0
                                                                                       (let ((app_1
-                                                                                             (reverse$1
+                                                                                             (1/reverse
                                                                                               (letrec*
                                                                                                ((for-loop_0
                                                                                                  (|#%name|
@@ -31505,7 +31505,7 @@
                                                                                                 added-export-ids_0)))))
                                                                                         (qq-append
                                                                                          app_1
-                                                                                         (reverse$1
+                                                                                         (1/reverse
                                                                                           (letrec*
                                                                                            ((for-loop_0
                                                                                              (|#%name|
@@ -31545,7 +31545,7 @@
                                                                                new-body_0
                                                                                added-export-body_0)))))
                                                                       (let ((app_1
-                                                                             (reverse$1
+                                                                             (1/reverse
                                                                               (letrec*
                                                                                ((for-loop_0
                                                                                  (|#%name|
@@ -31563,7 +31563,7 @@
                                                                                           (let ((fold-var_1
                                                                                                  (let ((fold-var_1
                                                                                                         (cons
-                                                                                                         (reverse$1
+                                                                                                         (1/reverse
                                                                                                           (let ((lst_1
                                                                                                                  (import-group-imports
                                                                                                                   grp_0)))
@@ -31607,7 +31607,7 @@
                                                                                 null
                                                                                 all-grps_0)))))
                                                                         (let ((app_2
-                                                                               (reverse$1
+                                                                               (1/reverse
                                                                                 (letrec*
                                                                                  ((for-loop_0
                                                                                    (|#%name|
@@ -31726,7 +31726,7 @@
                                                                              app_1
                                                                              app_2
                                                                              app_3
-                                                                             (reverse$1
+                                                                             (1/reverse
                                                                               (letrec*
                                                                                ((for-loop_0
                                                                                  (|#%name|
@@ -31747,7 +31747,7 @@
                                                                                                          (let ((im-ready?_0
                                                                                                                 (import-group-lookup-ready?
                                                                                                                  grp_0)))
-                                                                                                           (reverse$1
+                                                                                                           (1/reverse
                                                                                                             (let ((lst_1
                                                                                                                    (import-group-imports
                                                                                                                     grp_0)))
@@ -31866,7 +31866,7 @@
               add-extra-variables
               (lambda (l_1)
                 (append
-                 (reverse$1
+                 (1/reverse
                   (letrec*
                    ((for-loop_0
                      (|#%name|
@@ -31965,7 +31965,7 @@
                                                  (if or-part_0
                                                    or-part_0
                                                    (eq? target_0 'interp)))
-                                             (reverse$1
+                                             (1/reverse
                                               (letrec*
                                                ((for-loop_0
                                                  (|#%name|
@@ -32086,9 +32086,9 @@
                                                    (if or-part_0
                                                      or-part_0
                                                      (eq? target_0 'interp)))
-                                               (reverse$1 es_0)
-                                               (reverse$1
-                                                (let ((lst_0 (reverse$1 es_0)))
+                                               (1/reverse es_0)
+                                               (1/reverse
+                                                (let ((lst_0 (1/reverse es_0)))
                                                   (letrec*
                                                    ((for-loop_0
                                                      (|#%name|
@@ -32125,8 +32125,8 @@
                                            (if (null? set-vars_0)
                                              (if (null? accum-exprs_0)
                                                '((void))
-                                               (reverse$1 accum-exprs_0))
-                                             (reverse$1
+                                               (1/reverse accum-exprs_0))
+                                             (1/reverse
                                               (append
                                                set-vars_0
                                                accum-exprs_0)))))
@@ -32463,7 +32463,7 @@
                                                                     app_3
                                                                     mut-l_0
                                                                     null
-                                                                    (reverse$1
+                                                                    (1/reverse
                                                                      ids_0)
                                                                     knowns_2))))
                                                               (let ((app_2
@@ -32479,7 +32479,7 @@
                                                                          (let ((app_4
                                                                                 (list
                                                                                  'quote
-                                                                                 (reverse$1
+                                                                                 (1/reverse
                                                                                   (letrec*
                                                                                    ((for-loop_0
                                                                                      (|#%name|
@@ -32517,7 +32517,7 @@
                                                                             app_2
                                                                             app_3
                                                                             app_4
-                                                                            (reverse$1
+                                                                            (1/reverse
                                                                              (letrec*
                                                                               ((for-loop_0
                                                                                 (|#%name|
@@ -32551,7 +32551,7 @@
                                                                                null
                                                                                ids_0))))))))
                                                                   (let ((defns_0
-                                                                         (reverse$1
+                                                                         (1/reverse
                                                                           (letrec*
                                                                            ((for-loop_0
                                                                              (|#%name|
@@ -33113,7 +33113,7 @@
           mutated_0
           extra-variables_0))
         (let ((ex-ids_0
-               (reverse$1
+               (1/reverse
                 (letrec*
                  ((for-loop_0
                    (|#%name|
@@ -33433,17 +33433,17 @@
                                                    (for-loop_0 null null d_0)))
                                                 (lambda (formalss_0 bodys_0)
                                                   (let ((app_0
-                                                         (reverse$1
+                                                         (1/reverse
                                                           formalss_0)))
                                                     (values
                                                      app_0
-                                                     (reverse$1 bodys_0))))))
+                                                     (1/reverse bodys_0))))))
                                              (lambda (formalss_0 bodys_0)
                                                (infer-procedure-name
                                                 v_2
                                                 (list*
                                                  'case-lambda
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (letrec*
                                                    ((for-loop_0
                                                      (|#%name|
@@ -34615,11 +34615,11 @@
                                                                      (lambda (ids_0
                                                                               rhss_0)
                                                                        (let ((app_0
-                                                                              (reverse$1
+                                                                              (1/reverse
                                                                                ids_0)))
                                                                          (values
                                                                           app_0
-                                                                          (reverse$1
+                                                                          (1/reverse
                                                                            rhss_0))))))
                                                                   (lambda (ids_0
                                                                            rhss_0)
@@ -34849,11 +34849,11 @@
                                                                     (lambda (new-knowns_0
                                                                              rev-s-rhss_0)
                                                                       (let ((s-rhss_0
-                                                                             (reverse$1
+                                                                             (1/reverse
                                                                               rev-s-rhss_0)))
                                                                         (unnest-let
                                                                          (let ((app_0
-                                                                                (reverse$1
+                                                                                (1/reverse
                                                                                  (letrec*
                                                                                   ((for-loop_0
                                                                                     (|#%name|
@@ -34899,7 +34899,7 @@
                                                                                    ids_0
                                                                                    s-rhss_0)))))
                                                                            (let ((app_1
-                                                                                  (reverse$1
+                                                                                  (1/reverse
                                                                                    (letrec*
                                                                                     ((for-loop_0
                                                                                       (|#%name|
@@ -34947,7 +34947,7 @@
                                                                              (left-to-right/let
                                                                               app_0
                                                                               app_1
-                                                                              (reverse$1
+                                                                              (1/reverse
                                                                                (letrec*
                                                                                 ((for-loop_0
                                                                                   (|#%name|
@@ -35396,11 +35396,11 @@
                                                                          (lambda (idss_0
                                                                                   rhss_0)
                                                                            (let ((app_0
-                                                                                  (reverse$1
+                                                                                  (1/reverse
                                                                                    idss_0)))
                                                                              (values
                                                                               app_0
-                                                                              (reverse$1
+                                                                              (1/reverse
                                                                                rhss_0))))))
                                                                       (lambda (idss_0
                                                                                rhss_0)
@@ -35485,7 +35485,7 @@
                                                                               wcm-state_2)
                                                                              (unnest-let
                                                                               (let ((app_0
-                                                                                     (reverse$1
+                                                                                     (1/reverse
                                                                                       (letrec*
                                                                                        ((for-loop_0
                                                                                          (|#%name|
@@ -36182,11 +36182,11 @@
                                                                                  (lambda (ids_0
                                                                                           rhss_0)
                                                                                    (let ((app_0
-                                                                                          (reverse$1
+                                                                                          (1/reverse
                                                                                            ids_0)))
                                                                                      (values
                                                                                       app_0
-                                                                                      (reverse$1
+                                                                                      (1/reverse
                                                                                        rhss_0))))))
                                                                               (lambda (ids_0
                                                                                        rhss_0)
@@ -36311,7 +36311,7 @@
                                                                                   mutated_0
                                                                                   target_0
                                                                                   (let ((app_0
-                                                                                         (reverse$1
+                                                                                         (1/reverse
                                                                                           (letrec*
                                                                                            ((for-loop_0
                                                                                              (|#%name|
@@ -36375,7 +36375,7 @@
                                                                                     (list*
                                                                                      'letrec*
                                                                                      app_0
-                                                                                     (reverse$1
+                                                                                     (1/reverse
                                                                                       (letrec*
                                                                                        ((for-loop_0
                                                                                          (|#%name|
@@ -36605,11 +36605,11 @@
                                                                                    (lambda (idss_0
                                                                                             rhss_0)
                                                                                      (let ((app_0
-                                                                                            (reverse$1
+                                                                                            (1/reverse
                                                                                              idss_0)))
                                                                                        (values
                                                                                         app_0
-                                                                                        (reverse$1
+                                                                                        (1/reverse
                                                                                          rhss_0))))))
                                                                                 (lambda (idss_0
                                                                                          rhss_0)
@@ -36695,7 +36695,7 @@
                                                                                             (let ((app_0
                                                                                                    (apply
                                                                                                     append
-                                                                                                    (reverse$1
+                                                                                                    (1/reverse
                                                                                                      (letrec*
                                                                                                       ((for-loop_0
                                                                                                         (|#%name|
@@ -36825,7 +36825,7 @@
                                                                                                                                                      unsafe-mode?_2))))
                                                                                                                                               (list*
                                                                                                                                                app_0
-                                                                                                                                               (reverse$1
+                                                                                                                                               (1/reverse
                                                                                                                                                 (letrec*
                                                                                                                                                  ((for-loop_1
                                                                                                                                                    (|#%name|
@@ -38741,7 +38741,7 @@
                                                                                                                                                                   unsafe-mode?_2
                                                                                                                                                                   (list*
                                                                                                                                                                    'let-values
-                                                                                                                                                                   (reverse$1
+                                                                                                                                                                   (1/reverse
                                                                                                                                                                     binds_0)
                                                                                                                                                                    bodys_1)))))
                                                                                                                                                           (if r_0
@@ -39364,7 +39364,7 @@
                                                                                                                                                                   rator_2)
                                                                                                                                                                  'values)
                                                                                                                                                                 #f)
-                                                                                                                                                            (reverse$1
+                                                                                                                                                            (1/reverse
                                                                                                                                                              (letrec*
                                                                                                                                                               ((for-loop_0
                                                                                                                                                                 (|#%name|
@@ -39408,7 +39408,7 @@
                                                                                                                                                                    simples_0
                                                                                                                                                                    unsafe-mode?_2)
                                                                                                                                                                   #f)
-                                                                                                                                                              (reverse$1
+                                                                                                                                                              (1/reverse
                                                                                                                                                                (letrec*
                                                                                                                                                                 ((for-loop_0
                                                                                                                                                                   (|#%name|
@@ -39947,7 +39947,7 @@
                  body-lifts_0
                  lifts_0)
           (let ((ids_0
-                 (reverse$1
+                 (1/reverse
                   (letrec*
                    ((for-loop_0
                      (|#%name|
@@ -40788,7 +40788,7 @@
                (|#%name|
                 loop
                 (lambda (body_1)
-                  (reverse$1
+                  (1/reverse
                    (letrec*
                     ((for-loop_0
                       (|#%name|
@@ -41320,8 +41320,8 @@
                                   (values argss_0 bodys_0))))))
                            (for-loop_0 null null d_0)))
                         (lambda (argss_0 bodys_0)
-                          (let ((app_0 (reverse$1 argss_0)))
-                            (values app_0 (reverse$1 bodys_0))))))
+                          (let ((app_0 (1/reverse argss_0)))
+                            (values app_0 (1/reverse bodys_0))))))
                      (lambda (argss_0 bodys_0)
                        (let ((convert?_0
                               (convert-mode-convert-lambda?_0
@@ -41438,9 +41438,9 @@
                                                 v_1
                                                 (list*
                                                  'case-lambda
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (let ((lst_0
-                                                         (reverse$1
+                                                         (1/reverse
                                                           rev-new-bodys_0)))
                                                     (letrec*
                                                      ((for-loop_0
@@ -42841,8 +42841,8 @@
                                           (values ids_0 rhss_0))))))
                                    (for-loop_0 null null a_0)))
                                 (lambda (ids_0 rhss_0)
-                                  (let ((app_0 (reverse$1 ids_0)))
-                                    (values app_0 (reverse$1 rhss_0))))))
+                                  (let ((app_0 (1/reverse ids_0)))
+                                    (values app_0 (1/reverse rhss_0))))))
                              (lambda (ids_0 rhss_0)
                                (let ((body_0 (let ((d_1 (cdr p_1))) d_1)))
                                  (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -42985,9 +42985,9 @@
                                                   (if (not rec?_0)
                                                     (list*
                                                      let-form_1
-                                                     (reverse$1
+                                                     (1/reverse
                                                       (let ((lst_0
-                                                             (reverse$1
+                                                             (1/reverse
                                                               rev-new-rhss_0)))
                                                         (letrec*
                                                          ((for-loop_0
@@ -43044,7 +43044,7 @@
                                                           lst_0))))
                                                      new-body_0)
                                                     (let ((app_0
-                                                           (reverse$1
+                                                           (1/reverse
                                                             (letrec*
                                                              ((for-loop_0
                                                                (|#%name|
@@ -43091,7 +43091,7 @@
                                                                       new-body_0)))
                                                                 body_1)))
                                                          (let ((lst_0
-                                                                (reverse$1
+                                                                (1/reverse
                                                                  ids_0)))
                                                            (letrec*
                                                             ((for-loop_0
@@ -43413,7 +43413,7 @@
                                           (for-loop_0 ids_1 rest_0)))))
                                   ids_0)))))
                            (for-loop_0 null bindings_0))))
-                     (reverse$1 ids_0))))
+                     (1/reverse ids_0))))
               (letrec*
                ((for-loop_0
                  (|#%name|
@@ -43761,8 +43761,8 @@
                                 (values argss_0 bodys_0))))))
                          (for-loop_0 null null d_0)))
                       (lambda (argss_0 bodys_0)
-                        (let ((app_0 (reverse$1 argss_0)))
-                          (values app_0 (reverse$1 bodys_0))))))
+                        (let ((app_0 (1/reverse argss_0)))
+                          (values app_0 (1/reverse bodys_0))))))
                    (lambda (argss_0 bodys_0)
                      (letrec*
                       ((for-loop_0
@@ -44144,8 +44144,8 @@
                                           (values ids_0 rhss_0))))))
                                    (for-loop_0 null null a_0)))
                                 (lambda (ids_0 rhss_0)
-                                  (let ((app_0 (reverse$1 ids_0)))
-                                    (values app_0 (reverse$1 rhss_0))))))
+                                  (let ((app_0 (1/reverse ids_0)))
+                                    (values app_0 (1/reverse rhss_0))))))
                              (lambda (ids_0 rhss_0)
                                (let ((body_0 (let ((d_1 (cdr p_1))) d_1)))
                                  (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -44304,7 +44304,7 @@
       (lifts->datum_0
        (|#%name|
         lifts->datum
-        (lambda (v_1) (list->vector (reverse$1 (cdr v_1))))))
+        (lambda (v_1) (list->vector (1/reverse (cdr v_1))))))
       (add-lift_0
        (|#%name|
         add-lift
@@ -44413,7 +44413,7 @@
                                                 (for-loop_0 bodys_1 rest_0)))))
                                         bodys_0)))))
                                  (for-loop_0 null d_0))))
-                           (reverse$1 bodys_0)))))
+                           (1/reverse bodys_0)))))
                   (let ((new-size_0
                          (letrec*
                           ((for-loop_0
@@ -44764,7 +44764,7 @@
                                                      rest_0)))))
                                             rhss_0)))))
                                      (for-loop_0 null a_0))))
-                               (reverse$1 rhss_0)))))
+                               (1/reverse rhss_0)))))
                       (let ((body_0 (let ((d_1 (cdr p_1))) d_1)))
                         (let ((rhss_1 rhss_0))
                           (let ((rhss_2 rhss_1) (body_1 body_0))
@@ -44846,7 +44846,7 @@
                         (let ((d_0 (cdr (unwrap e_1)))) (unwrap-list d_0))))
                    (list*
                     'case-lambda
-                    (reverse$1
+                    (1/reverse
                      (letrec*
                       ((for-loop_0
                         (|#%name|
@@ -44994,8 +44994,8 @@
                                           (values ids_0 rhss_0))))))
                                    (for-loop_0 null null a_0)))
                                 (lambda (ids_0 rhss_0)
-                                  (let ((app_0 (reverse$1 ids_0)))
-                                    (values app_0 (reverse$1 rhss_0))))))
+                                  (let ((app_0 (1/reverse ids_0)))
+                                    (values app_0 (1/reverse rhss_0))))))
                              (lambda (ids_0 rhss_0)
                                (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                  (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -45133,8 +45133,8 @@
                                             (values ids_0 rhss_0))))))
                                      (for-loop_0 null null a_0)))
                                   (lambda (ids_0 rhss_0)
-                                    (let ((app_0 (reverse$1 ids_0)))
-                                      (values app_0 (reverse$1 rhss_0))))))
+                                    (let ((app_0 (1/reverse ids_0)))
+                                      (values app_0 (1/reverse rhss_0))))))
                                (lambda (ids_0 rhss_0)
                                  (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                    (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -45280,8 +45280,8 @@
                                               (values ids_0 rhss_0))))))
                                        (for-loop_0 null null a_0)))
                                     (lambda (ids_0 rhss_0)
-                                      (let ((app_0 (reverse$1 ids_0)))
-                                        (values app_0 (reverse$1 rhss_0))))))
+                                      (let ((app_0 (1/reverse ids_0)))
+                                        (values app_0 (1/reverse rhss_0))))))
                                  (lambda (ids_0 rhss_0)
                                    (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                      (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -45494,7 +45494,7 @@
        (|#%name|
         xify-body
         (lambda (es_0 env_0)
-          (reverse$1
+          (1/reverse
            (letrec*
             ((for-loop_0
               (|#%name|
@@ -45521,7 +45521,7 @@
            (lambda () (xify-ids_0 ids_0 env_0))
            (lambda (new-ids_0 new-env_0)
              (let ((app_0
-                    (reverse$1
+                    (1/reverse
                      (letrec*
                       ((for-loop_0
                         (|#%name|
@@ -45810,7 +45810,7 @@
                                  loop
                                  (lambda (exploded-wrt-rel-dir_1 rel_0)
                                    (if (null? exploded-wrt-rel-dir_1)
-                                     (reverse$1
+                                     (1/reverse
                                       (letrec*
                                        ((for-loop_0
                                          (|#%name|
@@ -45846,7 +45846,7 @@
                                               (cdr exploded-wrt-rel-dir_1)))
                                          (loop_0 app_0 (cdr rel_0)))
                                        (let ((app_0
-                                              (reverse$1
+                                              (1/reverse
                                                (letrec*
                                                 ((for-loop_0
                                                   (|#%name|
@@ -45875,7 +45875,7 @@
                                                  exploded-wrt-rel-dir_1)))))
                                          (append
                                           app_0
-                                          (reverse$1
+                                          (1/reverse
                                            (letrec*
                                             ((for-loop_0
                                               (|#%name|
@@ -46889,7 +46889,7 @@
                                                                                                                      1/syntax-span
                                                                                                                      v_0)))))))
                                                                                                           (loop_0
-                                                                                                           (reverse$1
+                                                                                                           (1/reverse
                                                                                                             (let ((lst_0
                                                                                                                    (|#%app|
                                                                                                                     1/syntax-property-symbol-keys
@@ -47215,7 +47215,7 @@
                                                           or-part_0
                                                           (current-directory)))))
                                                  (let ((rel-elems_0
-                                                        (reverse$1
+                                                        (1/reverse
                                                          (let ((lst_0
                                                                 (loop_0)))
                                                            (letrec*
@@ -47277,7 +47277,7 @@
                                              (if (unsafe-fx< index_0 30)
                                                (let ((len_1
                                                       (read-fasl-integer i_0)))
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (letrec*
                                                    ((for-loop_0
                                                      (|#%name|
@@ -47524,7 +47524,7 @@
                                                  (apply
                                                   make-prefab-struct
                                                   key_0
-                                                  (reverse$1
+                                                  (1/reverse
                                                    (letrec*
                                                     ((for-loop_0
                                                       (|#%name|
@@ -47993,7 +47993,7 @@
                    (s-exp->fasl.1 temp6_0 cannot-fasl5_0 #f #t v_0 #f))))
             (if (null? exposed_0)
               bstr_0
-              (cons bstr_0 (list->vector (reverse$1 exposed_0))))))))))
+              (cons bstr_0 (list->vector (1/reverse exposed_0))))))))))
 (define unfasl-literals/lazy
   (lambda (v_0)
     (if (empty-literals? v_0)
@@ -48545,7 +48545,7 @@
                                  (lambda (rev-create-vars_0 body_0)
                                    (if (null? body_0)
                                      (values
-                                      (reverse$1 rev-create-vars_0)
+                                      (1/reverse rev-create-vars_0)
                                       body_0)
                                      (let ((v_1 (car body_0)))
                                        (let ((hd_1
@@ -48607,7 +48607,7 @@
                                                      rev-create-vars_0)))
                                                (loop_0 app_0 (cdr body_0))))
                                            (values
-                                            (reverse$1 rev-create-vars_0)
+                                            (1/reverse rev-create-vars_0)
                                             body_0)))))))))
                               (loop_0 '() vars+body_1)))
                            (lambda (create-vars_0 body_0)
@@ -49104,7 +49104,7 @@
                                                         stk-i_0
                                                         mutated_0)))
                                                   (let ((internal-var-syms_0
-                                                         (reverse$1
+                                                         (1/reverse
                                                           (letrec*
                                                            ((for-loop_0
                                                              (|#%name|
@@ -49644,11 +49644,11 @@
                                 (values idss_0 bodys_0))))))
                          (for-loop_0 null null d_0)))
                       (lambda (idss_0 bodys_0)
-                        (let ((app_0 (reverse$1 idss_0)))
-                          (values app_0 (reverse$1 bodys_0))))))
+                        (let ((app_0 (1/reverse idss_0)))
+                          (values app_0 (1/reverse bodys_0))))))
                    (lambda (idss_0 bodys_0)
                      (let ((lams_0
-                            (reverse$1
+                            (1/reverse
                              (letrec*
                               ((for-loop_0
                                 (|#%name|
@@ -49842,8 +49842,8 @@
                                          (values ids_0 rhss_0))))))
                                   (for-loop_0 null null a_0)))
                                (lambda (ids_0 rhss_0)
-                                 (let ((app_0 (reverse$1 ids_0)))
-                                   (values app_0 (reverse$1 rhss_0))))))
+                                 (let ((app_0 (1/reverse ids_0)))
+                                   (values app_0 (1/reverse rhss_0))))))
                             (lambda (ids_0 rhss_0)
                               (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                 (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -50554,7 +50554,7 @@
                                                         (let ((ids_2 ids_1)
                                                               (rhs_1 rhs_0))
                                                           (let ((gen-ids_0
-                                                                 (reverse$1
+                                                                 (1/reverse
                                                                   (letrec*
                                                                    ((for-loop_0
                                                                      (|#%name|
@@ -50601,7 +50601,7 @@
                                                                       ids_2)
                                                                    (list
                                                                     (void))
-                                                                   (reverse$1
+                                                                   (1/reverse
                                                                     (letrec*
                                                                      ((for-loop_0
                                                                        (|#%name|
@@ -51016,11 +51016,11 @@
                                                                      (lambda (idss_0
                                                                               bodys_0)
                                                                        (let ((app_0
-                                                                              (reverse$1
+                                                                              (1/reverse
                                                                                idss_0)))
                                                                          (values
                                                                           app_0
-                                                                          (reverse$1
+                                                                          (1/reverse
                                                                            bodys_0))))))
                                                                   (lambda (idss_0
                                                                            bodys_0)
@@ -51034,7 +51034,7 @@
                                                                         idss_0
                                                                         bodys_0)
                                                                  (let ((body-stk-is_0
-                                                                        (reverse$1
+                                                                        (1/reverse
                                                                          (letrec*
                                                                           ((for-loop_0
                                                                             (|#%name|
@@ -51065,7 +51065,7 @@
                                                                            null
                                                                            bodys_0)))))
                                                                    (let ((initial-new-clauses_0
-                                                                          (reverse$1
+                                                                          (1/reverse
                                                                            (letrec*
                                                                             ((for-loop_0
                                                                               (|#%name|
@@ -51240,7 +51240,7 @@
                                                                               app_0
                                                                               app_1
                                                                               app_2
-                                                                              (reverse$1
+                                                                              (1/reverse
                                                                                (letrec*
                                                                                 ((for-loop_0
                                                                                   (|#%name|
@@ -52257,8 +52257,8 @@
                                    (values ids_0 rhss_0))))))
                             (for-loop_0 null null a_0)))
                          (lambda (ids_0 rhss_0)
-                           (let ((app_0 (reverse$1 ids_0)))
-                             (values app_0 (reverse$1 rhss_0))))))
+                           (let ((app_0 (1/reverse ids_0)))
+                             (values app_0 (1/reverse rhss_0))))))
                       (lambda (ids_0 rhss_0)
                         (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                           (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -52489,8 +52489,8 @@
                                 (values idss_0 bodys_0))))))
                          (for-loop_0 null null d_0)))
                       (lambda (idss_0 bodys_0)
-                        (let ((app_0 (reverse$1 idss_0)))
-                          (values app_0 (reverse$1 bodys_0))))))
+                        (let ((app_0 (1/reverse idss_0)))
+                          (values app_0 (1/reverse bodys_0))))))
                    (lambda (idss_0 bodys_0)
                      (letrec*
                       ((for-loop_0
@@ -52633,8 +52633,8 @@
                                          (values ids_0 rhss_0))))))
                                   (for-loop_0 null null a_0)))
                                (lambda (ids_0 rhss_0)
-                                 (let ((app_0 (reverse$1 ids_0)))
-                                   (values app_0 (reverse$1 rhss_0))))))
+                                 (let ((app_0 (1/reverse ids_0)))
+                                   (values app_0 (1/reverse rhss_0))))))
                             (lambda (ids_0 rhss_0)
                               (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                 (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -52773,8 +52773,8 @@
                                            (values ids_0 rhss_0))))))
                                     (for-loop_0 null null a_0)))
                                  (lambda (ids_0 rhss_0)
-                                   (let ((app_0 (reverse$1 ids_0)))
-                                     (values app_0 (reverse$1 rhss_0))))))
+                                   (let ((app_0 (1/reverse ids_0)))
+                                     (values app_0 (1/reverse rhss_0))))))
                               (lambda (ids_0 rhss_0)
                                 (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                   (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -52917,8 +52917,8 @@
                                              (values ids_0 rhss_0))))))
                                       (for-loop_0 null null a_0)))
                                    (lambda (ids_0 rhss_0)
-                                     (let ((app_0 (reverse$1 ids_0)))
-                                       (values app_0 (reverse$1 rhss_0))))))
+                                     (let ((app_0 (1/reverse ids_0)))
+                                       (values app_0 (1/reverse rhss_0))))))
                                 (lambda (ids_0 rhss_0)
                                   (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                     (let ((ids_1 ids_0) (rhss_1 rhss_0))
@@ -53578,7 +53578,7 @@
           (if (stack-info-non-tail-call-later? stk-i_0)
             (let ((local-use-map_0 (stack-info-local-use-map stk-i_0)))
               (let ((clears_0
-                     (reverse$1
+                     (1/reverse
                       (letrec*
                        ((for-loop_0
                          (|#%name|
@@ -54048,7 +54048,7 @@
                                            null
                                            start*_0)))))
                                     (lambda (stack_1 rev-rands_0)
-                                      (let ((rands_0 (reverse$1 rev-rands_0)))
+                                      (let ((rands_0 (1/reverse rev-rands_0)))
                                         (if return-mode63_0
                                           (if (eq? return-mode63_0 'values)
                                             (call-with-values
@@ -55004,7 +55004,7 @@
                                                                                 #f))
                                                                              ids_1
                                                                              constances_1
-                                                                             (reverse$1
+                                                                             (1/reverse
                                                                               (letrec*
                                                                                ((for-loop_0
                                                                                  (|#%name|
@@ -55682,7 +55682,7 @@
                                                        rest_0)))))
                                               bodys_0)))))
                                        (for-loop_0 null d_0))))
-                                 (reverse$1 bodys_0)))))
+                                 (1/reverse bodys_0)))))
                         (body-leftover-size_0 bodys_0 (sub1 size_1)))
                       (if (if (eq? 'let-values hd_0)
                             (let ((a_0 (cdr (unwrap e_1))))
@@ -55802,7 +55802,7 @@
                                                              rest_0)))))
                                                     rhss_0)))))
                                              (for-loop_0 null a_0))))
-                                       (reverse$1 rhss_0)))))
+                                       (1/reverse rhss_0)))))
                               (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                 (let ((rhss_1 rhss_0))
                                   (let ((rhss_2 rhss_1) (body_1 body_0))
@@ -55932,7 +55932,7 @@
                                                                rest_0)))))
                                                       rhss_0)))))
                                                (for-loop_0 null a_0))))
-                                         (reverse$1 rhss_0)))))
+                                         (1/reverse rhss_0)))))
                                 (let ((body_0 (let ((d_1 (cdr p_0))) d_1)))
                                   (let ((rhss_1 rhss_0))
                                     (let ((rhss_2 rhss_1) (body_1 body_0))

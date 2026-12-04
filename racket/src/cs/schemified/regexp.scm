@@ -201,7 +201,7 @@
          'racket/primitive
          "procedure?"
          p_0)))))
-(define reverse$1
+(define 1/reverse
   (|#%name|
    reverse
    (lambda (l_0)
@@ -1438,8 +1438,8 @@
                            (if (eq? mode_0 'byte)
                              (apply-bytes-append
                               0
-                              (reverse$1
-                               (let ((lst_0 (reverse$1 accum_0)))
+                              (1/reverse
+                               (let ((lst_0 (1/reverse accum_0)))
                                  (letrec*
                                   ((for-loop_0
                                     (|#%name|
@@ -1464,8 +1464,8 @@
                              (if (eq? mode_0 'char)
                                (apply-string-append
                                 0
-                                (reverse$1
-                                 (let ((lst_0 (reverse$1 accum_0)))
+                                (1/reverse
+                                 (let ((lst_0 (1/reverse accum_0)))
                                    (letrec*
                                     ((for-loop_0
                                       (|#%name|
@@ -1707,7 +1707,7 @@
                                    (= (chytes-ref$1 s_0 (add1 pos_1)) 93)
                                    #f)
                                  #f)
-                             (list->bytes (reverse$1 accum_0))
+                             (list->bytes (1/reverse accum_0))
                              #f))))))))
                 (loop_0 null (add1 pos_0)))))
           (let ((range_0
@@ -1825,7 +1825,7 @@
                                 (let ((fmt_1 fmt_0))
                                   (apply regexp-error fmt_1 args_0))))
                             (if (eqv? tmp_2 '#\x7d)
-                              (let ((app_0 (reverse$1 accum_0)))
+                              (let ((app_0 (1/reverse accum_0)))
                                 (values app_0 (add1 pos_2)))
                               (let ((app_0
                                      (cons (chytes-ref$1 s_0 pos_2) accum_0)))
@@ -3244,7 +3244,7 @@
                   (rx-alts app_0 (convert (rx:alts-rx_2917 rx_0)) 255))
                 (if (rx:sequence? rx_0)
                   (let ((new-rxs_0
-                         (reverse$1
+                         (1/reverse
                           (let ((lst_0 (rx:sequence-rxs rx_0)))
                             (letrec*
                              ((for-loop_0
@@ -3473,7 +3473,7 @@
                                             255)))
                                       (cons
                                        app_0
-                                       (reverse$1
+                                       (1/reverse
                                         (letrec*
                                          ((for-loop_0
                                            (|#%name|
@@ -3672,11 +3672,11 @@
                 loop
                 (lambda (seq_0 l_0)
                   (if (null? l_0)
-                    (if (pair? seq_0) (reverse$1 seq_0) #f)
+                    (if (pair? seq_0) (1/reverse seq_0) #f)
                     (if (bytes? (car l_0))
                       (let ((app_0
                              (append
-                              (reverse$1 (bytes->list (car l_0)))
+                              (1/reverse (bytes->list (car l_0)))
                               seq_0)))
                         (loop_0 app_0 (cdr l_0)))
                       (if (rx:range? (car l_0))
@@ -3690,7 +3690,7 @@
                                     (> app_0 (length seq_0)))
                                   #f)
                               rest-seq_0
-                              (reverse$1 seq_0)))))))))))
+                              (1/reverse seq_0)))))))))))
              (loop_0 null (rx:sequence-rxs rx_0)))
             (if (rx:repeat? rx_0)
               (if (positive? (rx:repeat-min rx_0))
@@ -3711,7 +3711,7 @@
                       #f)))))))))))
 (define compile-range-sequence
   (lambda (seq_0)
-    (reverse$1
+    (1/reverse
      (letrec*
       ((for-loop_0
         (|#%name|
@@ -6334,7 +6334,7 @@
                   (cons app_0 (+ me-pos4_0 delta1_0)))))
            (cons
             app_0
-            (reverse$1
+            (1/reverse
              (let ((vec_0 state5_0) (len_0 (unsafe-vector-length state5_0)))
                (letrec*
                 ((for-loop_0
@@ -6367,7 +6367,7 @@
        (cons
         app_0
         (if state12_0
-          (reverse$1
+          (1/reverse
            (let ((vec_0 state12_0) (len_0 (unsafe-vector-length state12_0)))
              (letrec*
               ((for-loop_0
@@ -6428,7 +6428,7 @@
          (cons
           app_0
           (if state23_0
-            (reverse$1
+            (1/reverse
              (let ((vec_0 state23_0) (len_0 (unsafe-vector-length state23_0)))
                (letrec*
                 ((for-loop_0
@@ -6467,7 +6467,7 @@
        (cons
         app_0
         (if state30_0
-          (reverse$1
+          (1/reverse
            (let ((vec_0 state30_0) (len_0 (unsafe-vector-length state30_0)))
              (letrec*
               ((for-loop_0
@@ -6986,7 +6986,7 @@
                  (cons
                   app_0
                   (if state_0
-                    (reverse$1
+                    (1/reverse
                      (let ((vec_0 state_0)
                            (len_0 (unsafe-vector-length state_0)))
                        (letrec*
@@ -7037,7 +7037,7 @@
              (cons
               app_0
               (if state_0
-                (reverse$1
+                (1/reverse
                  (let ((vec_0 state_0) (len_0 (unsafe-vector-length state_0)))
                    (letrec*
                     ((for-loop_0
@@ -7083,7 +7083,7 @@
                (cons
                 app_0
                 (if state_0
-                  (reverse$1
+                  (1/reverse
                    (let ((vec_0 state_0)
                          (len_0 (unsafe-vector-length state_0)))
                      (letrec*
@@ -7926,7 +7926,7 @@
       (let ((a_0
              (apply
               insert_0
-              (reverse$1
+              (1/reverse
                (letrec*
                 ((for-loop_0
                   (|#%name|
