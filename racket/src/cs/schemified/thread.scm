@@ -290,7 +290,7 @@
          'racket/primitive
          "procedure?"
          p_0)))))
-(define reverse$1
+(define 1/reverse
   (|#%name|
    reverse
    (lambda (l_0)
@@ -1247,8 +1247,8 @@
     (void)))
 (define 1/make-pthread-parameter make-pthread-parameter)
 (define 1/unsafe-make-place-local unsafe-make-place-local)
-(define unsafe-place-local-ref$1 unsafe-place-local-ref)
-(define unsafe-place-local-set!$1 unsafe-place-local-set!)
+(define 1/unsafe-place-local-ref unsafe-place-local-ref)
+(define 1/unsafe-place-local-set! unsafe-place-local-set!)
 (define 1/unsafe-root-continuation-prompt-tag
   unsafe-root-continuation-prompt-tag)
 (define 1/break-enabled-key break-enabled-key)
@@ -3735,7 +3735,7 @@
                                                   (apply
                                                    make-prefab-struct
                                                    cond-val_1
-                                                   (reverse$1
+                                                   (1/reverse
                                                     (call-with-values
                                                      (lambda ()
                                                        (unsafe-normalise-inputs
@@ -3910,7 +3910,7 @@
                         (apply
                          make-prefab-struct
                          cond-val_0
-                         (reverse$1
+                         (1/reverse
                           (call-with-values
                            (lambda ()
                              (unsafe-normalise-inputs
@@ -4125,7 +4125,7 @@
             (begin
               (set! pre-poll-callbacks null)
               (|#%app| host:enable-interrupts)
-              (let ((lst_0 (reverse$1 l_0)))
+              (let ((lst_0 (1/reverse l_0)))
                 (letrec*
                  ((for-loop_0
                    (|#%name|
@@ -5174,7 +5174,7 @@
     (begin
       (lock-custodians)
       (let ((hs_0
-             (reverse$1
+             (1/reverse
               (let ((lst_0
                      (list
                       (plumber-callbacks p_0)
@@ -5857,7 +5857,7 @@
             (let ((queued_0 queued-shutdowns))
               (begin
                 (set! queued-shutdowns
-                  (reverse$1
+                  (1/reverse
                    (letrec*
                     ((for-loop_0
                       (|#%name|
@@ -6143,7 +6143,7 @@
            (begin
              (lock-custodians)
              (let ((lst_0
-                    (reverse$1
+                    (1/reverse
                      (let ((ht_0 (custodian-children c_0)))
                        (letrec*
                         ((for-loop_0
@@ -6350,7 +6350,7 @@
 (define memory-limit-lock (make-mutex))
 (define compute-memory-sizes 0)
 (define computed-memory-sizes? #f)
-(define effect_2616
+(define effect_3229
   (begin
     (void
      (|#%app|
@@ -6402,7 +6402,7 @@
                                                accum-custs_1)
                                         (if (null? roots_1)
                                           (let ((local-custs_0
-                                                 (reverse$1
+                                                 (1/reverse
                                                   (letrec*
                                                    ((for-loop_0
                                                      (|#%name|
@@ -6432,7 +6432,7 @@
                                                     local-accum-roots_0)))))
                                             (let ((app_0
                                                    (append
-                                                    (reverse$1
+                                                    (1/reverse
                                                      local-accum-roots_0)
                                                     accum-roots_1)))
                                               (values
@@ -6635,7 +6635,7 @@
                                                      (custodian-memory-limits
                                                       c_0)))
                                                 (let ((new-limits_0
-                                                       (reverse$1
+                                                       (1/reverse
                                                         (letrec*
                                                          ((for-loop_0
                                                            (|#%name|
@@ -7369,7 +7369,7 @@
 (define remove-thread-custodian
   (lambda (t_0 c_0)
     (let ((new-crs_0
-           (reverse$1
+           (1/reverse
             (let ((lst_0 (thread-custodian-references t_0)))
               (letrec*
                ((for-loop_0
@@ -7397,7 +7397,7 @@
 (define remove-dead-evt-custodian
   (lambda (evt_0 c_0)
     (let ((new-crs_0
-           (reverse$1
+           (1/reverse
             (let ((lst_0 (dead-evt-custodian-references evt_0)))
               (letrec*
                ((for-loop_0
@@ -7421,7 +7421,7 @@
 (define remove-suspend-semaphore-custodian
   (lambda (sema_0 c_0)
     (let ((new-crs_0
-           (reverse$1
+           (1/reverse
             (let ((lst_0 (suspend-semaphore-custodian-references sema_0)))
               (letrec*
                ((for-loop_0
@@ -12176,7 +12176,7 @@
              null)
           (if (|#%app| logging-future-events?)
             (begin
-              (let ((lst_0 (reverse$1 new-events_0)))
+              (let ((lst_0 (1/reverse new-events_0)))
                 (letrec*
                  ((for-loop_0
                    (|#%name|
@@ -13468,7 +13468,7 @@
                 (if round-robin?_0 'round #f)
                 pthread-count_0))))
         (let ((workers_0
-               (reverse$1
+               (1/reverse
                 (let ((end_0 (add1 pthread-count_0)))
                   (letrec*
                    ((for-loop_0
@@ -16320,7 +16320,7 @@
               (begin
                 (set-message-queue-q!
                  mq_0
-                 (reverse$1 (message-queue-rev-q mq_0)))
+                 (1/reverse (message-queue-rev-q mq_0)))
                 (set-message-queue-rev-q! mq_0 null))
               (void))
             (let ((q_0 (message-queue-q mq_0)))
@@ -16735,7 +16735,7 @@
                              (begin
                                (set-fsemaphore-queue-head!
                                 fs_0
-                                (reverse$1 (fsemaphore-queue-tail fs_0)))
+                                (1/reverse (fsemaphore-queue-tail fs_0)))
                                (set-fsemaphore-queue-tail! fs_0 null)
                                (loop_0))
                              (set-fsemaphore-c! fs_0 1))))))))
