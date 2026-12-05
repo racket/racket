@@ -143,22 +143,24 @@
     (assert-not-in-engine-uninterrupted 'engine-block)
     (timer-interrupt-handler void)
     (let ([complete-or-expire (current-engine-complete-or-expire)]
-          [cell-state (current-engine-cell-state)]
-          [remain-ticks (let ([n (set-timer 0)])
-                          (if timeout? 0 n))])
+          [cell-state (current-engine-cell-state)])
       (unless complete-or-expire
         (error 'engine-block "not currently running an engine"))
-      (start-implicit-engine-uninterrupted 'engine-block)
-      (call-with-current-metacontinuation
-       (lambda (saves)
-         (end-implicit-engine-uninterrupted 'engine-block)
-         (current-engine-complete-or-expire #f)
-         (current-engine-cell-state empty-engine-cell-state)
-         (complete-or-expire (create-engine saves
-                                            (lambda (prefix) (prefix))
-                                            cell-state)
-                             #f
-                             remain-ticks))))]
+      ;; Clear before `set-timer`, which can run a GC that would
+      ;; otherwise restart the timer for a running engine
+      (current-engine-complete-or-expire #f)
+      (let ([remain-ticks (let ([n (set-timer 0)])
+                            (if timeout? 0 n))])
+        (start-implicit-engine-uninterrupted 'engine-block)
+        (call-with-current-metacontinuation
+         (lambda (saves)
+           (end-implicit-engine-uninterrupted 'engine-block)
+           (current-engine-cell-state empty-engine-cell-state)
+           (complete-or-expire (create-engine saves
+                                              (lambda (prefix) (prefix))
+                                              cell-state)
+                               #f
+                               remain-ticks)))))]
    [() (engine-block #f)]))
 
 (define (engine-block/timeout)
@@ -181,12 +183,13 @@
   (let ([complete-or-expire (current-engine-complete-or-expire)])
     (unless complete-or-expire
       (error 'engine-return "not currently running an engine"))
+    ;; Clear before `set-timer`, as in `engine-block`
+    (current-engine-complete-or-expire #f)
     (let ([remain-ticks (set-timer 0)])
       (start-implicit-engine-uninterrupted 'block)
       (call-with-current-metacontinuation
        (lambda (ignored-saves)
          (end-implicit-engine-uninterrupted 'block)
-         (current-engine-complete-or-expire #f)
          (current-engine-cell-state empty-engine-cell-state)
          (complete-or-expire #f results remain-ticks))))))
 
