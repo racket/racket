@@ -835,6 +835,8 @@
   ;; Intended to speed up reuse of a linklet in exchange for not being
   ;; able to serialize anymore
   (define (eval-linklet linklet)
+    (unless (linklet? linklet)
+      (raise-argument-error 'eval-linklet "linklet?" linklet))
     (case (linklet-preparation linklet)
       [(faslable)
        (set-linklet-code linklet (linklet-code linklet) 'lazy)]
@@ -1225,9 +1227,19 @@
 
   ;; An instance represents the instantiation of a linklet
   (define-record-type (instance new-instance instance?)
-    (fields name
-            data
+    (fields (immutable name unsafe-instance-name)
+            (immutable data unsafe-instance-data)
             hash)) ; symbol -> variable
+
+  (define (instance-name i)
+    (unless (instance? i)
+      (raise-argument-error 'instance-name "instance?" i))
+    (unsafe-instance-name i))
+
+  (define (instance-data i)
+    (unless (instance? i)
+      (raise-argument-error 'instance-data "instance?" i))
+    (unsafe-instance-data i))
 
   (define-record-type data-with-describes
     (fields data
@@ -1246,6 +1258,9 @@
         (let loop ([content content])
           (cond
            [(null? content) (void)]
+           [(null? (cdr content))
+            (raise-arguments-error 'make-instance "value missing for variable name"
+                                   "variable name" (car content))]
            [else
             (let ([name (car content)])
               (eq-hashtable-set! raw-ht (car content) (make-variable (cadr content) name name constance inst-box)))
@@ -1253,6 +1268,8 @@
         inst)]))
 
   (define (instance-variable-names i)
+    (unless (instance? i)
+      (raise-argument-error 'instance-variable-names "instance?" i))
     (#%filter values
               (hash-map (instance-hash i)
                         (lambda (k v) (and (not (eq? (variable-val v) variable-undefined))
@@ -1261,6 +1278,8 @@
   (define instance-variable-value
     (case-lambda
      [(i sym fail-k)
+      (unless (instance? i)
+        (raise-argument-error 'instance-variable-value "instance?" i))
       (let* ([var (hash-ref (instance-hash i) sym variable-undefined)]
              [v (if (eq? var variable-undefined)
                     variable-undefined
@@ -1322,10 +1341,14 @@
   (define variable-reference->instance
     (case-lambda
      [(vr ref?)
+      (unless (variable-reference? vr)
+        (raise-argument-error 'variable-reference->instance "variable-reference?" vr))
       (if ref?
           (variable-reference-instance vr)
           (variable-reference->instance vr))]
      [(vr)
+      (unless (variable-reference? vr)
+        (raise-argument-error 'variable-reference->instance "variable-reference?" vr))
       (let ([v (variable-reference-var-or-info vr)])
         (cond
          [(not v) ;; anonymous
