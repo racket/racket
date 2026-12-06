@@ -1829,6 +1829,33 @@
   (kill-thread c)
   (close-all))
 
+;; ----------------------------------------
+;; A break that arrives just after `engine-run` gets the engine's
+;; can-stop lock must not leave the lock held
+
+(let ()
+  (local-require racket/engine)
+  (define go (make-semaphore))
+  (define runner #f)
+  (define e
+    (engine (lambda (enable-stop)
+              (enable-stop #f)
+              (semaphore-post go) ; runner wants to stop the engine
+              (sleep 0.1) ; let the runner wait for the lock
+              (enable-stop #t) ; hands the lock to the runner...
+              (break-thread runner) ; ... which is broken before it runs
+              (let loop () (loop)))))
+  (define t1 (thread (lambda ()
+                       (set! runner (current-thread))
+                       (with-handlers ([exn:break? void])
+                         (engine-run go e)))))
+  (test t1 sync/timeout 5 t1)
+  (define t2 (thread (lambda () (engine-run 0.01 e))))
+  (test t2 sync/timeout 5 t2)
+  (kill-thread t1)
+  (kill-thread t2)
+  (engine-kill e))
+
 ; --------------------
 
 (report-errs)

@@ -56,8 +56,15 @@
 (define (engine-run timeout w)
   (log "engine-run called" w)
   (if (engine-object-worker w)
-    (let ([can-stop-lock (engine-object-can-stop-lock w)]
-          [worker (engine-object-worker w)])
+    (let* ([can-stop-lock (engine-object-can-stop-lock w)]
+           [worker (engine-object-worker w)]
+           [suspend-worker
+            (lambda ()
+              ;; Disable breaks so that a break cannot leave the lock held
+              (parameterize-break #f
+                (semaphore-wait/enable-break can-stop-lock)
+                (thread-suspend worker)
+                (semaphore-post can-stop-lock)))])
       (thread-resume worker)
       (dynamic-wind
         void
@@ -68,10 +75,8 @@
                                           (alarm-evt (+ timeout (current-inexact-milliseconds))))
                                       (lambda (x)
                                         (log "alarm woke up, waiting to suspend engine" w)
-                                        (semaphore-wait can-stop-lock)
-                                        (log "suspending engine" w)
-                                        (thread-suspend worker)
-                                        (semaphore-post can-stop-lock)
+                                        (suspend-worker)
+                                        (log "suspended engine" w)
                                         #f))
                             (wrap-evt (engine-object-done-ch w)
                                       (lambda (res)
@@ -88,9 +93,7 @@
         (lambda ()
           (when (thread-running? worker)
             (log "engine escape via break" w)
-            (semaphore-wait can-stop-lock)
-            (thread-suspend worker)
-            (semaphore-post can-stop-lock)))))
+            (suspend-worker)))))
     #t))
 
 ;; engine-result : X-engine-object -> X
