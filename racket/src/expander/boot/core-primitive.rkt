@@ -232,7 +232,7 @@
                       current-module-declare-source
                       
                       current-namespace
-                      namespace-module-registry
+                      (rename safe-namespace-module-registry namespace-module-registry)
                       namespace?
                       
                       variable-reference->empty-namespace

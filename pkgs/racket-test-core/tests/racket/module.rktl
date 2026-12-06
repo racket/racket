@@ -4915,5 +4915,10 @@ case of module-leve bindings; it doesn't cover local bindings.
     (test 'y dynamic-require ''ucpp-z 'z)))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Primitive accessors check their arguments
+
+(err/rt-test ((dynamic-require ''#%kernel 'namespace-module-registry) 0))
+
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (report-errs)

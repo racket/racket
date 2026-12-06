@@ -13,6 +13,7 @@
          namespace?
          current-namespace
          namespace-module-registry
+         safe-namespace-module-registry
          namespace-phase
          namespace-0-phase
          namespace-root-namespace
@@ -85,6 +86,14 @@
 (struct definitions (variables      ; linklet instance
                      transformers)  ; sym -> val
   #:authentic)
+
+(define safe-namespace-module-registry
+  (let ([namespace-module-registry
+         (lambda (ns)
+           (unless (namespace? ns)
+             (raise-argument-error 'namespace-module-registry "namespace?" ns))
+           (namespace-module-registry ns))])
+    namespace-module-registry))
 
 (define (make-namespace)
   (new-namespace))

@@ -16905,6 +16905,15 @@
   (|#%name| definitions-variables (record-accessor struct:definitions 0)))
 (define definitions-transformers
   (|#%name| definitions-transformers (record-accessor struct:definitions 1)))
+(define safe-namespace-module-registry
+  (|#%name|
+   namespace-module-registry
+   (lambda (ns_0)
+     (begin
+       (if (1/namespace? ns_0)
+         (void)
+         (raise-argument-error 'namespace-module-registry "namespace?" ns_0))
+       (1/namespace-module-registry ns_0)))))
 (define make-namespace (lambda () (new-namespace.1 #t unsafe-undefined #f)))
 (define new-namespace.1
   (|#%name|
@@ -64821,6 +64830,15 @@
   (|#%name| special-comment? (record-predicate struct:special-comment)))
 (define 1/special-comment-value
   (|#%name| special-comment-value (record-accessor struct:special-comment 0)))
+(define safe-special-comment-value
+  (|#%name|
+   special-comment-value
+   (lambda (v_0)
+     (begin
+       (if (1/special-comment? v_0)
+         (void)
+         (raise-argument-error 'special-comment-value "special-comment?" v_0))
+       (1/special-comment-value v_0)))))
 (define finish_2508
   (make-struct-type-install-properties
    '(readtable)
@@ -77250,7 +77268,7 @@
    'variable-reference-add-attach-dependency!
    'read-syntax
    'read-syntax/recursive))
-(define effect_2354
+(define effect_1763
   (begin
     (void
      (begin
@@ -77706,7 +77724,7 @@
        (add-core-primitive!.1
         #f
         'namespace-module-registry
-        1/namespace-module-registry)
+        safe-namespace-module-registry)
        (add-core-primitive!.1 #f 'namespace? 1/namespace?)
        (add-core-primitive!.1
         #f
@@ -78192,7 +78210,7 @@
    'make-special-comment
    1/make-special-comment
    'special-comment-value
-   1/special-comment-value))
+   safe-special-comment-value))
 (define main-primitives
   (hasheq
    'eval
