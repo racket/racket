@@ -1031,7 +1031,9 @@
   (define-struct (t3 t) (c) #:prefab)
   (test '(t . 2) prefab-struct-type-key+field-count struct:t)
   (test #f prefab-struct-type-key+field-count struct:t2)
-  (test '((t3 t 2) . 3) prefab-struct-type-key+field-count struct:t3))
+  (test '((t3 t 2) . 3) prefab-struct-type-key+field-count struct:t3)
+  (test '(t . 2) prefab-struct-type-key+field-count (chaperone-struct-type struct:t void void void))
+  (test #f prefab-struct-type-key+field-count (chaperone-struct-type struct:t2 void void void)))
 
 ;; ------------------------------------------------------------
 ;; Sealed

@@ -6,7 +6,7 @@
 
 (define/who (prefab-struct-type-key+field-count rtd)
   (check who struct-type? rtd)
-  (getprop (record-type-uid rtd) 'prefab-key+count #f))
+  (getprop (record-type-uid (strip-impersonator rtd)) 'prefab-key+count #f))
 
 (define/who (prefab-key->struct-type key field-count)
   (check-integer who 0 max-struct-field-count field-count)
