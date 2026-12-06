@@ -6947,7 +6947,22 @@ static zuo_t *zuo_string_sha256(zuo_t *str) {
 
 #ifndef ZUO_EMBEDDED
 
-#if defined(__linux__)
+#if defined(TERMUX_VERSION)
+
+# include <stdlib.h>
+
+static char *zuo_self_path_c(const char *exec_file) {
+  char *s = getenv("TERMUX_EXEC__PROC_SELF_EXE");
+  ssize_t len = strlen(s);;
+  char *ss = malloc(len);
+  strncpy(ss, s, len);
+
+  ZUO_UNUSED(exec_file);
+
+  return ss;
+}
+
+#elif defined(__linux__)
 
 # include <errno.h>
 # include <unistd.h>

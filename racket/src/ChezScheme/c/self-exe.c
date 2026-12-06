@@ -228,7 +228,18 @@ static char *get_self_path_platform() {
 
 #if defined(__linux__) || defined(__CYGWIN__) || defined(__gnu_hurd__)
 #define HAVE_GET_SELF_PATH_PLATFORM
+#if defined(TERMUX_VERSION)
+#include <stdlib.h>
+static char *get_self_path_platform() {
+  char *s = getenv("TERMUX_EXEC__PROC_SELF_EXE");
+  ssize_t len = strlen(s);;
+  char *ss = malloc(len);
+  strncpy(ss, s, len);
+  return ss;
+}
+#elif
 static char *get_self_path_platform() { return copy_string("/proc/self/exe"); }
+#endif
 #endif
 
 #if defined(__minix) || defined(__DragonFly__) ||       \
