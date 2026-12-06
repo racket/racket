@@ -1207,6 +1207,8 @@
                   (when set?
                     (unless (or (not chaperone?) (chaperone-of? new-v-or-wrap v))
                       (raise-chaperone-error who "value" v new-v-or-wrap))))
+                (unless set?
+                  (check who (procedure-arity-includes/c 3) new-v-or-wrap))
                 ;; Recur...
                 (let ([r (loop next-ht get-k new-k (if set? new-v-or-wrap none))])
                   ;; In `ref` mode, `r` is the result value (hash-ref) or key (hash-ref-key).
@@ -1222,7 +1224,7 @@
                      procs)]
                    [(eq? r none) none]
                    [else
-                    (let ([new-r (new-v-or-wrap next-ht new-k r)])
+                    (let ([new-r (|#%app| new-v-or-wrap next-ht new-k r)])
                       (when chaperone?
                         (unless (chaperone-of? new-r r)
                           (raise-chaperone-error who what-r r new-r)))
