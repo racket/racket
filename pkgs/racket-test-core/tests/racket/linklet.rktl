@@ -123,5 +123,16 @@
   (err/rt-test (variable-reference->module-source vr)))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Argument checking
+
+(err/rt-test (instance-name 0))
+(err/rt-test (instance-data 0))
+(err/rt-test (instance-variable-names 0))
+(err/rt-test (instance-variable-value 0 'x))
+(err/rt-test (eval-linklet 0))
+(err/rt-test (variable-reference->instance 0))
+(err/rt-test (make-instance 'i #f #f 'x))
+
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (report-errs)

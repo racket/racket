@@ -3,6 +3,8 @@
   (string->utf8 (symbol->string (machine-type))))
 
 (define (linklet-cross-machine-type l)
+  (unless (linklet? l)
+    (raise-argument-error 'linklet-cross-machine-type "linklet?" l))
   (let ([prep (linklet-preparation l)])
     (and (pair? prep) (cdr prep))))
 
