@@ -1811,6 +1811,16 @@
   (err/rt-test (ctype-scheme->c "ab"))
   (err/rt-test (ffi-lib-name "ab")))
 
+(let ()
+  (local-require (only-in '#%foreign ffi-obj-lib ffi-obj-name make-cstruct-type
+                          ffi2-ptr->cpointer ffi2-ptr->uintptr))
+  (err/rt-test (ffi-obj-lib "ab"))
+  (err/rt-test (ffi-obj-name "ab"))
+  (err/rt-test (make-cstruct-type 0))
+  (when (eq? 'chez-scheme (system-type 'vm))
+    (err/rt-test (ffi2-ptr->cpointer "ab"))
+    (err/rt-test (ffi2-ptr->uintptr "ab"))))
+
 ;; ----------------------------------------
 
 (report-errs)

@@ -614,6 +614,12 @@
    [(types abi) (make-cstruct-type types abi #f 'atomic)]
    [(types abi alignment) (make-cstruct-type types abi alignment 'atomic)]
    [(types abi alignment malloc-mode)
+    (check 'make-cstruct-type (lambda (l)
+                                (and (pair? l)
+                                     (list? l)
+                                     (andmap ctype? l)))
+           :contract "(non-empty-listof ctype?)"
+           types)
     (let ([make-decls
            (lambda (id next!-id)
              (let-values ([(reps decls) (types->reps types next!-id)])
@@ -921,10 +927,12 @@
             (lambda (ptr)
               (make-ftype-pointer ptr_t (ffi-ptr->address ptr)))))
 
-(define (ffi-obj-name obj)
+(define/who (ffi-obj-name obj)
+  (check who ffi-obj? obj)
   (cpointer/ffi-obj-name obj))
 
-(define (ffi-obj-lib obj)
+(define/who (ffi-obj-lib obj)
+  (check who ffi-obj? obj)
   (cpointer/ffi-obj-lib obj))
 
 (define ffi-get-lib
@@ -2267,10 +2275,12 @@
 (define (cpointer->ffi2-ptr who p)
   (cptr->fptr who p))
 
-(define (ffi2-ptr->cpointer p)
+(define/who (ffi2-ptr->cpointer p)
+  (check who ffi2-ptr? p)
   (fptr->cptr p))
 
-(define (ffi2-ptr->uintptr p)
+(define/who (ffi2-ptr->uintptr p)
+  (check who ffi2-ptr? p)
   (ftype-pointer-address p))
 
 (define (ffi2-uintptr->ptr i)
