@@ -867,7 +867,9 @@
   (cond
    [(intmap? ht)
     (check-i 'hash-iterate-next i)
-    (intmap-iterate-next ht i)]
+    ;; like a mutable table, return #f for a position past the end
+    (and (< i (intmap-count ht))
+         (intmap-iterate-next ht i))]
    [(locked-iterable-hash? ht)
     (check-i 'hash-iterate-next i)
     (locked-iterable-hash-iterate-next ht i)]
