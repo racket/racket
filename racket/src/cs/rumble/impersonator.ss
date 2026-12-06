@@ -875,10 +875,15 @@
   (let ([struct-impersonator-hash-code
          (lambda (c hash-code mode)
            (let ([eq+hash (struct-equal+hash-property-ref (#%$record-type-descriptor (impersonator-val c)) #f)])
-             (let ([rec-hash (equal+hash-hash-code-proc eq+hash)])
-               (if (equal+hash-supports-mode? eq+hash)
-                   (rec-hash c hash-code mode)
-                   (rec-hash c hash-code)))))])
+             (cond
+               [(not eq+hash)
+                ;; opaque, so hash like the impersonated value
+                (hash-code (impersonator-val c))]
+               [else
+                (let ([rec-hash (equal+hash-hash-code-proc eq+hash)])
+                  (if (equal+hash-supports-mode? eq+hash)
+                      (rec-hash c hash-code mode)
+                      (rec-hash c hash-code)))])))])
     (let ([add (lambda (rtd)
                  (struct-set-equal-mode+hash! rtd
                                               #f
