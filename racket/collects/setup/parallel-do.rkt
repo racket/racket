@@ -295,7 +295,12 @@
              (match node-worker
                [(list node wrkr)
                 (handle-evt
-                 (wrkr/out wrkr) 
+                 (if use-places?
+                     ;; a dead place sends nothing, so report EOF:
+                     (choice-evt (wrkr/out wrkr)
+                                 (wrap-evt (place-dead-evt (wrkr/out wrkr))
+                                           (λ (_) eof)))
+                     (wrkr/out wrkr))
                  (λ (e)
                     (let ([msg
                            (with-handlers* ([exn:fail? (lambda (e) 
