@@ -488,7 +488,9 @@
 (define (set-make-place-ports+fds! proc)
   (set! make-place-ports+fds proc))
 
-(define (place-pumper-threads p vec)
+(define/who (place-pumper-threads p vec)
+  (check who place? p)
+  (check who vector? vec)
   (set-place-pumpers! p vec))
 
 (void (set-place-custodian-procs!

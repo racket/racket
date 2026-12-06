@@ -16623,7 +16623,15 @@
 (define 1/place-pumper-threads
   (|#%name|
    place-pumper-threads
-   (lambda (p_0 vec_0) (set-place-pumpers! p_0 vec_0))))
+   (lambda (p_0 vec_0)
+     (begin
+       (if (1/place? p_0)
+         (void)
+         (raise-argument-error 'place-pumper-threads "place?" p_0))
+       (if (vector? vec_0)
+         (void)
+         (raise-argument-error 'place-pumper-threads "vector?" vec_0))
+       (set-place-pumpers! p_0 vec_0)))))
 (define effect_2262
   (begin
     (void
