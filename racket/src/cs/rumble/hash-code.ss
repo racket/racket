@@ -142,7 +142,7 @@
 (define (recur-hash-loop x burn hc mode recur) ; hc should be 0 or already mixed
   (if recur
       (let ([burn (fx+ burn 2)])
-        (let ([hc (fx+/wraparound hc (->fx/checked 'equal-hash-code (recur x)))])
+        (let ([hc (fx+/wraparound hc (->fx/checked 'equal-hash-code (|#%app| recur x)))])
           (values hc burn)))
       (equal-hash-loop x burn hc mode recur)))
 
