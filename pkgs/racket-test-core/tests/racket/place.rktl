@@ -70,6 +70,8 @@
 
   (err/rt-test (place-wait 1))
   (err/rt-test (place-wait void))
+  (err/rt-test ((dynamic-require ''#%place 'place-pumper-threads) 0 (vector #f #f #f)))
+  (err/rt-test ((dynamic-require ''#%place 'place-pumper-threads) p 0))
   (test 99 place-wait p)
   (test 99 place-wait p))
 
