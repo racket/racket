@@ -1240,5 +1240,17 @@
     (black-box ht)))
 
 ;; ----------------------------------------
+;; `recur` for `equal-hash-code/recur` can be any procedure
+
+(let ()
+  (struct ap (f) #:property prop:procedure 0)
+  (define (as-kw f) (make-keyword-procedure (lambda (kws kw-args x) (f x))))
+  (define (recur x) 0)
+  (test (equal-hash-code/recur (vector 1) recur)
+        equal-hash-code/recur (vector 1) (ap recur))
+  (test (equal-always-hash-code/recur (vector-immutable 1) recur)
+        equal-always-hash-code/recur (vector-immutable 1) (as-kw recur)))
+
+;; ----------------------------------------
 
 (report-errs)
