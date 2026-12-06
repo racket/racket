@@ -2559,6 +2559,25 @@
                 "  original: 5\n"
                 "  received: 6")))
 
+;; Check that a `ref` wrapper result must be a 3-argument procedure,
+;; which can be an applicable structure:
+
+(let ()
+  (struct wrap () #:property prop:procedure (λ (self h k v) v))
+  (define (make wrapper)
+    (chaperone-hash (make-hash '((a . 0)))
+                    (λ (h k) (values k wrapper))
+                    (λ (h k v) (values k v))
+                    (λ (h k) k)
+                    (λ (h k) k)))
+  (err/rt-test (hash-ref (make 'not-a-procedure) 'a)
+               exn:fail:contract?
+               #rx"procedure-arity-includes/c 3")
+  (err/rt-test (hash-ref (make (λ (h k) 'bad)) 'a)
+               exn:fail:contract?
+               #rx"procedure-arity-includes/c 3")
+  (test 0 hash-ref (make (wrap)) 'a))
+
 ;; ----------------------------------------
 
 ;; Check broken key impersonator:
