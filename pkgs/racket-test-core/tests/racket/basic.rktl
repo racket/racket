@@ -1321,6 +1321,7 @@
 (unless 64-bit-machine?
   (err/rt-test (make-bytes 500000000000000 45) exn:fail:out-of-memory?)) ;; bignum on 32-bit machines
 (err/rt-test (make-bytes 50000000000000000000 45) exn:fail:out-of-memory?)  ;; bignum on 64-bit machines
+(err/rt-test (make-shared-bytes 50000000000000000000 45) exn:fail:out-of-memory?)
 
 
 (define f (make-bytes 3 (char->integer #\*)))
