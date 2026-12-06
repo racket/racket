@@ -1676,5 +1676,10 @@
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+;; Accessors check their arguments
+(err/rt-test (special-comment-value 0))
+
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
 ;; readtable has `report-errs`:
 (load-relative "readtable.rktl")
