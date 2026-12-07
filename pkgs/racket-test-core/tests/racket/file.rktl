@@ -2032,6 +2032,18 @@
     (do-once #f "::1")
     (do-once #t "::1")))
 
+;; A failure to bind the requested local address must be reported as an
+;; exception and must not leave the runtime in a broken state
+(let* ([l (tcp-listen 0 5 #f "127.0.0.1")]
+       [pn (listen-port l)])
+  (err/rt-test (tcp-connect "127.0.0.1" pn "127.0.0.1" pn) exn:fail:network?)
+  (err/rt-test (tcp-connect "127.0.0.1" pn #f pn) exn:fail:network?)
+  ;; scheduler still works (used to fail with "deschedule ... in atomic mode")
+  (test 'alive sync (let ([ch (make-channel)])
+                      (thread (lambda () (channel-put ch 'alive)))
+                      ch))
+  (tcp-close l))
+
 (test #f tcp-port? (current-input-port))
 (test #f tcp-port? (current-output-port))
 
