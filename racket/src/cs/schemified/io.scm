@@ -17859,11 +17859,15 @@
                    converter12_0))
                 (begin
                   (if (let ((or-part_0 (not dest-bstr9_0)))
-                        (if or-part_0 or-part_0 (bytes? dest-bstr9_0)))
+                        (if or-part_0
+                          or-part_0
+                          (if (bytes? dest-bstr9_0)
+                            (not (immutable? dest-bstr9_0))
+                            #f)))
                     (void)
                     (raise-argument-error
                      'bytes-convert-end
-                     "(or/c #f bytes?)"
+                     "(or/c (and/c bytes? (not/c immutable?)) #f)"
                      dest-bstr9_0))
                   (begin
                     (if (exact-nonnegative-integer? dest-start-pos10_0)
@@ -40656,6 +40660,12 @@
   (lambda (who_0 u_0 bstr_0 start_0 end_0)
     (begin
       (if (1/udp? u_0) (void) (raise-argument-error who_0 "udp?" u_0))
+      (if (if (bytes? bstr_0) (not (immutable? bstr_0)) #f)
+        (void)
+        (raise-argument-error
+         who_0
+         "(and/c bytes? (not/c immutable?))"
+         bstr_0))
       (check-bstr who_0 bstr_0 start_0 end_0))))
 (define do-udp-maybe-receive!.1
   (|#%name|
