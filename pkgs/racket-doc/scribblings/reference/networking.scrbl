@@ -475,7 +475,7 @@ Like @racket[udp-send], except that breaks are enabled like
 
 
 @defproc[(udp-receive! [udp-socket udp?]
-                       [bstr (and/c bytes? (not immutable?))]
+                       [bstr (and/c bytes? (not/c immutable?))]
                        [start-pos exact-nonnegative-integer? 0]
                        [end-pos exact-nonnegative-integer? (bytes-length bstr)])
          (values exact-nonnegative-integer?
@@ -502,7 +502,7 @@ if @racket[end-pos] is less than @racket[start-pos] or greater than
 the length of @racket[bstr], the @exnraise[exn:fail:contract].}
 
 @defproc[(udp-receive!* [udp-socket udp?]
-                       [bstr (and/c bytes? (not immutable?))]
+                       [bstr (and/c bytes? (not/c immutable?))]
                        [start-pos exact-nonnegative-integer? 0]
                        [end-pos exact-nonnegative-integer? (bytes-length bstr)])
          (values (or/c exact-nonnegative-integer? #f)
@@ -513,7 +513,7 @@ Like @racket[udp-receive!], except that it never blocks. If no
 datagram is available, the three result values are all @racket[#f].}
 
 @defproc[(udp-receive!/enable-break [udp-socket udp?]
-                       [bstr (and/c bytes? (not immutable?))]
+                       [bstr (and/c bytes? (not/c immutable?))]
                        [start-pos exact-nonnegative-integer? 0]
                        [end-pos exact-nonnegative-integer? (bytes-length bstr)])
          (values exact-nonnegative-integer?
@@ -613,7 +613,7 @@ unconnected, the @exnraise[exn:fail:network] during a synchronization
 attempt.}
 
 @defproc[(udp-receive!-evt [udp-socket udp?]
-                       [bstr (and/c bytes? (not immutable?))]
+                       [bstr (and/c bytes? (not/c immutable?))]
                        [start-pos exact-nonnegative-integer? 0]
                        [end-pos exact-nonnegative-integer? (bytes-length bstr)])
          evt?]{

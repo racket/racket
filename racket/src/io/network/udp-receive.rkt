@@ -69,6 +69,8 @@
 
 (define (check-receive! who u bstr start end)
   (check who udp? u)
+  (check who (lambda (v) (and (bytes? v) (not (immutable? v))))
+         #:contract "(and/c bytes? (not/c immutable?))" bstr)
   (check-bstr who bstr start end))
 
 ;; ----------------------------------------

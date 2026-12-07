@@ -263,6 +263,31 @@
      (err/rt-test (udp-receive!* udp1 (make-bytes 10) 2 12) exn:application:mismatch?)
      (err/rt-test (udp-receive!* udp1 (make-bytes 10) 2 0) exn:application:mismatch?)
 
+     ;; immutable byte strings are rejected before the socket is used
+     (let ([ib (bytes->immutable-bytes (make-bytes 10 (char->integer #\.)))]
+           [mb (make-bytes 10 0)]
+           [unbound (udp-open-socket "127.0.0.1")])
+       ;; on an unbound socket, the buffer check comes before the "not bound" error
+       (err/rt-test (udp-receive! unbound ib))
+       (err/rt-test (udp-receive!* unbound ib))
+       (err/rt-test (udp-receive!/enable-break unbound ib))
+       (err/rt-test (udp-receive!-evt unbound ib))
+       (udp-close unbound)
+       ;; a pending datagram is not consumed, and the buffer is not changed
+       (test (void) udp-send-to udp1 "127.0.0.1" port #"pending")
+       (sleep 0.05)
+       (err/rt-test (udp-receive!* udp2 ib))
+       (err/rt-test (udp-receive!* udp2 ib 0 0))
+       (err/rt-test (udp-receive!-evt udp2 ib))
+       (err/rt-test (udp-receive!* udp2 #"constant"))
+       (test #".........." values ib)
+       (test #t immutable? ib)
+       ;; a mutable buffer still receives it
+       (test (list 7 "127.0.0.1" #"pending\0\0\0")
+             (lambda ()
+               (let-values ([(n host port-no) (udp-receive!* udp2 mb)])
+                 (list n host mb)))))
+
 
      (test (void) udp-close udp1)
      (test (void) udp-close udp2)
