@@ -1286,6 +1286,11 @@ static rktio_connect_t *try_connect(rktio_t *rktio, rktio_connect_t *conn)
 
       return conn;
     }
+
+    /* bind() failed: record the error and close the socket that we opened,
+       instead of returning NULL with a stale error and a leaked descriptor */
+    get_socket_error();
+    closesocket(s);
   }
   
   return NULL;

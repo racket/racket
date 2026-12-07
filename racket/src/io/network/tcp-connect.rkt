@@ -79,7 +79,10 @@
                    (start-rktio)
                    (remove-trying-fd! conn-prog)
                    (define conn (connect-progress-conn conn-prog))
-                   (when conn
+                   ;; `conn` is a rktio error value (a vector, hence truthy) when
+                   ;; `rktio_start_connect` failed; there is nothing to stop then, and
+                   ;; passing the error value to `rktio_connect_stop` crashes the runtime.
+                   (when (and conn (not (rktio-error? conn)))
                      (rktio_connect_stop rktio conn))
                    (end-rktio))
                  ;; in uninterruptible mode, *not* rktio mode
@@ -87,6 +90,7 @@
                    (define conn (connect-progress-conn conn-prog))
                    (cond
                      [(rktio-error? conn)
+                      (set-connect-progress-conn! conn-prog #f)
                       (raise-connect-error conn)]
                      [else
                       (let loop ()
