@@ -147,7 +147,8 @@
                                [dest-start-pos 0]
                                [dest-end-pos (and (bytes? dest-bstr) (bytes-length dest-bstr))])
   (check who bytes-converter? converter)
-  (check who #:or-false bytes? dest-bstr)
+  (check who (lambda (d) (or (not d) (and (bytes? d) (not (immutable? d)))))
+         #:contract "(or/c (and/c bytes? (not/c immutable?)) #f)" dest-bstr)
   (check who exact-nonnegative-integer? dest-start-pos)
   (check who #:or-false exact-nonnegative-integer? dest-end-pos)
   (check-dest-range who dest-bstr dest-start-pos dest-end-pos)
