@@ -38244,7 +38244,11 @@
                                                            (connect-progress-conn
                                                             conn-prog_0)))
                                                       (begin
-                                                        (if conn_0
+                                                        (if (if conn_0
+                                                              (not
+                                                               (vector?
+                                                                conn_0))
+                                                              #f)
                                                           (|#%app|
                                                            rktio_connect_stop
                                                            (unsafe-place-local-ref
@@ -38257,8 +38261,12 @@
                                                        (connect-progress-conn
                                                         conn-prog_0)))
                                                   (if (vector? conn_0)
-                                                    (raise-connect-error_1
-                                                     conn_0)
+                                                    (begin
+                                                      (set-connect-progress-conn!
+                                                       conn-prog_0
+                                                       #f)
+                                                      (raise-connect-error_1
+                                                       conn_0))
                                                     (letrec*
                                                      ((loop_0
                                                        (|#%name|
