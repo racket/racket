@@ -79,6 +79,8 @@
         (validate (rx:cut-rx rx))]
        [(rx:reference? rx)
         (define n (rx:reference-n rx))
+        (unless (positive? n)
+          (regexp-error "backreference number must be at least 1"))
         (unless (n . <= . num-groups)
           (regexp-error "backreference number is larger than the highest-numbered cluster"))
         (define min-size (hash-ref group-sizes (sub1 n) #f))
