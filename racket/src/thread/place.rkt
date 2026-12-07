@@ -168,7 +168,11 @@
     (or (box-cas! canary #f #t)
         (box-cas! canary #t #t)
         (loop)))
-  (sandman-wakeup (place-wakeup-handle p)))
+  ;; If the place has already recorded a result, then its `rktio` has been
+  ;; (or is being) torn down, so its wakeup handle must not be touched --
+  ;; same guard as `wakeup-waiting`.
+  (unless (place-result p)
+    (sandman-wakeup (place-wakeup-handle p))))
 
 ;; called with place's lock held or for the current place
 (define (place-wait-activity p)
