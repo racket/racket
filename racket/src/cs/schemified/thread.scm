@@ -15888,8 +15888,10 @@
                   (let ((or-part_1 (unsafe-box*-cas! canary_0 #t #t)))
                     (if or-part_1 or-part_1 (loop_0)))))))))
          (loop_0))
-        (let ((h_0 (place-wakeup-handle p_0)))
-          (|#%app| (sandman-do-wakeup the-sandman) h_0))))))
+        (if (place-result p_0)
+          (void)
+          (let ((h_0 (place-wakeup-handle p_0)))
+            (|#%app| (sandman-do-wakeup the-sandman) h_0)))))))
 (define place-wait-activity
   (lambda (p_0) (|#%app| (sandman-do-sleep the-sandman) #f)))
 (define effect_2321
