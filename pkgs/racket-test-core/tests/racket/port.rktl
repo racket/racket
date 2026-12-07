@@ -2096,4 +2096,93 @@
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; read-*/peek-* must reject immutable destination buffers
+;;
+;; These procedures write into the destination buffer, so the
+;; destination must be mutable. `bytes-copy!' and `string-copy!'
+;; already enforce the same contract; the read/peek family did not.
+;; The check must happen before the port is touched, so a rejected
+;; call neither mutates the buffer nor consumes input.
+
+(let ()
+  (define (immutable-b) (bytes->immutable-bytes (bytes 97 98 99 100)))
+  (define (immutable-s) (string->immutable-string (string #\a #\b #\c #\d)))
+
+  (define (reject-bytes call)
+    (let ([b (immutable-b)] [in (open-input-bytes #"ZZ")])
+      (err/rt-test (call b in) exn:fail:contract? #rx"immutable")
+      (test #"abcd" b) ; buffer unchanged
+      (test #"ZZ" (read-bytes 2 in)))) ; input not consumed
+
+  (define (reject-string call)
+    (let ([s (immutable-s)] [in (open-input-string "ZZ")])
+      (err/rt-test (call s in) exn:fail:contract? #rx"immutable")
+      (test "abcd" s) ; buffer unchanged
+      (test "ZZ" (read-string 2 in)))) ; input not consumed
+
+  (reject-bytes (lambda (b in) (read-bytes! b in 0 2)))
+  (reject-bytes (lambda (b in) (read-bytes-avail! b in 0 2)))
+  (reject-bytes (lambda (b in) (read-bytes-avail!* b in 0 2)))
+  (reject-bytes (lambda (b in) (read-bytes-avail!/enable-break b in 0 2)))
+  (reject-bytes (lambda (b in) (peek-bytes! b 0 in 0 2)))
+  (reject-bytes (lambda (b in) (peek-bytes-avail! b 0 #f in 0 2)))
+  (reject-bytes (lambda (b in) (peek-bytes-avail!* b 0 #f in 0 2)))
+  (reject-bytes (lambda (b in) (peek-bytes-avail!/enable-break b 0 #f in 0 2)))
+  (reject-string (lambda (s in) (read-string! s in 0 2)))
+  (reject-string (lambda (s in) (peek-string! s 0 in 0 2)))
+
+  ;; A pipe port exercises the read-in method path (no data is copied
+  ;; into the destination until the method succeeds).
+  (let-values ([(in out) (make-pipe)])
+    (write-bytes #"ZZ" out)
+    (close-output-port out)
+    (define b (immutable-b))
+    (err/rt-test (read-bytes! b in 0 2) exn:fail:contract? #rx"immutable")
+    (test #"abcd" b)
+    (test #"ZZ" (read-bytes 2 in)))
+
+  (let-values ([(in out) (make-pipe)])
+    (write-bytes #"ZZ" out)
+    (close-output-port out)
+    (define b (immutable-b))
+    (err/rt-test (peek-bytes! b 0 in 0 2) exn:fail:contract? #rx"immutable")
+    (test #"abcd" b)
+    (test #"ZZ" (read-bytes 2 in)))
+
+  ;; The rejection must happen before the port is consulted: a closed
+  ;; port must still report the buffer-contract violation, not a
+  ;; closed-port error (the closed check is the first thing the
+  ;; internal reader does).
+  (let ([b (immutable-b)] [in (open-input-bytes #"ZZ")])
+    (close-input-port in)
+    (err/rt-test (read-bytes! b in 0 2) exn:fail:contract? #rx"immutable")
+    (test #"abcd" b))
+  (let ([s (immutable-s)] [in (open-input-string "ZZ")])
+    (close-input-port in)
+    (err/rt-test (read-string! s in 0 2) exn:fail:contract? #rx"immutable")
+    (test "abcd" s))
+
+  ;; Regression guard: mutable destinations still receive input.
+  (let ([b (make-bytes 4 97)] [in (open-input-bytes #"ZZ")])
+    (test 2 (read-bytes! b in 0 2))
+    (test #"ZZaa" b))
+  (let ([b (make-bytes 4 97)] [in (open-input-bytes #"ZZ")])
+    (test 2 (read-bytes-avail! b in 0 2))
+    (test #"ZZaa" b))
+  (let ([b (make-bytes 4 97)] [in (open-input-bytes #"ZZ")])
+    (test 2 (peek-bytes! b 0 in 0 2))
+    (test #"ZZaa" b)
+    (test #"ZZ" (read-bytes 2 in)))
+  (let ([b (make-bytes 4 97)] [in (open-input-bytes #"ZZ")])
+    (test 2 (peek-bytes-avail! b 0 #f in 0 2))
+    (test #"ZZaa" b))
+  (let ([s (make-string 4 #\a)] [in (open-input-string "ZZ")])
+    (test 2 (read-string! s in 0 2))
+    (test "ZZaa" s))
+  (let ([s (make-string 4 #\a)] [in (open-input-string "ZZ")])
+    (test 2 (peek-string! s 0 in 0 2))
+    (test "ZZaa" s)
+    (test "ZZ" (read-string 2 in))))
+
 (report-errs)

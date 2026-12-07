@@ -264,7 +264,8 @@
 
 (define/who (read-string! str [in (current-input-port)] [start-pos 0] [end-pos (and (string? str)
                                                                                     (string-length str))])
-  (check who string? str)
+  (check who (lambda (v) (and (string? v) (not (immutable? v))))
+         #:contract "(and/c string? (not/c immutable?))" str)
   (check who input-port? in)
   (check who exact-nonnegative-integer? start-pos)
   (check who exact-nonnegative-integer? end-pos)
@@ -318,7 +319,8 @@
 
 (define/who (peek-string! str skip-k [in (current-input-port)] [start-pos 0] [end-pos (and (string? str)
                                                                                            (string-length str))])
-  (check who string? str)
+  (check who (lambda (v) (and (string? v) (not (immutable? v))))
+         #:contract "(and/c string? (not/c immutable?))" str)
   (check who exact-nonnegative-integer? skip-k)
   (check who input-port? in)
   (check who exact-nonnegative-integer? start-pos)
