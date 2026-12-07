@@ -58,7 +58,7 @@
   
   (define input-pipe #f) ; `user-read-in` can redirect input
   
-  (define (protect-in dest-bstr dest-start dest-end copy? user-read-in)
+  (define (protect-in who dest-bstr dest-start dest-end copy? user-read-in)
     ;; We don't trust `user-read-in` to refrain from modifying its
     ;; byte-string argument after it returns, and the `user-read-in`
     ;; interface doesn't deal with start and end positions, so copy
@@ -71,6 +71,14 @@
               (not (= len dest-end)))
           (make-bytes (min len 8192))
           dest-bstr))
+    (define (copy-result n)
+      (when (exact-positive-integer? n)
+        (unless (n . <= . (bytes-length user-bstr))
+          (raise-arguments-error who "result integer is larger than the supplied byte string"
+                                 "result" n
+                                 "byte-string length" (bytes-length user-bstr)))
+        (bytes-copy! dest-bstr dest-start user-bstr 0 n))
+      n)
     (define n (user-read-in user-bstr))
     (cond
       [(eq? user-bstr dest-bstr)
@@ -79,15 +87,9 @@
        ;; a pipe is an evt, but it's a redirection, not an evt result
        n]
       [(evt? n)
-       (wrap-evt n
-                 (lambda (n)
-                   (when (exact-positive-integer? n)
-                     (bytes-copy! dest-bstr dest-start user-bstr 0 n))
-                   n))]
+       (wrap-evt n (lambda (v) (copy-result v)))]
       [else
-       (when (exact-positive-integer? n)
-         (bytes-copy! dest-bstr dest-start user-bstr 0 n))
-       n]))
+       (copy-result n)]))
 
   ;; with lock held, but may release and reacquire the lock if `r` is a pipe
   (define (check-read-result who r self dest-start dest-end #:peek? [peek? #f] #:ok-false? [ok-false? #f])
@@ -179,7 +181,7 @@
        (define r
          (parameterize-break #f
            (with-no-lock self
-             (protect-in dest-bstr dest-start dest-end copy? user-read-in))))
+             (protect-in '|user port read| dest-bstr dest-start dest-end copy? user-read-in))))
        (check-read-result '|user port read| r self dest-start dest-end)
        (cond
          [(pipe-input-port? r)
@@ -209,7 +211,7 @@
        (define r
          (parameterize-break #f
            (with-no-lock self
-             (protect-in dest-bstr dest-start dest-end copy?
+             (protect-in '|user port peek| dest-bstr dest-start dest-end copy?
                          (lambda (user-bstr) (user-peek-in user-bstr skip-k progress-evt))))))
        (check-read-result '|user port peek| r self dest-start dest-end #:peek? #t #:ok-false? progress-evt)
        (cond

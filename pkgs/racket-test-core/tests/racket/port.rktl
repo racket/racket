@@ -110,6 +110,25 @@
   (test 3 pipe-content-length (wrapped-in r))
   (test 3 pipe-content-length (wrapped-out w)))
 
+;; A custom port's read procedure that reports more bytes than fit is
+;; an error, and nothing is written outside the requested range
+(for ([evt? '(#f #t)])
+  (define dest (make-bytes 200 (char->integer #\.)))
+  (define in (make-input-port 'too-many
+                              (lambda (bstr)
+                                (if evt?
+                                    (wrap-evt always-evt (lambda (v) 170))
+                                    170))
+                              #f
+                              void))
+  (when (eq? 'chez-scheme (system-type 'vm))
+    ;; read directly into `dest` (BC can't set a custom port's buffer mode)
+    (file-stream-buffer-mode in 'none))
+  (err/rt-test (read-bytes-avail! dest in 2 5)
+               exn:fail:contract?
+               #rx"result integer is larger than the supplied byte string")
+  (test (make-bytes 195 (char->integer #\.)) subbytes dest 5))
+
 ;; A custom port's read procedure can redirect to a pipe, and a non-blocking
 ;; read should get bytes from the pipe right away, including when the
 ;; read procedure's argument is a fresh byte string (as when the port has

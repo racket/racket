@@ -28576,7 +28576,8 @@
                                         (let ((protect-in_0
                                                (|#%name|
                                                 protect-in
-                                                (lambda (dest-bstr_0
+                                                (lambda (who_0
+                                                         dest-bstr_0
                                                          dest-start_0
                                                          dest-end_0
                                                          copy?_0
@@ -28601,43 +28602,54 @@
                                                              (make-bytes
                                                               (min len_0 8192))
                                                              dest-bstr_0)))
-                                                      (let ((n_0
-                                                             (|#%app|
-                                                              user-read-in_0
-                                                              user-bstr_0)))
-                                                        (if (eq?
-                                                             user-bstr_0
-                                                             dest-bstr_0)
-                                                          n_0
-                                                          (if (pipe-input-port?*
-                                                               n_0)
+                                                      (let ((copy-result_0
+                                                             (|#%name|
+                                                              copy-result
+                                                              (lambda (n_0)
+                                                                (begin
+                                                                  (if (exact-positive-integer?
+                                                                       n_0)
+                                                                    (begin
+                                                                      (if (<=
+                                                                           n_0
+                                                                           (unsafe-bytes-length
+                                                                            user-bstr_0))
+                                                                        (void)
+                                                                        (raise-arguments-error
+                                                                         who_0
+                                                                         "result integer is larger than the supplied byte string"
+                                                                         "result"
+                                                                         n_0
+                                                                         "byte-string length"
+                                                                         (unsafe-bytes-length
+                                                                          user-bstr_0)))
+                                                                      (unsafe-bytes-copy!
+                                                                       dest-bstr_0
+                                                                       dest-start_0
+                                                                       user-bstr_0
+                                                                       0
+                                                                       n_0))
+                                                                    (void))
+                                                                  n_0)))))
+                                                        (let ((n_0
+                                                               (|#%app|
+                                                                user-read-in_0
+                                                                user-bstr_0)))
+                                                          (if (eq?
+                                                               user-bstr_0
+                                                               dest-bstr_0)
                                                             n_0
-                                                            (if (evt? n_0)
-                                                              (wrap-evt
-                                                               n_0
-                                                               (lambda (n_1)
-                                                                 (begin
-                                                                   (if (exact-positive-integer?
-                                                                        n_1)
-                                                                     (unsafe-bytes-copy!
-                                                                      dest-bstr_0
-                                                                      dest-start_0
-                                                                      user-bstr_0
-                                                                      0
-                                                                      n_1)
-                                                                     (void))
-                                                                   n_1)))
-                                                              (begin
-                                                                (if (exact-positive-integer?
-                                                                     n_0)
-                                                                  (unsafe-bytes-copy!
-                                                                   dest-bstr_0
-                                                                   dest-start_0
-                                                                   user-bstr_0
-                                                                   0
-                                                                   n_0)
-                                                                  (void))
-                                                                n_0)))))))))))
+                                                            (if (pipe-input-port?*
+                                                                 n_0)
+                                                              n_0
+                                                              (if (evt? n_0)
+                                                                (wrap-evt
+                                                                 n_0
+                                                                 (lambda (v_0)
+                                                                   (copy-result_0
+                                                                    v_0)))
+                                                                (copy-result_0
+                                                                 n_0))))))))))))
                                           (let ((check-read-result_0
                                                  (|#%name|
                                                   check-read-result
@@ -29009,6 +29021,7 @@
                                                                      (unsafe-end-atomic))
                                                                    (begin0
                                                                      (protect-in_0
+                                                                      '|user port read|
                                                                       dest-bstr_0
                                                                       dest-start_0
                                                                       dest-end_0
@@ -29137,6 +29150,7 @@
                                                                         (unsafe-end-atomic))
                                                                       (begin0
                                                                         (protect-in_0
+                                                                         '|user port peek|
                                                                          dest-bstr_0
                                                                          dest-start_0
                                                                          dest-end_0
