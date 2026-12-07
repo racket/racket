@@ -13616,9 +13616,12 @@
                        (if (bytes? bstr7_0) (unsafe-bytes-length bstr7_0) #f)
                        end-pos6_0)))
                 (begin
-                  (if (bytes? bstr7_0)
+                  (if (if (bytes? bstr7_0) (not (immutable? bstr7_0)) #f)
                     (void)
-                    (raise-argument-error 'read-bytes! "bytes?" bstr7_0))
+                    (raise-argument-error
+                     'read-bytes!
+                     "(and/c bytes? (not/c immutable?))"
+                     bstr7_0))
                   (if (1/input-port? in_0)
                     (void)
                     (raise-argument-error 'read-bytes! "input-port?" in_0))
@@ -13668,9 +13671,12 @@
             start-pos15_0
             end-pos16_0)
      (begin
-       (if (bytes? bstr13_0)
+       (if (if (bytes? bstr13_0) (not (immutable? bstr13_0)) #f)
          (void)
-         (raise-argument-error who12_0 "bytes?" bstr13_0))
+         (raise-argument-error
+          who12_0
+          "(and/c bytes? (not/c immutable?))"
+          bstr13_0))
        (if (1/input-port? in14_0)
          (void)
          (raise-argument-error who12_0 "input-port?" in14_0))
@@ -13944,9 +13950,12 @@
                        (if (bytes? bstr38_0) (unsafe-bytes-length bstr38_0) #f)
                        end-pos37_0)))
                 (begin
-                  (if (bytes? bstr38_0)
+                  (if (if (bytes? bstr38_0) (not (immutable? bstr38_0)) #f)
                     (void)
-                    (raise-argument-error 'peek-bytes! "bytes?" bstr38_0))
+                    (raise-argument-error
+                     'peek-bytes!
+                     "(and/c bytes? (not/c immutable?))"
+                     bstr38_0))
                   (if (exact-nonnegative-integer? skip-k39_0)
                     (void)
                     (raise-argument-error
@@ -14007,9 +14016,12 @@
             start-pos49_0
             end-pos50_0)
      (begin
-       (if (bytes? bstr45_0)
+       (if (if (bytes? bstr45_0) (not (immutable? bstr45_0)) #f)
          (void)
-         (raise-argument-error who44_0 "bytes?" bstr45_0))
+         (raise-argument-error
+          who44_0
+          "(and/c bytes? (not/c immutable?))"
+          bstr45_0))
        (if (exact-nonnegative-integer? skip-k46_0)
          (void)
          (raise-argument-error
@@ -14694,9 +14706,12 @@
                        (if (string? str47_0) (string-length str47_0) #f)
                        end-pos46_0)))
                 (begin
-                  (if (string? str47_0)
+                  (if (if (string? str47_0) (not (immutable? str47_0)) #f)
                     (void)
-                    (raise-argument-error 'read-string! "string?" str47_0))
+                    (raise-argument-error
+                     'read-string!
+                     "(and/c string? (not/c immutable?))"
+                     str47_0))
                   (if (1/input-port? in_0)
                     (void)
                     (raise-argument-error 'read-string! "input-port?" in_0))
@@ -14859,9 +14874,12 @@
                        (if (string? str71_0) (string-length str71_0) #f)
                        end-pos70_0)))
                 (begin
-                  (if (string? str71_0)
+                  (if (if (string? str71_0) (not (immutable? str71_0)) #f)
                     (void)
-                    (raise-argument-error 'peek-string! "string?" str71_0))
+                    (raise-argument-error
+                     'peek-string!
+                     "(and/c string? (not/c immutable?))"
+                     str71_0))
                   (if (exact-nonnegative-integer? skip-k72_0)
                     (void)
                     (raise-argument-error
