@@ -165,6 +165,7 @@
 (test #t variable-reference-constant? (#%variable-reference cons))
 (require (only-in ffi/unsafe _bool))
 (test #t variable-reference-constant? (#%variable-reference _bool))
+(err/rt-test (variable-reference-constant? 0))
 
 ;; ----------------------------------------
 
