@@ -1659,6 +1659,14 @@
 (err/rt-test (pregexp "(?(?") exn:fail? #rx"after `[(][?]")
 (err/rt-test (byte-pregexp #"(?(?") exn:fail? #rx"after `[(][?]")
 
+;; A backreference or conditional that names cluster 0 has no
+;; matching group (clusters are numbered from 1), so it must be
+;; rejected rather than reaching the matcher with a -1 index.
+(err/rt-test (pregexp "\\0") exn:fail? #rx"backreference number")
+(err/rt-test (byte-pregexp #"\\0") exn:fail? #rx"backreference number")
+(err/rt-test (pregexp "(?(0)a)") exn:fail? #rx"backreference number")
+(err/rt-test (byte-pregexp #"(?(0)a)") exn:fail? #rx"backreference number")
+
 (let ()
   (define out (open-output-bytes))
   (define infinite-voids

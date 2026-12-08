@@ -3144,6 +3144,10 @@
                                                             (rx:reference-n
                                                              rx_1)))
                                                        (begin
+                                                         (if (positive? n_0)
+                                                           (void)
+                                                           (regexp-error
+                                                            "backreference number must be at least 1"))
                                                          (if (<=
                                                               n_0
                                                               num-groups_0)
