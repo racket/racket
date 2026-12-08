@@ -26,6 +26,7 @@
                 [unused? #:mutable]       ; in case a `lambda` gets dropped completely
                 [can-tail-apply? #:mutable]   ; if any in vehicle can tail apply
                 [transitive-tail-applies #:mutable] ; table used for fixpoint calculation of `can-tail-apply?`
+                [can-tail-wcm? #:mutable]     ; if a `with-continuation-mark` can set a mark in the caller's frame
                 [can-leaf? #:mutable]))   ; never syncs runstack => GC-independent leaf
 
 (struct vehicle ([id #:mutable]
@@ -41,7 +42,7 @@
 (define (make-lam id e)
   (define-values (min-argc max-argc) (lambda-arity e))
   (define a-vehicle (vehicle id '() #f #f min-argc 0 0 #f #f))
-  (define a-lam (lam id e #f #f (make-hasheqv) 0 #f a-vehicle 0 #f #f #f #f #hasheq() #f))
+  (define a-lam (lam id e #f #f (make-hasheqv) 0 #f a-vehicle 0 #f #f #f #f #hasheq() #f #f))
   (set-vehicle-lams! a-vehicle (list a-lam))
   a-lam)
 
@@ -96,16 +97,24 @@
   (printf "vehicles: ~a\n" (hash-count vehicles))
   (printf "max vehicle size ~a\n" (for/fold ([n 0]) ([m (in-hash-values vehicles)])
                                     (max n m)))
-  ;; Fixpoint to determine tail-call behavior:
+  ;; Fixpoint to determine tail-call behavior, both whether a
+  ;; function can return a tail-call request and whether it can set
+  ;; a continuation mark in a tail position (which means in the frame
+  ;; of a direct, non-tail caller):
   (let loop ()
     (when (for*/fold ([changed? #f]) ([vehicle (in-hash-keys vehicles)]
                                       [lam (in-list (vehicle-lams vehicle))])
-            (or (and (not (lam-can-tail-apply? lam))
-                     (for/or ([other-lam (in-hash-keys (lam-transitive-tail-applies lam))])
-                       (and (lam-can-tail-apply? other-lam)
-                            (begin
-                              (set-lam-can-tail-apply?! lam #t)
-                              #t))))
+            (define (propagate! lam-flag? set-lam-flag?!)
+              (and (not (lam-flag? lam))
+                   (for/or ([other-lam (in-hash-keys (lam-transitive-tail-applies lam))])
+                     (and (lam-flag? other-lam)
+                          (begin
+                            (set-lam-flag?! lam #t)
+                            #t)))))
+            (define tail-apply-changed? (propagate! lam-can-tail-apply? set-lam-can-tail-apply?!))
+            (define tail-wcm-changed? (propagate! lam-can-tail-wcm? set-lam-can-tail-wcm?!))
+            (or tail-apply-changed?
+                tail-wcm-changed?
                 changed?))
       (loop)))
   ;; Reverse accumulated lams:

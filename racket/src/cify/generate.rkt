@@ -376,8 +376,13 @@
        (define simple-either? (or simple-key? simple-val?))
        (runstack-push! runstack wcm-key-id #:local? simple-either?)
        (runstack-push! runstack wcm-val-id #:local? simple-either?)
-       (unless (tail-return? ret)
-         (out "c_saved_mark_stack_t ~a_frame = c_push_mark_stack();" wcm-id))
+       (if (tail-return? ret)
+           ;; The mark goes in the current frame, which is the caller's
+           ;; frame if this function is called directly (not via
+           ;; `_scheme_apply`), so a direct caller must push a frame
+           (when in-lam
+             (set-lam-can-tail-wcm?! in-lam #t))
+           (out "c_saved_mark_stack_t ~a_frame = c_push_mark_stack();" wcm-id))
        (cond
          [(and simple-key? (not simple-val?))
           ;; Value first
@@ -849,16 +854,31 @@
        (lam-called-direct! known-target-lam)
        (lam-calls-non-immediate! in-lam)
        (runstack-sync! runstack) ; now argv == runstack
-       (return ret runstack
-               (let ([s (format "~a(~a, ~a~a)"
-                                (cify (vehicle-id (lam-vehicle known-target-lam))) n
-                                (runstack-stack-ref runstack)
-                                (if (vehicle-closure? (lam-vehicle known-target-lam))
-                                    (format ", ~a" (top-ref in-lam rator))
-                                    ""))])
-                 (if (lam-can-tail-apply? known-target-lam)
-                     (format "scheme_force_~avalue(~a)" (if (multiple-return? ret) "" "one_") s)
-                     s)))])
+       (define call-s
+         (let ([s (format "~a(~a, ~a~a)"
+                          (cify (vehicle-id (lam-vehicle known-target-lam))) n
+                          (runstack-stack-ref runstack)
+                          (if (vehicle-closure? (lam-vehicle known-target-lam))
+                              (format ", ~a" (top-ref in-lam rator))
+                              ""))])
+           (if (lam-can-tail-apply? known-target-lam)
+               (format "scheme_force_~avalue(~a)" (if (multiple-return? ret) "" "one_") s)
+               s)))
+       (cond
+         [(lam-can-tail-wcm? known-target-lam)
+          ;; The target can set a continuation mark in its tail position,
+          ;; so give it a fresh frame (as `_scheme_apply` would), and
+          ;; discard the frame's marks when the call returns
+          (define frame-id (genid 'c_call))
+          (define result-id (genid 'c_callret))
+          (out-open "{")
+          (out "c_saved_mark_stack_t ~a_frame = c_push_mark_stack();" frame-id)
+          (out "Scheme_Object *~a = ~a;" result-id call-s)
+          (out "c_pop_mark_stack(~a_frame);" frame-id)
+          (return ret runstack #:can-omit? #t result-id)
+          (out-close "}")]
+         [else
+          (return ret runstack call-s)])])
     (when declared-tmp? (out-close "}"))
     (runstack-pop! runstack (+ arg-push-count (if rator-id 1 0)))
     (when open? (out-close "}")))
