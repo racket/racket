@@ -65,7 +65,8 @@
 
 (define/who (read-bytes! bstr [in (current-input-port)] [start-pos 0] [end-pos (and (bytes? bstr)
                                                                                     (bytes-length bstr))])
-  (check who bytes? bstr)
+  (check who (lambda (v) (and (bytes? v) (not (immutable? v))))
+         #:contract "(and/c bytes? (not/c immutable?))" bstr)
   (check who input-port? in)
   (check who exact-nonnegative-integer? start-pos)
   (check who exact-nonnegative-integer? end-pos)
@@ -77,7 +78,8 @@
 (define (do-read-bytes-avail! who bstr in start-pos end-pos
                               #:zero-ok? [zero-ok? #f]
                               #:enable-break? [enable-break? #f])
-  (check who bytes? bstr)
+  (check who (lambda (v) (and (bytes? v) (not (immutable? v))))
+         #:contract "(and/c bytes? (not/c immutable?))" bstr)
   (check who input-port? in)
   (check who exact-nonnegative-integer? start-pos)
   (check who exact-nonnegative-integer? end-pos)
@@ -141,7 +143,8 @@
 
 (define/who (peek-bytes! bstr skip-k [in (current-input-port)] [start-pos 0] [end-pos (and (bytes? bstr)
                                                                                            (bytes-length bstr))])
-  (check who bytes? bstr)
+  (check who (lambda (v) (and (bytes? v) (not (immutable? v))))
+         #:contract "(and/c bytes? (not/c immutable?))" bstr)
   (check who exact-nonnegative-integer? skip-k)
   (check who input-port? in)
   (check who exact-nonnegative-integer? start-pos)
@@ -154,7 +157,8 @@
 (define (do-peek-bytes-avail! who bstr skip-k progress-evt in start-pos end-pos
                               #:zero-ok? [zero-ok? #f]
                               #:enable-break? [enable-break? #f])
-  (check who bytes? bstr)
+  (check who (lambda (v) (and (bytes? v) (not (immutable? v))))
+         #:contract "(and/c bytes? (not/c immutable?))" bstr)
   (check who exact-nonnegative-integer? skip-k)
   (check who (lambda (e) (or (not e) (progress-evt? e)))
          #:contract "(or/c #f progress-evt?)" progress-evt)

@@ -193,7 +193,7 @@ not modified at indices @math{@racket[start-pos]+m} through
   (printf "~s\n" buffer))
 ]
 
-@defproc[(read-bytes! [bstr bytes?]
+@defproc[(read-bytes! [bstr (and/c bytes? (not/c immutable?))]
                       [in input-port? (current-input-port)]
                       [start-pos exact-nonnegative-integer? 0]
                       [end-pos exact-nonnegative-integer? (bytes-length bstr)])
@@ -212,7 +212,7 @@ string, and returns the number of bytes read.
 ]
 }
 
-@defproc[(read-bytes-avail! [bstr bytes?]
+@defproc[(read-bytes-avail! [bstr (and/c bytes? (not/c immutable?))]
                             [in input-port? (current-input-port)]
                             [start-pos exact-nonnegative-integer? 0]
                             [end-pos exact-nonnegative-integer? (bytes-length bstr)])
@@ -240,7 +240,7 @@ it does not place characters in @racket[bstr]. Similarly,
 @racket[read-bytes-avail!] places only as many bytes into @racket[bstr]
 as are available before a special value in the port's stream.}
 
-@defproc[(read-bytes-avail!* [bstr bytes?]
+@defproc[(read-bytes-avail!* [bstr (and/c bytes? (not/c immutable?))]
                              [in input-port? (current-input-port)]
                              [start-pos exact-nonnegative-integer? 0]
                              [end-pos exact-nonnegative-integer? (bytes-length bstr)])
@@ -250,7 +250,7 @@ Like @racket[read-bytes-avail!], but returns @racket[0] immediately if
 no bytes (or specials) are available for reading and the end-of-file
 is not reached.}
 
-@defproc[(read-bytes-avail!/enable-break [bstr bytes?]
+@defproc[(read-bytes-avail!/enable-break [bstr (and/c bytes? (not/c immutable?))]
                                          [in input-port? (current-input-port)]
                                          [start-pos exact-nonnegative-integer? 0]
                                          [end-pos exact-nonnegative-integer? (bytes-length bstr)])

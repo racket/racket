@@ -1234,6 +1234,17 @@
     (test (void) bytes-close-converter c)
     (err/rt-test (bytes-convert c #"hello") exn:application:mismatch?)))
 
+;; bytes-convert-end rejects an immutable destination, like bytes-convert
+(let ([c (bytes-open-converter "UTF-8-permissive" "UTF-8")])
+  (err/rt-test (bytes-convert-end c (bytes->immutable-bytes (make-bytes 8))))
+  (bytes-close-converter c))
+;; with a converter that has a shift sequence (needs iconv)
+(let ([c (bytes-open-converter "UTF-8" "ISO-2022-JP")])
+  (when c
+    (bytes-convert c #"\343\201\202")
+    (err/rt-test (bytes-convert-end c (bytes->immutable-bytes (make-bytes 8))))
+    (bytes-close-converter c)))
+
 (define (bytes-encode-... from to)
   (lambda args
     (let ([c (bytes-open-converter from to)])
