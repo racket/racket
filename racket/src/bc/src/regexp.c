@@ -2145,6 +2145,8 @@ static int regdigit()
     } else
       break;
   }
+  if (posn == 0)
+    FAIL("backreference number must be at least 1");
   if (posn > regmaxbackposn)
     regmaxbackposn = posn;
   return posn;
