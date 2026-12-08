@@ -33,7 +33,7 @@
           
           variable-reference?
           variable-reference->instance
-          variable-reference-constant?
+          (rename [inline:variable-reference-constant? variable-reference-constant?])
           variable-reference-from-unsafe?
 
           add-cross-compiler!        ; not exported to racket
@@ -1316,8 +1316,8 @@
 
   ;; --------------------------------------------------
 
-  (define-record variable-reference (instance      ; the use-site instance
-                                     var-or-info)) ; the referenced variable, 'constant, 'mutable, #f, or primitive name
+  (define-record variable-reference ((immutable instance)      ; the use-site instance
+                                     (immutable var-or-info))) ; the referenced variable, 'constant, 'mutable, #f, or primitive name
               
   (define variable-reference->instance
     (case-lambda
@@ -1347,12 +1347,22 @@
               '|#%kernel|)]))]))
 
   (define (variable-reference-constant? vr)
+    (unless (variable-reference? vr)
+      (raise-argument-error 'variable-reference-constant? "variable-reference?" vr))
+    (unsafe-variable-reference-constant? vr))
+
+  (define (unsafe-variable-reference-constant? vr)
     (let ([v (variable-reference-var-or-info vr)])
       (cond
        [(variable? v)
         (and (variable-constance v) #t)]
        [(eq? v 'mutable) #f]
        [else (and v #t)])))
+
+  ;; Exported as `variable-reference-constant?`, so that a call can fold
+  (define-inline (variable-reference-constant? vr)
+    (variable-reference? vr)
+    (unsafe-variable-reference-constant? vr))
 
   (define (variable-reference-from-unsafe? vr)
     #f)
