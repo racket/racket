@@ -34,12 +34,12 @@
                      [local (or (current-load-relative-directory) (current-directory))]
                      [x-dir (or (and source 
                                      (file-exists? source)
-                                     (if dir?
-                                         (let-values ([(base file dir?)
-                                                       (split-path source)])
-                                           (and (path? base)
-                                                (path->complete-path base local)))
-                                         source))
+                                     (let ([source (path->complete-path source)])
+                                       (if dir?
+                                           (let-values ([(base file dir?)
+                                                         (split-path source)])
+                                             (and (path? base) base))
+                                           source)))
                                 (if dir?
                                     local
                                     (build-path local
@@ -57,8 +57,8 @@
                                                       #'main-collects-relative->path
                                                       #'collects-relative->path)])
                       (syntax/loc stx (relative->path 'd)))
-                    (with-syntax ([d (if (bytes? dir) dir (path->bytes dir))])
-                      (syntax/loc stx (bytes->path d)))))])
+                    (with-syntax ([d (if (bytes? dir) (bytes->path dir) dir)])
+                      (syntax/loc stx 'd))))])
          (let ([mpi (syntax-source-module stx)])
            (if mpi
                (with-syntax ([extract (if dir?

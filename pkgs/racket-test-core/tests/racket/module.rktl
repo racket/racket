@@ -4915,5 +4915,141 @@ case of module-leve bindings; it doesn't cover local bindings.
     (test 'y dynamic-require ''ucpp-z 'z)))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Reproducible .zo compilation and relative source paths for
+;; `this-expression-source-{directory,file}` and `define-runtime-path`
+
+(let ()
+  (local-require compiler/compile-file
+                 racket/file
+                 syntax/modread)
+  (define tmp (make-temporary-file "tesd-~a" 'directory))
+  (define d1 (build-path tmp "a"))
+  (define d2 (build-path tmp "b"))
+  (define d3 (build-path tmp "c"))
+  (define (norm-dir p) (path->directory-path (simplify-path p #f)))
+  (dynamic-wind
+    void
+    (lambda ()
+      (define test-src
+        (string-append
+         "#lang racket/base\n"
+         "(require (for-syntax racket/base racket/file racket/runtime-path)\n"
+         "         racket/runtime-path\n"
+         "         racket/private/this-expression-source-directory)\n"
+         "(begin-for-syntax (define-runtime-path p1 \"data.txt\"))\n"
+         "(define-syntax (get-ct stx) (datum->syntax stx (file->string p1)))\n"
+         "(define ct-val (get-ct))\n"
+         "(define-runtime-path p0 \"data.txt\")\n"
+         "(define src-file (this-expression-source-file))\n"
+         "(define src-dir (this-expression-source-directory))\n"
+         "(provide ct-val p0 src-file src-dir)\n"))
+      (for ([d (in-list (list d1 d2))])
+        (make-directory* d)
+        (call-with-output-file (build-path d "data.txt")
+          (lambda (o) (display "compile-data" o)))
+        (call-with-output-file (build-path d "test.rkt")
+          (lambda (o) (display test-src o))))
+      (make-directory* d3)
+      (call-with-output-file (build-path d3 "data.txt")
+        (lambda (o) (display "runtime-data" o)))
+
+      ;; Case 1: Relative path via compile-file under (current-directory dir)
+      (define (compile-rel-to-bytes dir #:machine [machine (system-type 'target-machine)])
+        (parameterize ([current-directory dir]
+                       [current-namespace (make-base-namespace)]
+                       [current-compile-target-machine machine])
+          (with-module-reading-parameterization
+            (lambda ()
+              (compile-file (build-path "test.rkt")
+                            (build-path "test_rkt.zo")))))
+        (file->bytes (build-path dir "test_rkt.zo")))
+
+      (define b1 (compile-rel-to-bytes d1))
+      (define b2 (compile-rel-to-bytes d2))
+      (test #t 'runtime-path-zo-reproducible (equal? b1 b2))
+
+      (define (check-relocated-bytes zo-bytes)
+        (define loaded
+          (parameterize ([current-load-relative-directory d3]
+                         [read-accept-compiled #t])
+            (read (open-input-bytes zo-bytes))))
+        (parameterize ([current-namespace (make-base-namespace)])
+          (eval loaded)
+          (test "compile-data" dynamic-require ''test 'ct-val)
+          (test (simplify-path (build-path d3 "data.txt") #f)
+                simplify-path (dynamic-require ''test 'p0) #f)
+          (test (simplify-path (build-path d3 "test.rkt") #f)
+                simplify-path (dynamic-require ''test 'src-file) #f)
+          (test (norm-dir d3)
+                norm-dir (dynamic-require ''test 'src-dir))))
+
+      (check-relocated-bytes b1)
+
+      (define mi1 (compile-rel-to-bytes d1 #:machine #f))
+      (define mi2 (compile-rel-to-bytes d2 #:machine #f))
+      (test #t 'runtime-path-mi-zo-reproducible (equal? mi1 mi2))
+
+      (define (recompile-to-bytes mi-bytes load-dir write-dir)
+        (define out (open-output-bytes))
+        (parameterize ([current-namespace (make-base-namespace)]
+                       [current-load-relative-directory load-dir]
+                       [current-write-relative-directory write-dir]
+                       [read-accept-compiled #t])
+          (write (compiled-expression-recompile (read (open-input-bytes mi-bytes))) out))
+        (get-output-bytes out))
+      (define rc1 (recompile-to-bytes mi1 d3 d3))
+      (define rc2 (recompile-to-bytes mi2 d1 d1))
+      (test #t 'runtime-path-recompile-reproducible (equal? rc1 rc2))
+
+      ;; Case 2: Absolute path via compile-file still relocates under current-load-relative-directory
+      (parameterize ([current-namespace (make-base-namespace)])
+        (with-module-reading-parameterization
+          (lambda ()
+            (compile-file (build-path d1 "test.rkt")
+                          (build-path d1 "abs_test_rkt.zo")))))
+      (check-relocated-bytes (file->bytes (build-path d1 "abs_test_rkt.zo")))
+
+      ;; Case 3: Relative subdirectory path (pkg/p1.rkt) must not double directories
+      ;; or leave source uncompleted for phase-1 define-runtime-path.
+      (make-directory* (build-path tmp "pkg"))
+      (call-with-output-file (build-path tmp "pkg" "data.txt")
+        (lambda (o) (display "pkg-ok" o)))
+      (call-with-output-file (build-path tmp "pkg" "p1.rkt")
+        (lambda (o)
+          (display
+           (string-append
+            "#lang racket/base\n"
+            "(require (for-syntax racket/base racket/file racket/runtime-path)\n"
+            "         racket/private/this-expression-source-directory)\n"
+            "(begin-for-syntax (define-runtime-path p \"data.txt\"))\n"
+            "(define-syntax (get-ct stx) (datum->syntax stx (file->string p)))\n"
+            "(define ct-val (get-ct))\n"
+            "(define src-dir (this-expression-source-directory))\n"
+            "(define src-file (this-expression-source-file))\n"
+            "(provide ct-val src-dir src-file)\n")
+           o)))
+
+      (parameterize ([current-directory tmp]
+                     [current-namespace (make-base-namespace)])
+        (with-module-reading-parameterization
+          (lambda ()
+            (compile-file (build-path "pkg" "p1.rkt")
+                          (build-path "pkg" "p1_rkt.zo")))))
+
+      (define pkg-compiled
+        (parameterize ([current-load-relative-directory (build-path tmp "pkg")]
+                       [read-accept-compiled #t])
+          (call-with-input-file (build-path tmp "pkg" "p1_rkt.zo") read)))
+      (parameterize ([current-namespace (make-base-namespace)])
+        (eval pkg-compiled)
+        (test "pkg-ok" dynamic-require ''p1 'ct-val)
+        (test (norm-dir (build-path tmp "pkg"))
+              norm-dir (dynamic-require ''p1 'src-dir))
+        (test (simplify-path (build-path tmp "pkg" "p1.rkt") #f)
+              simplify-path (dynamic-require ''p1 'src-file) #f)))
+    (lambda ()
+      (delete-directory/files tmp #:must-exist? #f))))
+
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (report-errs)
