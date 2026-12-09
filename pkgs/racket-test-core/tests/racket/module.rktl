@@ -4920,8 +4920,7 @@ case of module-leve bindings; it doesn't cover local bindings.
 
 (let ()
   (local-require compiler/compile-file
-                 racket/file
-                 syntax/modread)
+                 racket/file)
   (define tmp (make-temporary-file "tesd-~a" 'directory))
   (define d1 (build-path tmp "a"))
   (define d2 (build-path tmp "b"))
@@ -4930,25 +4929,24 @@ case of module-leve bindings; it doesn't cover local bindings.
   (dynamic-wind
     void
     (lambda ()
-      (define test-src
-        (string-append
-         "#lang racket/base\n"
-         "(require (for-syntax racket/base racket/file racket/runtime-path)\n"
-         "         racket/runtime-path\n"
-         "         racket/private/this-expression-source-directory)\n"
-         "(begin-for-syntax (define-runtime-path p1 \"data.txt\"))\n"
-         "(define-syntax (get-ct stx) (datum->syntax stx (file->string p1)))\n"
-         "(define ct-val (get-ct))\n"
-         "(define-runtime-path p0 \"data.txt\")\n"
-         "(define src-file (this-expression-source-file))\n"
-         "(define src-dir (this-expression-source-directory))\n"
-         "(provide ct-val p0 src-file src-dir)\n"))
+      (define test-mod
+        '(module test racket/base
+           (require (for-syntax racket/base racket/file racket/runtime-path)
+                    racket/runtime-path
+                    racket/private/this-expression-source-directory)
+           (begin-for-syntax (define-runtime-path p1 "data.txt"))
+           (define-syntax (get-ct stx) (datum->syntax stx (file->string p1)))
+           (define ct-val (get-ct))
+           (define-runtime-path p0 "data.txt")
+           (define src-file (this-expression-source-file))
+           (define src-dir (this-expression-source-directory))
+           (provide ct-val p0 src-file src-dir)))
       (for ([d (in-list (list d1 d2))])
         (make-directory* d)
         (call-with-output-file (build-path d "data.txt")
           (lambda (o) (display "compile-data" o)))
         (call-with-output-file (build-path d "test.rkt")
-          (lambda (o) (display test-src o))))
+          (lambda (o) (write test-mod o))))
       (make-directory* d3)
       (call-with-output-file (build-path d3 "data.txt")
         (lambda (o) (display "runtime-data" o)))
@@ -4958,10 +4956,8 @@ case of module-leve bindings; it doesn't cover local bindings.
         (parameterize ([current-directory dir]
                        [current-namespace (make-base-namespace)]
                        [current-compile-target-machine machine])
-          (with-module-reading-parameterization
-            (lambda ()
-              (compile-file (build-path "test.rkt")
-                            (build-path "test_rkt.zo")))))
+          (compile-file (build-path "test.rkt")
+                        (build-path "test_rkt.zo")))
         (file->bytes (build-path dir "test_rkt.zo")))
 
       (define b1 (compile-rel-to-bytes d1))
@@ -5003,10 +4999,8 @@ case of module-leve bindings; it doesn't cover local bindings.
 
       ;; Case 2: Absolute path via compile-file still relocates under current-load-relative-directory
       (parameterize ([current-namespace (make-base-namespace)])
-        (with-module-reading-parameterization
-          (lambda ()
-            (compile-file (build-path d1 "test.rkt")
-                          (build-path d1 "abs_test_rkt.zo")))))
+        (compile-file (build-path d1 "test.rkt")
+                      (build-path d1 "abs_test_rkt.zo")))
       (check-relocated-bytes (file->bytes (build-path d1 "abs_test_rkt.zo")))
 
       ;; Case 3: Relative subdirectory path (pkg/p1.rkt) must not double directories
@@ -5014,27 +5008,23 @@ case of module-leve bindings; it doesn't cover local bindings.
       (make-directory* (build-path tmp "pkg"))
       (call-with-output-file (build-path tmp "pkg" "data.txt")
         (lambda (o) (display "pkg-ok" o)))
+      (define pkg-mod
+        '(module p1 racket/base
+           (require (for-syntax racket/base racket/file racket/runtime-path)
+                    racket/private/this-expression-source-directory)
+           (begin-for-syntax (define-runtime-path p "data.txt"))
+           (define-syntax (get-ct stx) (datum->syntax stx (file->string p)))
+           (define ct-val (get-ct))
+           (define src-dir (this-expression-source-directory))
+           (define src-file (this-expression-source-file))
+           (provide ct-val src-dir src-file)))
       (call-with-output-file (build-path tmp "pkg" "p1.rkt")
-        (lambda (o)
-          (display
-           (string-append
-            "#lang racket/base\n"
-            "(require (for-syntax racket/base racket/file racket/runtime-path)\n"
-            "         racket/private/this-expression-source-directory)\n"
-            "(begin-for-syntax (define-runtime-path p \"data.txt\"))\n"
-            "(define-syntax (get-ct stx) (datum->syntax stx (file->string p)))\n"
-            "(define ct-val (get-ct))\n"
-            "(define src-dir (this-expression-source-directory))\n"
-            "(define src-file (this-expression-source-file))\n"
-            "(provide ct-val src-dir src-file)\n")
-           o)))
+        (lambda (o) (write pkg-mod o)))
 
       (parameterize ([current-directory tmp]
                      [current-namespace (make-base-namespace)])
-        (with-module-reading-parameterization
-          (lambda ()
-            (compile-file (build-path "pkg" "p1.rkt")
-                          (build-path "pkg" "p1_rkt.zo")))))
+        (compile-file (build-path "pkg" "p1.rkt")
+                      (build-path "pkg" "p1_rkt.zo")))
 
       (define pkg-compiled
         (parameterize ([current-load-relative-directory (build-path tmp "pkg")]
