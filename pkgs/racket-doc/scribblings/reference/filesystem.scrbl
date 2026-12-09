@@ -1037,9 +1037,12 @@ follows from the @racket[define-runtime-path] syntactic form:
 
 ]
 
-In the latter two cases, the path is normally preserved in
-(platform-specific) byte form, but if the enclosing path corresponds to a
-result of @racket[collection-file-path], then the path is record as
+In the latter two cases, the path is normally preserved as a path
+literal (so when compiled code is written, it is recorded relative to
+@racket[current-write-relative-directory] and reconstructed using
+@racket[current-load-relative-directory] on read; see
+@secref["print-compiled"]), but if the enclosing path corresponds to a
+result of @racket[collection-file-path], then the path is recorded as
 relative to the corresponding module path.
 
 @history[#:changed "6.0.1.6" @elem{Preserve relative paths only within a package.}
