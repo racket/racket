@@ -8,6 +8,8 @@
           begin0
           $value
 
+          define-inline ; not exported to Racket
+
           dynamic-wind
           call-with-current-continuation
           call-with-composable-continuation
