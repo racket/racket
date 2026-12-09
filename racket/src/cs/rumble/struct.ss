@@ -670,8 +670,10 @@
       (resize! property-predicates)
       (resize! rtd-mutables))))
 
-(define (|#%struct-constructor| p arity-mask)
-  (make-wrapper-procedure p arity-mask #\c))
+(define |#%struct-constructor|
+  (case-lambda
+   [(p arity-mask) (make-wrapper-procedure p arity-mask #\c)]
+   [(p arity-mask name) (make-arity-wrapper-procedure p arity-mask (cons #\c name))]))
 
 (define (|#%struct-predicate| p)
   (make-wrapper-procedure p 2 #\p))
@@ -691,7 +693,9 @@
 (define (struct-constructor-procedure? v)
   (let ([v (strip-impersonator v)])
     (and (wrapper-procedure? v)
-         (eq? #\c (wrapper-procedure-data v)))))
+         (let ([d (wrapper-procedure-data v)])
+           (or (eq? #\c d)
+               (and (pair? d) (eq? #\c (car d))))))))
 
 (define (struct-predicate-procedure? v)
   (let ([v (strip-impersonator v)])
