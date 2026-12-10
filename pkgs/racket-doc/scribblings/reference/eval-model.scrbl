@@ -82,65 +82,44 @@ evaluation steps during which the expression contains the @tech{redex}.
 @;------------------------------------------------------------------------
 @section{Tail Position}
 
-An expression is in @deftech{tail position} relative to a surrounding expression
-context. The following grammar defines @tech{tail position} relative to the
-grammar of fully-expanded expressions (see @secref["fully-expanded"]):
+An expression @racket[_expr1] is in @deftech{tail position} with
+respect to an enclosing expression @racket[_expr2] if, whenever
+@racket[_expr1] becomes a redex, its @tech{continuation} is the same
+as was the enclosing @racket[_expr2]'s @tech{continuation}.
 
-@racketgrammar*[
-#:literals (#%expression module module* #%plain-module-begin begin #%provide
-            define-values define-syntaxes begin-for-syntax
-            #%require #%declare
-            #%plain-lambda case-lambda if begin begin0 let-values letrec-values
-            set! quote-syntax quote with-continuation-mark
-            #%plain-app #%top #%variable-reference #%foreign-inline)
-[tail-pos 
-      (#%plain-lambda formals expr ...* tail-pos)
-      (case-lambda (formals expr ...* tail-pos) ...)
-      (if expr tail-pos tail-pos)
-      (begin expr ...* tail-pos)
-      (let-values ([(id ...) expr] ...)
-        expr ...* tail-pos)
-      (letrec-values ([(id ...) expr] ...)
-        expr ...* tail-pos)
-      (with-continuation-mark expr expr tail-pos)]]
-
-For example, @racket[(+ 1 1)] is in @tech{tail position} with respect to
-@racket[(if (zero? 0) (+ 1 1) 3)]; by contrast, @racket[(zero? 0)] is @italic{not}
-in @tech{tail position} with respect to @racket[(if (zero? 0) (+ 1 1) 3)].
-
-DrRacket indicates with a pink arrow that an expression @racket[_expr1] is in
-@tech{tail position} with respect to an enclosing expression @racket[_expr2].
-If the latter is in @tech{tail position} with respect to yet another expression,
-a second pink arrow denotes this relationship.
-
-Racket guarantees that when an expression @racket[_expr1] in @tech{tail
-position} relative to @racket[_expr2] becomes a redex, its @tech{continuation}
-is the same as @racket[_expr2]'s @tech{continuation}. To illustrate this point,
-we use the notation @sub[_C _expr] to refer to the expression that is produced
-by substituting @racket[_expr] in place of @hole in some @tech{continuation}
-@racket[_C] (without regard to bindings). Thus,
+For example, the @racket[(+ 1 1)] expression is @italic{not} in @tech{tail
+position} with respect to @racket[(- 4 (+ 1 1))]. To illustrate, we use
+the notation @sub[_C _expr] to mean the expression that is produced by
+substituting @racket[_expr] in place of @hole in some @tech{continuation}
+@racket[_C]:
 
 @racketblock[
-@#,sub[_C (if (zero? 0) (+ 1 1) 3)]
+@#,sub[_C (- 4 (+ 1 1))] @#,reduces @#,sub[_C (- 4 2)]
 ]
 
-denotes the expression that results from filling @racket[_C] with @racket[(if
-(zero? 0) (+ 1 1) 3)].  Since the resulting expression is not a value, we can
-reduce it. Concretely, @racket[(zero? 0)] is the redex, @racket[@#,sub[_C (if @#,hole (+ 1
-1) 3)]] is its continuation. Hence evaluation proceeds as follows: 
+In this case, the @tech{continuation} for reducing @racket[(+ 1 1)] is
+@sub[_C (- 4 @#,hole)], not just @racket[_C]. The requirement specified in the first paragraph above is not met.
+
+In contrast, @racket[(+ 1 1)] is in @tech{tail position} with respect
+to @racket[(if (zero? 0) (+ 1 1) 3)] because, for any continuation
+@racket[_C],
 
 @racketblock[
 @#,sub[_C (if (zero? 0) (+ 1 1) 3)] @#,reduces @#,sub[_C (if #t (+ 1 1) 3)] @#,reduces @#,sub[_C (+ 1 1)]
 ]
-@; -----------------------------------------------------------------------------
-While the continuation for reducing @racket[(zero? 0)] is @sub[_C (if @#,hole (+
-1 1) 3)], i.e. @emph{not} just @racket[_C], the continuation for reducing
-@racket[(+ 1 1)] @emph{is} @racket[_C]---just as promised.
 
-In sum, @tech{tail-position} specifications provide a guarantee about the
-asymptotic space consumption of a computation. Hence, the description of each
-syntactic non-core form is accompanied by a specification of which of its
-sub-expressions are in @tech{tail position}, if any.
+The requirement specified in the first paragraph is met.
+The steps in this reduction sequence are driven by the definition of
+@racket[if], and they do not depend on the @tech{continuation}
+@racket[_C]. The ``then'' branch of an @racket[if] form is always in
+@tech{tail position} with respect to the @racket[if] form. Due to a
+similar reduction rule for @racket[if] and @racket[#f], the ``else''
+branch of an @racket[if] form is also in @tech{tail position}.
+
+@tech{Tail-position} specifications provide a guarantee about the
+asymptotic space consumption of a computation. In general, the
+specification of @tech{tail positions} accompanies the description of
+each syntactic form, such as @racket[if].
 
 @;------------------------------------------------------------------------
 @section[#:tag "values-model"]{Multiple Return Values}
