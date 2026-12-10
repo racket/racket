@@ -137,6 +137,13 @@ Finally, if @racket[_expr1] is in @tech{tail position} relative to
 @racket[_expr3], then @racket[_expr1] is considered in @tech{tail position}
 within @racket[_expr3]. 
 
+The documentation uses the terminology ``a function is called in tail position''
+or just ``tail call'' if a function-application expression is in @tech{tail
+position} relative to a surrounding function body. Similarly, the documentation
+specifies on occasion that some expression ``is evaluated in tail position,''
+which implicitly specifies a @tech{tail position} in a newly introduced
+syntactic form. 
+
 Unexpanded expressions inherit @tech{tail positions} in a natural manner. If a
 sub-expression of such an expression ends up in the @tech{tail position} of its
 fully expanded counterpart, it is considered in @tech{tail position}. For
