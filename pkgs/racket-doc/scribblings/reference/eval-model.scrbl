@@ -108,6 +108,33 @@ For example, @racket[(+ 1 1)] is in @tech{tail position} with respect to
 @racket[(if (zero? 0) (+ 1 1) 3)]; by contrast, @racket[(zero? 0)] is @italic{not}
 in @tech{tail position} with respect to @racket[(if (zero? 0) (+ 1 1) 3)].
 
+Unexpanded expressions inherit @tech{tail positions} in a natural manner. If a
+sub-expression of such an expression ends up in the @tech{tail position} of its
+fully expanded counterpart, it is considered in @tech{tail position}. For
+example, the fully-expanded counterpart of
+@;%
+@(begin
+#reader scribble/comment-reader
+(racketblock
+(cond
+  [(zero? 0) (+ 1 1)]
+  [else 3]))
+)
+@;%
+is 
+@;%
+@(begin
+#reader scribble/comment-reader
+(racketblock
+(if (#%plain-app zero? '0)
+  (let-values ()
+    (#%plain-app + '1 '1))
+  (let-values () '3))
+))
+@;%
+which implies that both @racket[(+ 1 1)] and @racket[3] are expressions in
+@tech{tail position}.
+
 DrRacket indicates with a pink arrow that an expression @racket[_expr1] is in
 @tech{tail position} with respect to an enclosing expression @racket[_expr2].
 If the latter is in @tech{tail position} with respect to yet another expression,
