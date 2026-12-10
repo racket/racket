@@ -3499,5 +3499,74 @@
 (test '(5 5 5) dynamic-require ''check-for-too-many-use-site-scopes 'result)
 
 ;; ----------------------------------------
+;; A relative module path in the expansion of one module should not
+;; share a module path index with the same relative path in the
+;; expansion of a different module, since resolving the shared one
+;; would determine the resolution for both; also, a binding's
+;; module path index (and so its resolution) should be stable
+
+(let ()
+  (local-require (only-in racket/file make-temporary-directory delete-directory/files))
+  (define root (make-temporary-directory "mpi~a"))
+  (for ([d (in-list '("a" "b"))])
+    (make-directory (build-path root d))
+    (call-with-output-file (build-path root d "x.rkt")
+      (lambda (o)
+        (write '(module x racket/base (provide v) (define v 1)) o))))
+  (define (expand-in d e)
+    (parameterize ([current-directory (build-path root d)]
+                   [current-load-relative-directory (build-path root d)]
+                   [current-namespace (make-base-namespace)])
+      (expand e)))
+  (define (find-v s)
+    (let loop ([s s])
+      (cond
+        [(and (identifier? s) (eq? 'v (syntax-e s))) s]
+        [(syntax? s) (loop (syntax-e s))]
+        [(pair? s) (or (loop (car s)) (loop (cdr s)))]
+        [else #f])))
+  (define (binding-mpi id) (car (identifier-binding id)))
+  (define m-e #'(module m racket/base (require "x.rkt") (define w v)))
+  (define a (find-v (expand-in "a" m-e)))
+  (define b (find-v (expand-in "b" m-e)))
+  (test #f eq? (binding-mpi a) (binding-mpi b))
+  (test #t eq? (binding-mpi a) (binding-mpi a))
+  (define ra (parameterize ([current-directory (build-path root "a")]
+                              [current-load-relative-directory (build-path root "a")])
+               (module-path-index-resolve (binding-mpi a))))
+  (define rb (parameterize ([current-directory (build-path root "b")]
+                              [current-load-relative-directory (build-path root "b")])
+               (module-path-index-resolve (binding-mpi b))))
+  (test (simplify-path (build-path root "a" "x.rkt")) resolved-module-path-name ra)
+  (test (simplify-path (build-path root "b" "x.rkt")) resolved-module-path-name rb)
+  (collect-garbage)
+  (test #t eq? ra (parameterize ([current-directory root]
+                                  [current-load-relative-directory root])
+                    (module-path-index-resolve (binding-mpi a))))
+
+  ;; Re-expand, compile, and run a module with submodules that use
+  ;; a relative module path
+  (parameterize ([current-directory (build-path root "a")]
+                 [current-load-relative-directory (build-path root "a")]
+                 [current-namespace (make-base-namespace)])
+    (define e (expand #'(module m racket/base
+                          (require "x.rkt")
+                          (provide w)
+                          (define w (add1 v))
+                          (module sub racket/base
+                            (require "x.rkt")
+                            (provide z)
+                            (define z (list v)))
+                          (module* star #f
+                            (provide q)
+                            (define q (+ v w))))))
+    (eval (compile (expand e)))
+    (test 2 dynamic-require ''m 'w)
+    (test '(1) dynamic-require '(submod 'm sub) 'z)
+    (test 3 dynamic-require '(submod 'm star) 'q))
+
+  (delete-directory/files root))
+
+;; ----------------------------------------
 
 (report-errs)

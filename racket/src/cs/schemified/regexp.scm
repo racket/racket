@@ -3148,36 +3148,38 @@
                                                            (void)
                                                            (regexp-error
                                                             "backreference number must be at least 1"))
-                                                         (if (<=
-                                                              n_0
-                                                              num-groups_0)
-                                                           (void)
-                                                           (regexp-error
-                                                            "backreference number is larger than the highest-numbered cluster"))
-                                                         (let ((min-size_0
-                                                                (let ((app_0
-                                                                       group-sizes_0))
-                                                                  (hash-ref
-                                                                   app_0
-                                                                   (sub1 n_0)
-                                                                   #f))))
-                                                           (if min-size_0
-                                                             (values
-                                                              min-size_0
-                                                              +inf.0
-                                                              0)
-                                                             (begin
-                                                               (set! depends-sizes_0
-                                                                 (let ((app_0
-                                                                        depends-sizes_0))
-                                                                   (hash-set
-                                                                    app_0
-                                                                    (sub1 n_0)
-                                                                    #t)))
+                                                         (begin
+                                                           (if (<=
+                                                                n_0
+                                                                num-groups_0)
+                                                             (void)
+                                                             (regexp-error
+                                                              "backreference number is larger than the highest-numbered cluster"))
+                                                           (let ((min-size_0
+                                                                  (let ((app_0
+                                                                         group-sizes_0))
+                                                                    (hash-ref
+                                                                     app_0
+                                                                     (sub1 n_0)
+                                                                     #f))))
+                                                             (if min-size_0
                                                                (values
-                                                                1
+                                                                min-size_0
                                                                 +inf.0
-                                                                0))))))
+                                                                0)
+                                                               (begin
+                                                                 (set! depends-sizes_0
+                                                                   (let ((app_0
+                                                                          depends-sizes_0))
+                                                                     (hash-set
+                                                                      app_0
+                                                                      (sub1
+                                                                       n_0)
+                                                                      #t)))
+                                                                 (values
+                                                                  1
+                                                                  +inf.0
+                                                                  0)))))))
                                                      (if (rx:unicode-categories?
                                                           rx_1)
                                                        (values 1 4 0)

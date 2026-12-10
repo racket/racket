@@ -4018,8 +4018,8 @@
   (lambda (lock_0) (unsafe-uninterruptible-lock-release lock_0)))
 (define cell.1$1_1678 (unsafe-make-place-local #f))
 (define cell.2$8 (unsafe-make-place-local #f))
-(define cell.3$2 (unsafe-make-place-local #f))
-(define cell.4$1 (unsafe-make-place-local 0))
+(define cell.3$3 (unsafe-make-place-local #f))
+(define cell.4$2 (unsafe-make-place-local 0))
 (define check-fxvector
   (lambda (v_0)
     (if (fxvector? v_0)
@@ -6329,11 +6329,15 @@
 (define cell.1$10 (unsafe-make-place-local (make-weak-hash)))
 (define cell.2$6 (unsafe-make-place-local (unsafe-make-uninterruptible-lock)))
 (define generic-module-name '|expanded module|)
+(define cell.3$2 (unsafe-make-place-local (make-weak-hasheq)))
+(define cell.4$1 (unsafe-make-place-local (unsafe-make-uninterruptible-lock)))
 (define module-path-place-init!
   (lambda ()
     (begin
       (unsafe-place-local-set! cell.1$10 (make-weak-hash))
-      (unsafe-place-local-set! cell.2$6 (unsafe-make-uninterruptible-lock)))))
+      (unsafe-place-local-set! cell.2$6 (unsafe-make-uninterruptible-lock))
+      (unsafe-place-local-set! cell.3$2 (make-weak-hasheq))
+      (unsafe-place-local-set! cell.4$1 (unsafe-make-uninterruptible-lock)))))
 (define make-generic-self-module-path-index
   (lambda (self_0)
     (let ((r_0
@@ -6387,19 +6391,21 @@
                          freshen-cache_0)))
                    (if (eq? shifted-base_0 base_0)
                      mpi_0
-                     (let ((cond-val_0
-                            (shift-cache-ref
-                             (module-path-index-shift-cache shifted-base_0)
-                             mpi_0)))
-                       (if cond-val_0
-                         cond-val_0
-                         (let ((shifted-mpi_0
-                                (module-path-index-join*
-                                 (module-path-index-path mpi_0)
-                                 shifted-base_0)))
-                           (begin
-                             (shift-cache-set! shifted-base_0 shifted-mpi_0)
-                             shifted-mpi_0)))))))))
+                     (if (generic-self-module-path-index? to-mpi_0)
+                       (generic-shift mpi_0 from-mpi_0 to-mpi_0 shifted-base_0)
+                       (let ((cond-val_0
+                              (shift-cache-ref
+                               (module-path-index-shift-cache shifted-base_0)
+                               mpi_0)))
+                         (if cond-val_0
+                           cond-val_0
+                           (let ((shifted-mpi_0
+                                  (module-path-index-join*
+                                   (module-path-index-path mpi_0)
+                                   shifted-base_0)))
+                             (begin
+                               (shift-cache-set! shifted-base_0 shifted-mpi_0)
+                               shifted-mpi_0))))))))))
           (begin
             (if (if freshen-cache_0
                   (not (hash-ref freshen-cache_0 result-mpi_0 #f))
@@ -6439,6 +6445,72 @@
               (set-module-path-index-resolved! fresh-mpi_0 rp_0))
             (void))
           fresh-mpi_0)))))
+(define generic-self-module-path-index?
+  (lambda (mpi_0)
+    (if (not (module-path-index-path mpi_0))
+      (let ((r_0 (module-path-index-resolved mpi_0)))
+        (if r_0
+          (eq? '|expanded module| (resolved-module-path-root-name r_0))
+          #f))
+      #f)))
+(define generic-shift
+  (lambda (mpi_0 from-mpi_0 to-mpi_0 shifted-base_0)
+    (begin
+      (let ((lock_0 (unsafe-place-local-ref cell.4$1)))
+        (unsafe-uninterruptible-lock-acquire lock_0))
+      (let ((e_0 (hash-ref (unsafe-place-local-ref cell.3$2) mpi_0 #f)))
+        (let ((shifts_0
+               (let ((or-part_0 (if e_0 (ephemeron-value e_0) #f)))
+                 (if or-part_0 or-part_0 null))))
+          (begin0
+            (let ((or-part_0
+                   (letrec*
+                    ((for-loop_0
+                      (|#%name|
+                       for-loop
+                       (lambda (result_0 lst_0)
+                         (if (pair? lst_0)
+                           (let ((v_0 (unsafe-car lst_0)))
+                             (let ((rest_0 (unsafe-cdr lst_0)))
+                               (let ((result_1
+                                      (let ((result_1
+                                             (if (eq?
+                                                  (vector-ref v_0 0)
+                                                  from-mpi_0)
+                                               (if (eq?
+                                                    (vector-ref v_0 1)
+                                                    to-mpi_0)
+                                                 (vector-ref v_0 2)
+                                                 #f)
+                                               #f)))
+                                        (values result_1))))
+                                 (if (if (not
+                                          (let ((x_0 (list v_0))) result_1))
+                                       #t
+                                       #f)
+                                   (for-loop_0 result_1 rest_0)
+                                   result_1))))
+                           result_0)))))
+                    (for-loop_0 #f shifts_0))))
+              (if or-part_0
+                or-part_0
+                (let ((shifted-mpi_0
+                       (module-path-index-join*
+                        (module-path-index-path mpi_0)
+                        shifted-base_0)))
+                  (begin
+                    (let ((app_0 (unsafe-place-local-ref cell.3$2)))
+                      (hash-set!
+                       app_0
+                       mpi_0
+                       (make-ephemeron
+                        mpi_0
+                        (cons
+                         (vector from-mpi_0 to-mpi_0 shifted-mpi_0)
+                         shifts_0))))
+                    shifted-mpi_0))))
+            (let ((lock_0 (unsafe-place-local-ref cell.4$1)))
+              (unsafe-uninterruptible-lock-release lock_0))))))))
 (define shift-cache-ref
   (lambda (cache_0 mpi_0)
     (letrec*
@@ -20906,7 +20978,7 @@
                   (lambda (s_0) (error "bad syntax:" s_0)))))
             (lambda (t_0) v_0))))))))
 (define 1/make-set!-transformer
-  (let ((finish938
+  (let ((finish941
          (make-struct-type-install-properties
           '(set!-transformer)
           1
@@ -20928,11 +21000,11 @@
             #f
             '(1 . 0)
             'make-struct-type
-            (finish938 'proc)
-            (finish938 'arity)
+            (finish941 'proc)
+            (finish941 'arity)
             #f
             |#%system-inspector|)))
-      (let ((effect939 (finish938 struct:set!-transformer_0)))
+      (let ((effect942 (finish941 struct:set!-transformer_0)))
         (let ((set!-transformer1_0
                (|#%name|
                 set!-transformer

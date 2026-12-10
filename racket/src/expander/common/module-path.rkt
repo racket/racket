@@ -319,9 +319,25 @@
 (define-place-local generic-self-mpis-lock (make-uninterruptible-lock))
 (define generic-module-name '|expanded module|)
 
+;; Shifts to a generic "self" module path index are recorded in a side
+;; table keyed by the module path index being shifted, instead of in
+;; the generic's shift cache. Since the shift cache matches on paths,
+;; using it would make expansions of different modules share a shifted
+;; module path index such as `"x.rkt"` relative to the generic; whatever
+;; directory is current when that module path index is first resolved
+;; would then determine its resolution for every module. The table
+;; holds a shifted module path index for as long as the source is
+;; retained (normally, by the expanded module's syntax), so repeated
+;; lookups of a binding produce the same module path index and
+;; therefore the same resolution.
+(define-place-local generic-shifts (make-weak-hasheq))
+(define-place-local generic-shifts-lock (make-uninterruptible-lock))
+
 (define (module-path-place-init!)
   (set! generic-self-mpis (make-weak-hash))
-  (set! generic-self-mpis-lock (make-uninterruptible-lock)))
+  (set! generic-self-mpis-lock (make-uninterruptible-lock))
+  (set! generic-shifts (make-weak-hasheq))
+  (set! generic-shifts-lock (make-uninterruptible-lock)))
 
 ;; Return a module path index that is the same for a given
 ;; submodule path in the given self module path index
@@ -369,6 +385,8 @@
          (define shifted-base (module-path-index-shift* base from-mpi to-mpi freshen-cache))
          (cond
            [(eq? shifted-base base) mpi]
+           [(generic-self-module-path-index? to-mpi)
+            (generic-shift mpi from-mpi to-mpi shifted-base)]
            [(shift-cache-ref (module-path-index-shift-cache shifted-base) mpi)]
            [else
             (define shifted-mpi
@@ -405,6 +423,33 @@
     (unless (module-path-index-resolved fresh-mpi)
       (set-module-path-index-resolved! fresh-mpi rp)))
   fresh-mpi)
+
+(define (generic-self-module-path-index? mpi)
+  (and (not (module-path-index-path mpi))
+       (let ([r (module-path-index-resolved mpi)])
+         (and r
+              (eq? generic-module-name (resolved-module-path-root-name r))))))
+
+;; Returns the shift of `mpi` from `from-mpi` to `to-mpi`, where
+;; `shifted-base` is the shift of `mpi`'s base, reusing a previous
+;; result if available
+(define (generic-shift mpi from-mpi to-mpi shifted-base)
+  ;; Uninterruptible, like `make-generic-self-module-path-index`,
+  ;; so that the result for `mpi` is unique and the table is not
+  ;; left locked
+  (uninterruptible-lock-acquire generic-shifts-lock)
+  (define e (hash-ref generic-shifts mpi #f))
+  (define shifts (or (and e (ephemeron-value e)) null))
+  (begin0
+    (or (for/or ([v (in-list shifts)])
+          (and (eq? (vector-ref v 0) from-mpi)
+               (eq? (vector-ref v 1) to-mpi)
+               (vector-ref v 2)))
+        (let ([shifted-mpi (module-path-index-join* (module-path-index-path mpi) shifted-base)])
+          (hash-set! generic-shifts mpi (make-ephemeron mpi (cons (vector from-mpi to-mpi shifted-mpi)
+                                                                  shifts)))
+          shifted-mpi))
+    (uninterruptible-lock-release generic-shifts-lock)))
 
 (define (shift-cache-ref cache mpi)
   (for/or ([wb (in-list cache)])
