@@ -6,7 +6,8 @@
                "zo-lib"
                "compiler-lib"))
 
-(define build-deps `("at-exp-lib"))
+(define build-deps `("at-exp-lib"
+                     "racket-test-core"))
 
 (define pkg-desc "Racket's implementation of macros, modules, and top-level evaluation")
 
