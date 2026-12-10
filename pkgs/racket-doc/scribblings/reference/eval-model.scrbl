@@ -82,44 +82,65 @@ evaluation steps during which the expression contains the @tech{redex}.
 @;------------------------------------------------------------------------
 @section{Tail Position}
 
-An expression @racket[_expr1] is in @deftech{tail position} with
-respect to an enclosing expression @racket[_expr2] if, whenever
-@racket[_expr1] becomes a redex, its @tech{continuation} is the same
-as was the enclosing @racket[_expr2]'s @tech{continuation}.
+An expression is in @deftech{tail position} relative to a surrounding expression
+context. The following grammar defines @tech{tail position} relative to the
+grammar of fully-expanded expressions (see @secref["fully-expanded"]):
 
-For example, the @racket[(+ 1 1)] expression is @italic{not} in @tech{tail
-position} with respect to @racket[(- 4 (+ 1 1))]. To illustrate, we use
-the notation @sub[_C _expr] to mean the expression that is produced by
-substituting @racket[_expr] in place of @hole in some @tech{continuation}
-@racket[_C]:
+@racketgrammar*[
+#:literals (#%expression module module* #%plain-module-begin begin #%provide
+            define-values define-syntaxes begin-for-syntax
+            #%require #%declare
+            #%plain-lambda case-lambda if begin begin0 let-values letrec-values
+            set! quote-syntax quote with-continuation-mark
+            #%plain-app #%top #%variable-reference #%foreign-inline)
+[tail-pos 
+      (#%plain-lambda formals expr ...* tail-pos)
+      (case-lambda (formals expr ...* tail-pos) ...)
+      (if expr tail-pos tail-pos)
+      (begin expr ...* tail-pos)
+      (let-values ([(id ...) expr] ...)
+        expr ...* tail-pos)
+      (letrec-values ([(id ...) expr] ...)
+        expr ...* tail-pos)
+      (with-continuation-mark expr expr tail-pos)]]
+
+For example, @racket[(+ 1 1)] is in @tech{tail position} with respect to
+@racket[(if (zero? 0) (+ 1 1) 3)]; by contrast, @racket[(zero? 0)] is @italic{not}
+in @tech{tail position} with respect to @racket[(if (zero? 0) (+ 1 1) 3)].
+
+DrRacket indicates with a pink arrow that an expression @racket[_expr1] is in
+@tech{tail position} with respect to an enclosing expression @racket[_expr2].
+If the latter is in @tech{tail position} with respect to yet another expression,
+a second pink arrow denotes this relationship.
+
+Racket guarantees that when an expression @racket[_expr1] in @tech{tail
+position} relative to @racket[_expr2] becomes a redex, its @tech{continuation}
+is the same as @racket[_expr2]'s @tech{continuation}. To illustrate this point,
+we use the notation @sub[_C _expr] to refer to the expression that is produced
+by substituting @racket[_expr] in place of @hole in some @tech{continuation}
+@racket[_C] (without regard to bindings). Thus,
 
 @racketblock[
-@#,sub[_C (- 4 (+ 1 1))] @#,reduces @#,sub[_C (- 4 2)]
+@#,sub[_C (if (zero? 0) (+ 1 1) 3)]
 ]
 
-In this case, the @tech{continuation} for reducing @racket[(+ 1 1)] is
-@sub[_C (- 4 @#,hole)], not just @racket[_C]. The requirement specified in the first paragraph above is not met.
-
-In contrast, @racket[(+ 1 1)] is in @tech{tail position} with respect
-to @racket[(if (zero? 0) (+ 1 1) 3)] because, for any continuation
-@racket[_C],
+denotes the expression that results from filling @racket[_C] with @racket[(if
+(zero? 0) (+ 1 1) 3)].  Since the resulting expression is not a value, we can
+reduce it. Concretely, @racket[(zero? 0)] is the redex, @racket[@#,sub[_C (if @#,hole (+ 1
+1) 3)]] is its continuation. Hence evaluation proceeds as follows: 
 
 @racketblock[
 @#,sub[_C (if (zero? 0) (+ 1 1) 3)] @#,reduces @#,sub[_C (if #t (+ 1 1) 3)] @#,reduces @#,sub[_C (+ 1 1)]
 ]
+@; -----------------------------------------------------------------------------
+While the continuation for reducing @racket[(zero? 0)] is @sub[_C (if @#,hole (+
+1 1) 3)], i.e. @emph{not} just @racket[_C], the continuation for reducing
+@racket[(+ 1 1)] @emph{is} @racket[_C]---just as promised.
 
-The requirement specified in the first paragraph is met.
-The steps in this reduction sequence are driven by the definition of
-@racket[if], and they do not depend on the @tech{continuation}
-@racket[_C]. The ``then'' branch of an @racket[if] form is always in
-@tech{tail position} with respect to the @racket[if] form. Due to a
-similar reduction rule for @racket[if] and @racket[#f], the ``else''
-branch of an @racket[if] form is also in @tech{tail position}.
-
-@tech{Tail-position} specifications provide a guarantee about the
-asymptotic space consumption of a computation. In general, the
-specification of @tech{tail positions} accompanies the description of
-each syntactic form, such as @racket[if].
+In sum, @tech{tail-position} specifications provide a guarantee about the
+asymptotic space consumption of a computation. Hence, the description of each
+syntactic non-core form is accompanied by a specification of which of its
+sub-expressions are in @tech{tail position}, if any.
 
 @;------------------------------------------------------------------------
 @section[#:tag "values-model"]{Multiple Return Values}
@@ -796,124 +817,9 @@ literals (via @racket[quote-syntax]) or variable references (via
 the syntactic specification of a @tech{cross-phase persistent} module
 declaration.
 
-Since its instance is shared, a @tech{cross-phase persistent} module's
-body is run in atomic mode, so that the body runs completely or not at
-all, even if the thread that runs it is killed or suspended. The
-constraints on the module's body ensure that it does not block, as
-long as the guard procedure of any structure-type property that it
-uses does not block.
-
 A documented module should be assumed non--@tech{cross-phase persistent} unless it
 is specified as @tech{cross-phase persistent} (such as
-@racketmodname[racket/base] and @racketmodname[racket/kernel]).
-
-@;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-@subsection[#:tag "unsafe-cross-phase-persistent-modules"]{Unsafe Cross-Phase Persistent Modules}
-
-A module that includes @racket[(#%declare #:unsafe-cross-phase-persistent)]
-is an @deftech{unsafe cross-phase persistent} module. Like any
-@tech{cross-phase persistent} module, it imports only other
-@tech{cross-phase persistent} modules, and one instance of the module
-is shared by all @tech{phases}. Unlike a module declared with
-@racket[#:cross-phase-persistent], the module body is not constrained
-to a restricted grammar: it can define arbitrary values, define and
-export macros, use syntax literals and @racket[#%variable-reference],
-and include definitions and imports at any @tech{phase level} other
-than the @tech{label phase level}. Sharing one instance can avoid the
-cost of creating a fresh instance of a library (and all of its
-dependencies) for each phase and each expansion, which is why
-modules like @racketmodname[racket/base] are implemented as
-@tech{unsafe cross-phase persistent} modules.
-
-The module is ``unsafe'' in the sense that its implementation must
-cooperate with sharing, because the shared instance is not checked to
-behave the same as separate instances:
-
-@itemlist[
-
- @item{Any state in the module is shared across phases, across all
-       module expansions that use the instance, and with any other
-       @tech{module registry} to which the instance is attached (see
-       below). State that should be local to a module expansion
-       should be kept via @racket[syntax-local-state-ref] and
-       @racket[syntax-local-state-set!], instead of in a variable.}
-
- @item{Values created by the module, such as structure types, are the
-       same at every phase. That's often the point of sharing, but
-       code that relies on getting a different structure type at a
-       different phase (for example, to keep values from crossing
-       phases) does not work in an @tech{unsafe cross-phase
-       persistent} module.}
-
- @item{Each @tech{phase level} of the module body is run in atomic
-       mode, so that the body at the phase level runs completely or
-       not at all, even if the thread that runs it is killed or
-       suspended (for example, by a @tech{custodian} shutdown). A
-       partially run body would leave the shared instance broken for
-       all of its users. Consequently, the module body must not
-       block---for example, by waiting on a @tech{synchronizable
-       event} or semaphore, by loading a module on demand with
-       @racket[dynamic-require], or by writing to a port that might
-       not accept output---and it should complete quickly, since no
-       other thread runs and no @tech{break} is delivered while it
-       runs. Blocking in atomic mode is a fatal error, not an
-       exception. Functions and macros defined by the module can block
-       when they are called; the constraint applies only while the
-       body itself runs. If the body raises an exception, atomic mode
-       is ended before the exception is propagated.}
-
-]
-
-Within an @tech{unsafe cross-phase persistent} module, bindings are the
-same at all @tech{phase levels}, so that a syntax literal in the
-module works the same at every phase shift. Consequently, the same
-name cannot be imported or defined differently at different phase
-levels in the module; for example, the module cannot define
-@racket[x] both at phase level 0 and via @racket[define-for-syntax]
-at phase level 1, and it cannot shadow an import from
-@racketmodname[racket/base] at phase level 0 while also importing
-@racketmodname[racket/base] for syntax. A syntax error is reported
-when bindings differ. A definition still creates a variable at only
-its own phase level, however, so a phase-0 variable cannot be
-referenced by phase-1 code within the module.
-
-An @tech{unsafe cross-phase persistent} module has a single instance
-per @tech{module registry}. When the module is @tech{instantiate}d,
-its phase-level-0 body is run immediately, while its bodies at other
-phase levels (such as macro definitions and @racket[begin-for-syntax]
-code) are run together on demand: when the module is used at a
-phase level other than 0, when it is @tech{available} and a
-namespace is used for expansion or evaluation, or when the module is
-attached to another namespace. Running a compiled program that uses
-the module therefore does not run the module's compile-time code.
-
-Attaching the module with @racket[namespace-attach-module] or
-@racket[namespace-attach-module-declaration] shares its instance with
-the destination namespace's @tech{module registry}, as for any
-@tech{cross-phase persistent} module. Before the instance is shared,
-all of its phase levels are run, and any module that the instance
-would load on demand is loaded and attached along with it. A module
-that is loaded on demand is registered with
-@racket[variable-reference-add-attach-dependency!]; that registration
-is performed automatically by @racket[lazy-require].
-
-A submodule of an @tech{unsafe cross-phase persistent} module is also
-@tech{unsafe cross-phase persistent} unless it imports a module that is
-not @tech{cross-phase persistent} or it includes its own
-@racket[#:cross-phase-persistent] or
-@racket[#:unsafe-cross-phase-persistent] declaration. For a
-@racket[module] submodule (as opposed to @racket[module*]), the
-enclosing module's @racket[#%declare] form must precede the
-submodule. A submodule that is not @tech{cross-phase persistent}, such
-as a @racketidfont{test} submodule that uses testing libraries or a
-@racketidfont{configure-runtime} submodule, is allowed.
-
-Since an @tech{unsafe cross-phase persistent} module's compile-time
-code is not isolated from other phases or other module expansions, a
-@racket[#:unsafe-cross-phase-persistent] declaration is allowed only
-when the current @tech{code inspector} is the initial one.
-
-@history[#:added "9.4.0.8"]
+@racketmodname[racket/kernel]).
 
 @;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 @subsection[#:tag "module-redeclare"]{Module Redeclarations}
