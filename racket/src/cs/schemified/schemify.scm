@@ -22817,13 +22817,25 @@
                                                                       name-expr_0)))))
                                                             (if system-opaque?_0
                                                               c_0
-                                                              (list
-                                                               '|#%struct-constructor|
-                                                               c_0
-                                                               (arithmetic-shift
-                                                                1
-                                                                (struct-type-info-field-count
-                                                                 sti_0))))))))))))
+                                                              (let ((app_3
+                                                                     (arithmetic-shift
+                                                                      1
+                                                                      (struct-type-info-field-count
+                                                                       sti_0))))
+                                                                (list*
+                                                                 '|#%struct-constructor|
+                                                                 c_0
+                                                                 app_3
+                                                                 (let ((name_0
+                                                                        (wrap-property
+                                                                         c_0
+                                                                         'inferred-name)))
+                                                                   (if name_0
+                                                                     (list
+                                                                      (list
+                                                                       'quote
+                                                                       name_0))
+                                                                     null)))))))))))))
                                             (let ((app_4
                                                    (list
                                                     'define

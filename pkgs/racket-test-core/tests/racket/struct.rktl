@@ -2260,4 +2260,20 @@
 
 ;; ----------------------------------------
 
+;; ----------------------------------------
+;; A constructor has its name when the parent type is imported
+
+(module struct-constructor-name-parent racket/base
+  (provide (struct-out scnp))
+  (struct scnp (x)))
+(module struct-constructor-name-child racket/base
+  (require 'struct-constructor-name-parent)
+  (provide scnc)
+  (struct scnc scnp (y)))
+(let ()
+  (local-require 'struct-constructor-name-child)
+  (test 'scnc object-name scnc)
+  (test #t struct-constructor-procedure? scnc)
+  (err/rt-test (scnc 1) exn:fail:contract:arity? #rx"^scnc: arity mismatch"))
+
 (report-errs)

@@ -260,7 +260,10 @@
                                        `(procedure-rename ,ctr-expr ,name-expr)]))
                                   (if system-opaque?
                                       c
-                                      `(#%struct-constructor ,c ,(arithmetic-shift 1 (struct-type-info-field-count sti)))))))
+                                      `(#%struct-constructor ,c ,(arithmetic-shift 1 (struct-type-info-field-count sti))
+                                                             ;; the wrapper keeps the name even if Chez Scheme doesn't inline `ctr`
+                                                             ,@(let ([name (wrap-property c 'inferred-name)])
+                                                                 (if name `(',name) null)))))))
            (define ,raw-s? ,(let ([p (name-procedure
                                       (build-name "" (struct-type-info-name sti) "" '|| "?")
                                       `(record-predicate ,struct:s))])
