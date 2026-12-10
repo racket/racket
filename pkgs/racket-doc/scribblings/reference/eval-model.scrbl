@@ -108,6 +108,35 @@ For example, @racket[(+ 1 1)] is in @tech{tail position} with respect to
 @racket[(if (zero? 0) (+ 1 1) 3)]; by contrast, @racket[(zero? 0)] is @italic{not}
 in @tech{tail position} with respect to @racket[(if (zero? 0) (+ 1 1) 3)].
 
+In words, this grammar says, for example, that
+@; -----------------------------------------------------------------------------
+@itemlist[
+
+@item{@racket[_exprT] is in @tech{tail position} within @racket[(#%plain-lambda
+%(x) (set! y x) _exprT)];}
+
+@item{@racket[_expr1] and @racket[_expr2] are in @tech{tail position} within
+the following multi-branch @racket[(case-lambda [(x) _expr1] [(x y) _expr2])];}
+
+@item{@racket[_expr2] and @racket[_expr3] are in @tech{tail position} within
+@racket[(if _expr1 _expr2 _expr3)]}
+
+@item{@racket[_exprT] is in @tech{tail position} within @racket[(begin (set! x _exprNT) _exprT)];}
+
+@item{@racket[_exprT] is in @tech{tail position} within @racket[(let-values ((x) _exprNT) _exprT)];}
+
+@item{@racket[_exprT] is in @tech{tail position} within @racket[(letrec-values ((x) _exprNT) _exprT)];}
+
+@item{@racket[_exprT] is in @tech{tail position} in
+@racket[(with-continuation-mark _exprKeyNT _exprValueNT _exprT)].}
+
+]
+@; -----------------------------------------------------------------------------
+Finally, if @racket[_expr1] is in @tech{tail position} relative to
+@racket[_expr2] and the latter is in @tech{tail position} relative to
+@racket[_expr3], then @racket[_expr1] is considered in @tech{tail position}
+within @racket[_expr3]. 
+
 Unexpanded expressions inherit @tech{tail positions} in a natural manner. If a
 sub-expression of such an expression ends up in the @tech{tail position} of its
 fully expanded counterpart, it is considered in @tech{tail position}. For
