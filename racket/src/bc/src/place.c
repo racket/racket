@@ -147,7 +147,7 @@ static Scheme_Object* scheme_place_enabled(int argc, Scheme_Object *args[]) {
 }
 
 static Scheme_Object* scheme_place_shared(int argc, Scheme_Object *args[]) {
-  return SHARED_ALLOCATEDP(args[0]) ? scheme_true : scheme_false;
+  return (!SCHEME_INTP(args[0]) && SHARED_ALLOCATEDP(args[0])) ? scheme_true : scheme_false;
 }
 
 void scheme_init_places_once() {
