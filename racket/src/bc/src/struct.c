@@ -6048,6 +6048,9 @@ static Scheme_Object *make_struct_metatype(int argc, Scheme_Object *argv[])
       scheme_wrong_contract("make-struct-metatype", "(or/c #f 'metaauthentic 'authentic)", 3, argc, argv);
   }
 
+  if (initc > MAX_STRUCT_FIELD_COUNT)
+    initc = -1; /* too many fields, so an error below */
+
   if (initc > 0) {
     immutable_array = (char *)scheme_malloc_atomic(initc);
     memset(immutable_array, 1, initc);
