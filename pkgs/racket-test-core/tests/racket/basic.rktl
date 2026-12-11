@@ -3902,6 +3902,12 @@
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+;; ----------------------------------------
+;; secondary hash codes of all flonums are fixnums
+
+(test #t fixnum? (equal-secondary-hash-code -0.0))
+(test #t fixnum? (equal-always-secondary-hash-code -0.0))
+
 (report-errs)
 
 "last item in file"
