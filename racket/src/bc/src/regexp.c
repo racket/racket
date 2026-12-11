@@ -5483,27 +5483,30 @@ static Scheme_Object *gen_compare(char *name, int pos,
 
   if (argc > 2) {
     int len = endset;
+    intptr_t index;
 
-    offset = scheme_extract_index(name, 2, argc, argv, len + 1, 0);
+    index = scheme_extract_index(name, 2, argc, argv, len + 1, 0);
 
-    if (!iport && (offset > len)) {
+    if (!iport && (index > len)) {
       scheme_out_of_range(name, NULL, "offset ", argv[2], srcin, 0, len);
       return NULL;
-    } else if (offset < 0) {
-      /* argument was a bignum */
+    } else if ((index < 0) || (index > 0x7FFFFFFF)) {
+      /* argument was a bignum or too large for an `int` */
       offset = 0x7FFFFFFF;
-    }
+    } else
+      offset = index;
     startv = argv[2];
       
     if (argc > 3) {
       if (!SCHEME_FALSEP(argv[3])) {
-	endset = scheme_extract_index(name, 3, argc, argv, len + 1, 1);
+	index = scheme_extract_index(name, 3, argc, argv, len + 1, 1);
 	
 	if (iport) {
-	  if (endset < 0) {
-	    /* argument was a bignum */
+	  if ((index < 0) || (index > 0x7FFFFFFF)) {
+	    /* argument was a bignum or too large for an `int` */
 	    endset = 0x7FFFFFFF;
-	  }
+	  } else
+	    endset = index;
 	  /* compare numbers */
 	  if (scheme_bin_lt(argv[3], argv[2])) {
             scheme_contract_error(name,
@@ -5513,10 +5516,11 @@ static Scheme_Object *gen_compare(char *name, int pos,
                                   NULL);
 	    return NULL;
 	  }
-	} else if (endset < offset || endset > len) {
+	} else if (index < offset || index > len) {
 	  scheme_out_of_range(name, NULL, "ending ", argv[3], srcin, offset, len);
 	  return NULL;
-	}
+	} else
+	  endset = index;
 	endv = argv[3];
       }
       
