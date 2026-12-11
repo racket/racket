@@ -150,7 +150,7 @@
   cookie)
 
 (define (cookie:add-expires cookie expires)
-  (unless (string? expires)
+  (unless (valid-attribute-value? expires)
     (error* "invalid expires: ~a" expires))
   (unless (cookie? cookie)
     (error* "cookie expected, received: ~a" cookie))
@@ -166,11 +166,12 @@
   cookie)
 
 (define (cookie:add-path cookie pre-path)
-  (let ([path pre-path])
-    (unless (cookie? cookie)
-      (error* "cookie expected, received: ~a" cookie))
-    (set-cookie-path! cookie path)
-    cookie))
+  (unless (valid-path? pre-path)
+    (error* "invalid path: ~a" pre-path))
+  (unless (cookie? cookie)
+    (error* "cookie expected, received: ~a" cookie))
+  (set-cookie-path! cookie pre-path)
+  cookie)
 
 (define (cookie:secure cookie secure?)
   (unless (boolean? secure?)
@@ -280,11 +281,14 @@
 ;; quoted-pair    = "\" CHAR
 ;;
 ;; implementation note: I have chosen to use a regular expression rather than
-;; a character set for this definition because of two dependencies: CRLF must
-;; appear as a block to be legal, and " may only appear as \"
+;; a character set for this definition because " may only appear as \". A CRLF
+;; is not accepted: RFC 2068 allows one only as the start of an LWS fold, RFC
+;; 7230 section 3.2.4 removed folding from HTTP, and a value here is written
+;; into a header by `print-cookie', so a CRLF in one would end that header
+;; rather than continue it.
 (define (rfc2068:quoted-string? s)
   (and (regexp-match?
-        #rx"^\"([^\"\u0000-\u001F]| |\r\n|\t|\\\\\")*\"$"
+        #rx"^\"([^\"\u0000-\u001F]| |\t|\\\\\")*\"$"
         s)
        s))
 
@@ -349,5 +353,15 @@
        (string-every char-set:hostname dom)
        (<= (string-length dom) 76)))
 
+;; `print-cookie' writes a path and an expiration date into the header as they
+;; are, with no quoting, so neither may contain a ";", which would start
+;; another attribute, or a control character such as CR or LF, which would end
+;; the header. RFC 6265 section 4.1.1 has the same rule for path-value.
+(define char-set:attribute-value
+  (char-set-difference char-set:full (string->char-set ";") char-set:control))
+
+(define (valid-attribute-value? v)
+  (and (string? v) (string-every char-set:attribute-value v)))
+
 (define (valid-path? v)
-  (and (string? v) (rfc2109:value? v)))
+  (valid-attribute-value? v))
