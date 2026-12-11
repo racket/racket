@@ -430,12 +430,19 @@
             (cadr ref)))
      ;; Try matching the references as a commit/tag ID of a branch or tag:
      (and (string? ref)
-          (let ([rx (id-ref->regexp ref)])
-            (for/or ([a-ref (in-list refs)])
-              (and (regexp-match? rx (cadr a-ref))
-                   (begin
-                     (status "Commit id ~s matches ~a" ref (car a-ref))
-                     (cadr a-ref))))))))
+          (let* ([rx (id-ref->regexp ref)]
+                 ;; An abbreviated ID that matches different commits is an
+                 ;; error, since picking one could check out a commit other
+                 ;; than the intended one:
+                 [found (for/fold ([found #f]) ([a-ref (in-list refs)]
+                                              #:when (regexp-match? rx (cadr a-ref)))
+                          (when (and found (not (equal? (cadr a-ref) (cadr found))))
+                            (raise-git-error 'git "found multiple commits matching id\n  id: ~a\n  repo: ~a"
+                                             ref repo))
+                          a-ref)])
+            (and found
+                 (status "Commit id ~s matches ~a" ref (car found))
+                 (cadr found))))))
   (define want-commits
     (cond
      [ref-commit (list ref-commit)]

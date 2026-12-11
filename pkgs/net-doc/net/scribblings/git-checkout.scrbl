@@ -103,6 +103,10 @@ If @racket[strict-links?] is true, then the checkout fails with an
 error if it would produce a symbolic link that refers to an absolute path
 or to a relative path that contains up-directory elements.
 
+If @racket[ref] is an abbreviated commit ID that matches the commits
+of references that refer to different commits, the checkout fails with
+an error.
+
 If both @racket[username] and @racket[password] are non-@racket[#f]
 @emph{and} @racket[transport] is @racket['http] or @racket['https], then
 the provided credentials are passed to the remote server using HTTP Basic
@@ -116,7 +120,9 @@ Authentication.
                                    instead of @racket[exn:fail].}
          #:changed "8.0.0.8" @elem{Added support for @racket[ref] as @racket['head]
                                    and made @racket['head] the default.}
-         #:changed "8.2.0.5" @elem{Added the @racket[initial-search-ref] argument.}]}
+         #:changed "8.2.0.5" @elem{Added the @racket[initial-search-ref] argument.}
+         #:changed "9.4.0.10" @elem{Made an abbreviated commit ID that matches
+                                    multiple commits an error.}]}
 
 @deftogether[(@defparam[current-git-username username (or/c string? #f)]
               @defparam[current-git-password password (or/c string? #f)])]{
