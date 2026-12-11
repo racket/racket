@@ -1259,5 +1259,13 @@
   (test #f hash-iterate-next (hash 1 2) (expt 2 62)))
 
 ;; ----------------------------------------
+;; a bignum index has no element
+
+(for ([ht (list (hash 'a 1) (make-hash '((a . 1))))])
+  (err/rt-test (hash-iterate-key ht (expt 2 60)) exn:fail:contract? #rx"no element at index")
+  (err/rt-test (hash-iterate-value ht (expt 2 60)) exn:fail:contract? #rx"no element at index")
+  (test 'none hash-iterate-key ht (expt 2 60) 'none))
+
+;; ----------------------------------------
 
 (report-errs)
