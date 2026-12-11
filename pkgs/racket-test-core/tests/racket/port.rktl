@@ -2204,4 +2204,11 @@
     (test "ZZaa" s)
     (test "ZZ" (read-string 2 in))))
 
+;; ----------------------------------------
+;; a pipe limit too large for a C `int`
+
+(let-values ([(i o) (make-pipe (expt 2 31))])
+  (write-bytes #"abc" o)
+  (test #"abc" read-bytes 3 i))
+
 (report-errs)
