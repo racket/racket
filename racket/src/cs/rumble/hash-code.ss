@@ -331,7 +331,7 @@
   (lambda (z)
     (cond
       [(fixnum? z) (fxnot z)]
-      [(flonum? z) (fxsll (#3%$flhash z) 2)]
+      [(flonum? z) (fxsll/wraparound (#3%$flhash z) 2)]
       [(bignum? z) (fx+/wraparound (integer-length z)
                                    (bitwise-bit-field z 0 (fx- (fixnum-width) 1)))]
       [(ratnum? z) (hash-code-combine (number-secondary-hash (numerator z))
