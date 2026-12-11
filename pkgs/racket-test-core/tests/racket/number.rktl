@@ -2881,6 +2881,11 @@
 (test #f pseudo-random-generator-vector? #(1 2 3 4 5 #f))
 (err/rt-test (vector->pseudo-random-generator #()))
 (err/rt-test (vector->pseudo-random-generator #(0 0 0 1 2 3)))
+;; a bad vector must leave the generator usable:
+(let ([g (vector->pseudo-random-generator '#(1 2 3 4 5 6))])
+  (err/rt-test (vector->pseudo-random-generator! g 5))
+  (err/rt-test (vector->pseudo-random-generator! g #(0 0 0 1 2 3)))
+  (test '#(1 2 3 4 5 6) pseudo-random-generator->vector g))
 ;; Known state should produce known values:
 (let* ([check-known
         (lambda (vector->pseudo-random-generator wrap)

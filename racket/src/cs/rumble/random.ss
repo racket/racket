@@ -397,6 +397,8 @@
 (define/who (vector->pseudo-random-generator! s v)
   (check who pseudo-random-generator? :contract "pseudo-random-generator?" s)
   (let ([v (unwrap-pseudo-random-generator-vector v)])
+    ;; check before taking the lock, which an error must not escape
+    (check who pseudo-random-generator-vector? v)
     (with-prg-lock s (#%vector->pseudo-random-generator! (pseudo-random-generator-prg s) v))))
 
 ;; convert a vector for chaperoned form:
