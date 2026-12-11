@@ -113,7 +113,7 @@
                f)
            (wrong-arity-wrapper orig-f))]
       [(#%$record? f)
-       (let* ([rtd (record-rtd f)]
+       (let* ([rtd (#%$record-type-descriptor f)]
               [v (struct-procedure-property-ref rtd)])
          (cond
            [(not v) (fail-k orig-f)]
