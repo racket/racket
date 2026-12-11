@@ -921,13 +921,21 @@
     (check who (lambda (v) (#%memq v '(#f metaauthentic authentic)))
            :contract "(or/c #f 'metaauthentic 'authentic)"
            authenticity)
-    (let ([parent-rtd* (or (strip-impersonator parent-rtd) |#%racket-base-rtd|)])
+    (let* ([parent-rtd* (or (strip-impersonator parent-rtd) |#%racket-base-rtd|)]
+           [total-count (+ (- (#%$record-type-field-count parent-rtd*)
+                              NUMBER-OF-RACKET-BASE-RTD-FIELDS)
+                           rtd-field-count)])
       (when parent-rtd
         (unless (eq? authenticity (racket-type-rtd-authenticity parent-rtd*))
           (raise-arguments-error who
                                  "inconsistent authenticity with supermetatype"
                                  "metatype name" name
                                  "supermetatype" parent-rtd)))
+      (unless (<= total-count max-struct-field-count)
+        (raise-arguments-error who
+                               "too many fields for structure type"
+                               "total field count" total-count
+                               "maximum total field count" max-struct-field-count))
       (let* ([rtd (#%$make-record-type-descriptor
                    |#%racket-type-base-rtd|
                    name
@@ -948,11 +956,7 @@
                     (string->symbol (string-append (symbol->string name) "?")))])
         (values
          rtd
-         (|#%make-struct-metatype|
-          rtd name
-          (+ (- (#%$record-type-field-count parent-rtd*)
-                NUMBER-OF-RACKET-BASE-RTD-FIELDS)
-             rtd-field-count))
+         (|#%make-struct-metatype| rtd name total-count)
          (|#%struct-predicate| pred)
          (make-position-based-accessor rtd (#%$record-type-field-count parent-rtd*) rtd-field-count))))]))
 

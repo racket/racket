@@ -2259,5 +2259,12 @@
                   #rx"s: undefined;")
 
 ;; ----------------------------------------
+;; A metatype has the same field-count limit as a structure type
+
+(err/rt-test (make-struct-metatype 'klass #f 32769) exn:fail? #rx"too many fields")
+(err/rt-test (make-struct-metatype 'klass #f (expt 2 40)) exn:fail? #rx"too many fields")
+(err/rt-test (make-struct-metatype 'klass #f (expt 2 100)) exn:fail? #rx"too many fields")
+
+;; ----------------------------------------
 
 (report-errs)
