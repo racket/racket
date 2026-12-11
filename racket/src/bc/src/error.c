@@ -3344,12 +3344,13 @@ static Scheme_Object *do_raise_arity_error(const char *who, int argc, Scheme_Obj
       realm = scheme_get_proc_realm(argv[1]);
   }
 
-  if (SCHEME_INTP(arity)) {
+  /* an arity too large for an `int` is handled like a bignum */
+  if (SCHEME_INTP(arity) && (SCHEME_INT_VAL(arity) <= 0x7FFFFFFF)) {
     minc = maxc = SCHEME_INT_VAL(arity);
   } else if (is_arity_at_least(arity)) {
     Scheme_Object *v;
     v = scheme_struct_ref(arity, 0);
-    if (SCHEME_INTP(v)) {
+    if (SCHEME_INTP(v) && (SCHEME_INT_VAL(v) <= 0x7FFFFFFF)) {
       minc = SCHEME_INT_VAL(v);
       maxc = -1;
     } else {

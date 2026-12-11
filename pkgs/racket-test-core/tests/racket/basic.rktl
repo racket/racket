@@ -2610,6 +2610,8 @@
 (err/rt-test (raise-arity-error + 5) exn:fail:contract:arity?)
 (err/rt-test (raise-arity-error + (make-arity-at-least 5)) exn:fail:contract:arity?)
 (err/rt-test (raise-arity-error + (list 1 (make-arity-at-least 5))) exn:fail:contract:arity?)
+(err/rt-test (raise-arity-error 'f (expt 2 31)) exn:fail:contract:arity?)
+(err/rt-test (raise-arity-error 'f (make-arity-at-least (expt 2 31))) exn:fail:contract:arity?)
 
 (err/rt-test (raise-result-arity-error 'f 5 #f) exn:fail:contract:arity?)
 (err/rt-test (raise-result-arity-error #f 5 #f) exn:fail:contract:arity?)
