@@ -910,7 +910,9 @@
   (cond
    [(intmap? ht)
     (check-i who i)
-    (call-with-values (lambda () (intmap-iterate-key+value ht i none))
+    (call-with-values (lambda () (if (< i (intmap-count ht))
+                                     (intmap-iterate-key+value ht i none)
+                                     none))
       (case-lambda
         [(v) (if (eq? v none)
                  (if (eq? bad-index-v none)
@@ -923,7 +925,7 @@
     (check-i who i)
     (let* ([vec (prepare-iterate! ht i)]
            [len (#%vector-length vec)]
-           [p (if (fx< i len)
+           [p (if (< i len)
                   (extract-weak-cell (#%vector-ref vec i))
                   '(#!bwp . #!bwp))]
            [key (car p)]
