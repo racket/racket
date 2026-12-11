@@ -10371,18 +10371,8 @@
         (end-rktio)))))
 (define set-file-position
   (lambda (fd_0 pos_0 p_0)
-    (let ((r_0
-           (begin
-             (start-rktio)
-             (begin0
-               (|#%app|
-                rktio_set_file_position
-                (unsafe-place-local-ref cell.1)
-                fd_0
-                (if (eof-object? pos_0) 0 pos_0)
-                (if (eof-object? pos_0) 1 0))
-               (end-rktio)))))
-      (if (vector? r_0)
+    (begin
+      (if (if (exact-integer? pos_0) (> pos_0 9223372036854775807) #f)
         (begin
           (begin
             (memory-order-release)
@@ -10391,21 +10381,49 @@
               (port-unlock-slow p_0))
             (assert-pop-lock-level! 'port)
             (unsafe-end-atomic))
-          (let ((base-msg_0 "error setting stream position"))
-            (raise
-             (let ((app_0
-                    (let ((msg_0
-                           (string-append
-                            base-msg_0
-                            "\n  system error: "
-                            (format-rktio-system-error-message r_0))))
-                      (error-message->adjusted-string
-                       'file-position
-                       'racket/primitive
-                       msg_0
-                       'racket/primitive))))
-               (|#%app| exn:fail app_0 (current-continuation-marks))))))
-        (void)))))
+          (raise-arguments-error
+           'file-position
+           "new position is too large"
+           "port"
+           p_0
+           "position"
+           pos_0))
+        (void))
+      (let ((r_0
+             (begin
+               (start-rktio)
+               (begin0
+                 (|#%app|
+                  rktio_set_file_position
+                  (unsafe-place-local-ref cell.1)
+                  fd_0
+                  (if (eof-object? pos_0) 0 pos_0)
+                  (if (eof-object? pos_0) 1 0))
+                 (end-rktio)))))
+        (if (vector? r_0)
+          (begin
+            (begin
+              (memory-order-release)
+              (if (unsafe-struct*-cas! p_0 2 #t #f)
+                (void)
+                (port-unlock-slow p_0))
+              (assert-pop-lock-level! 'port)
+              (unsafe-end-atomic))
+            (let ((base-msg_0 "error setting stream position"))
+              (raise
+               (let ((app_0
+                      (let ((msg_0
+                             (string-append
+                              base-msg_0
+                              "\n  system error: "
+                              (format-rktio-system-error-message r_0))))
+                        (error-message->adjusted-string
+                         'file-position
+                         'racket/primitive
+                         msg_0
+                         'racket/primitive))))
+                 (|#%app| exn:fail app_0 (current-continuation-marks))))))
+          (void))))))
 (define finish_2550
   (make-struct-type-install-properties
    '(fd-evt)
