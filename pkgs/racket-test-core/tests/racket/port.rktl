@@ -1612,6 +1612,16 @@
   (test #f file-position* p2)
   (err/rt-test (file-position p2) exn:fail:filesystem?))
 
+;; a file position too large for the OS
+(let ([fn (make-temporary-file)])
+  (call-with-output-file fn #:exists 'truncate
+    (lambda (o)
+      (err/rt-test (file-position o (expt 2 64)) exn:fail:contract? #rx"too large")))
+  (call-with-input-file fn
+    (lambda (i)
+      (err/rt-test (file-position i (expt 10 400)) exn:fail:contract? #rx"too large")))
+  (delete-file fn))
+
 (let ([i (open-input-bytes #"")])
   (test i sync/timeout 0 i)
   (test i sync/timeout #f i)

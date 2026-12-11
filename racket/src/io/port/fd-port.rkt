@@ -515,6 +515,14 @@
 
 ;; lock held for p and *not* in rktio mode
 (define (set-file-position fd pos p)
+  (when (and (exact-integer? pos)
+             (pos . > . (sub1 (expt 2 63))))
+    ;; doesn't fit in `rktio_filesize_t`
+    (port-unlock p)
+    (raise-arguments-error 'file-position
+                           "new position is too large"
+                           "port" p
+                           "position" pos))
   (define r
     (rktioly
      (rktio_set_file_position rktio
