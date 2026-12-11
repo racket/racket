@@ -4648,6 +4648,8 @@ static Scheme_Object *wr_abs_directory_p(int argc, Scheme_Object **argv)
     Scheme_Object *a, *d, *r;
     a = abs_directory_p("current-write-relative-directory", SCHEME_CAR(argv[0]));
     d = abs_directory_p("current-write-relative-directory", SCHEME_CDR(argv[0]));
+    if (!a || !d || SCHEME_FALSEP(a) || SCHEME_FALSEP(d))
+      return NULL;
     r = scheme_extract_relative_to(a, d, NULL);
     if (SAME_OBJ(a, r)) {
       scheme_contract_error("current-write-relative-directory",
