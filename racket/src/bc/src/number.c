@@ -4940,7 +4940,7 @@ static Scheme_Object *do_make_flvector (const char *name, int as_shared, int arg
   Scheme_Double_Vector *vec;
   intptr_t size;
   double d;
-  int i;
+  intptr_t i;
 
   if (SCHEME_INTP(argv[0]))
     size = SCHEME_INT_VAL(argv[0]);
@@ -4955,6 +4955,10 @@ static Scheme_Object *do_make_flvector (const char *name, int as_shared, int arg
 
   if (size < 0)
     scheme_wrong_contract(name, "exact-nonnegative-integer?", 0, argc, argv);
+
+  /* watch for overflow in the allocation size: */
+  if (size > (((uintptr_t)-1 >> 1) - sizeof(Scheme_Double_Vector)) / sizeof(double))
+    scheme_raise_out_of_memory(name, NULL);
 
   if (argc > 1) {
     if (!SCHEME_DBLP(argv[1]))
@@ -5404,6 +5408,10 @@ static Scheme_Object *do_make_fxvector (const char *name, int as_shared, int arg
   if (size < 0)
     scheme_wrong_contract(name, "exact-nonnegative-integer?", 0, argc, argv);
 
+  /* watch for overflow in the allocation size: */
+  if (size > (((uintptr_t)-1 >> 1) - sizeof(Scheme_Vector)) / sizeof(Scheme_Object *))
+    scheme_raise_out_of_memory(name, NULL);
+
   if (argc > 1) {
     if (!SCHEME_INTP(argv[1]))
       scheme_wrong_contract(name, "fixnum?", 1, argc, argv);
@@ -5415,7 +5423,7 @@ static Scheme_Object *do_make_fxvector (const char *name, int as_shared, int arg
     vec = scheme_alloc_fxvector(size);
 
   {
-    int i;
+    intptr_t i;
     Scheme_Object *val = ((argc > 1) ? argv[1] : scheme_make_integer(0));
     for (i = 0; i < size; i++) {
       vec->els[i] = val;

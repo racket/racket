@@ -74,6 +74,10 @@ X(scheme_alloc, _string)(intptr_t size, Xchar fill)
                           -1, 0, &str);
   }
 
+  /* watch for overflow in the allocation size: */
+  if (((uintptr_t)size + 1) * sizeof(Xchar) / sizeof(Xchar) != (uintptr_t)size + 1)
+    scheme_raise_out_of_memory(NULL, NULL);
+
   str = scheme_alloc_object();
   str->type = scheme_x_string_type;
   if (size < 100)
@@ -106,6 +110,10 @@ X(scheme_alloc_shared, _string)(intptr_t size, Xchar fill)
     scheme_wrong_contract("make-" XSTRINGSTR, "exact-nonnegative-integer?",
                           -1, 0, &str);
   }
+
+  /* watch for overflow in the allocation size: */
+  if (((uintptr_t)size + 1) * sizeof(Xchar) / sizeof(Xchar) != (uintptr_t)size + 1)
+    scheme_raise_out_of_memory(NULL, NULL);
 
 #if defined(MZ_USE_PLACES) && defined(MZ_PRECISE_GC)
   original_gc = GC_switch_to_master_gc();
