@@ -2341,10 +2341,10 @@ static Scheme_Object *sch_pipe(int argc, Scheme_Object **args)
       bufmax = 0;
     } else if ((SCHEME_INTP(o) || SCHEME_BIGNUMP(o))
                && scheme_is_positive(o)) {
-      if (SCHEME_INTP(o))
+      if (SCHEME_INTP(o) && (SCHEME_INT_VAL(o) <= 0x7FFFFFFF))
 	bufmax = SCHEME_INT_VAL(o);
       else
-	bufmax = 0;
+	bufmax = 0; /* too large to matter */
     } else {
       scheme_wrong_contract("make-pipe", "(or/c exact-positive-integer? #f)", 0, argc, args);
       return NULL;
@@ -4648,6 +4648,8 @@ static Scheme_Object *wr_abs_directory_p(int argc, Scheme_Object **argv)
     Scheme_Object *a, *d, *r;
     a = abs_directory_p("current-write-relative-directory", SCHEME_CAR(argv[0]));
     d = abs_directory_p("current-write-relative-directory", SCHEME_CDR(argv[0]));
+    if (!a || !d || SCHEME_FALSEP(a) || SCHEME_FALSEP(d))
+      return NULL;
     r = scheme_extract_relative_to(a, d, NULL);
     if (SAME_OBJ(a, r)) {
       scheme_contract_error("current-write-relative-directory",

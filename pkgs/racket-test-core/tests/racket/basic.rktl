@@ -943,6 +943,9 @@
 (unless 64-bit-machine?
   (err/rt-test (make-string 500000000000000 #\f) exn:fail:out-of-memory?)) ;; bignum on 32-bit machines
 (err/rt-test (make-string 50000000000000000000 #\f) exn:fail:out-of-memory?)  ;; bignum on 64-bit machines
+(err/rt-test (make-string (most-positive-fixnum) #\f) exn:fail:out-of-memory?)
+(err/rt-test (read-string (most-positive-fixnum) (open-input-string "abc")) exn:fail:out-of-memory?)
+(err/rt-test (peek-string (most-positive-fixnum) 1 (open-input-string "abc")) exn:fail:out-of-memory?)
 
 (test #t vector? (make-vector 0))
 (test #(0 0 0 0 0) make-vector 5)
@@ -2607,6 +2610,8 @@
 (err/rt-test (raise-arity-error + 5) exn:fail:contract:arity?)
 (err/rt-test (raise-arity-error + (make-arity-at-least 5)) exn:fail:contract:arity?)
 (err/rt-test (raise-arity-error + (list 1 (make-arity-at-least 5))) exn:fail:contract:arity?)
+(err/rt-test (raise-arity-error 'f (expt 2 31)) exn:fail:contract:arity?)
+(err/rt-test (raise-arity-error 'f (make-arity-at-least (expt 2 31))) exn:fail:contract:arity?)
 
 (err/rt-test (raise-result-arity-error 'f 5 #f) exn:fail:contract:arity?)
 (err/rt-test (raise-result-arity-error #f 5 #f) exn:fail:contract:arity?)

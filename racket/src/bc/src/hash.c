@@ -3153,7 +3153,7 @@ mzlonglong scheme_hash_tree_next(Scheme_Hash_Tree *tree, mzlonglong pos)
 Scheme_Object *scheme_hash_tree_next_pos(Scheme_Hash_Tree *tree, mzlonglong pos)
 {
   mzlonglong i = pos+1;
-  if (i == tree->count)
+  if (i >= tree->count)
     return scheme_false;
   else
     return scheme_make_integer_value_from_long_long(i);

@@ -1254,9 +1254,8 @@
 ;; ----------------------------------------
 ;; `hash-iterate-next` on an immutable table with a position past the end
 
-(when (eq? 'chez-scheme (system-type 'vm))
-  (test #f hash-iterate-next (hash 1 2) 1000)
-  (test #f hash-iterate-next (hash 1 2) (expt 2 62)))
+(test #f hash-iterate-next (hash 1 2) 1000)
+(test #f hash-iterate-next (hash 1 2) (expt 2 62))
 
 ;; ----------------------------------------
 ;; a bignum index has no element

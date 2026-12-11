@@ -931,4 +931,9 @@
 
 ;; ----------------------------------------
 
+(err/rt-test (current-write-relative-directory (cons 1 2)) exn:fail:contract?)
+(err/rt-test (current-write-relative-directory (cons #f #f)) exn:fail:contract?)
+
+;; ----------------------------------------
+
 (report-errs)

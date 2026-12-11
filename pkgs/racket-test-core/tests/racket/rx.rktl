@@ -2332,5 +2332,13 @@
           (string-append "!" (regexp-replace* rx s "<\\0>")))))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; offsets too large for a C `int`
+
+(err/rt-test (regexp-match-positions "b" #"abcd" (+ 1 (expt 2 32))) exn:fail:contract? #rx"out of range")
+(err/rt-test (regexp-match "abc" #"abcd" (expt 2 31)) exn:fail:contract? #rx"out of range")
+(err/rt-test (regexp-match "abc" #"abcd" 0 (expt 2 32)) exn:fail:contract? #rx"out of range")
+(test #f regexp-match "abc" (open-input-bytes #"abcd") (expt 2 31))
+
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (report-errs)

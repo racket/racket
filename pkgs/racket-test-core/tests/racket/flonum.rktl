@@ -88,6 +88,7 @@
 (unless 64-bit-machine?
   (err/rt-test (make-flvector 500000000000000 0) exn:fail:out-of-memory?))
 (err/rt-test (make-flvector 50000000000000000000 0) exn:fail:out-of-memory?)
+(err/rt-test (make-flvector (sub1 (expt 2 60)) 0.0) exn:fail:out-of-memory?)
 
 (err/rt-test (flvector-ref (flvector 4.0 5.0 6.0) 4) exn:fail:contract? #rx"[[]0, 2[]]")
 (err/rt-test (flvector-set! (flvector 4.0 5.0 6.0) 4 0.0) exn:fail:contract? #rx"[[]0, 2[]]")
