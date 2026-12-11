@@ -13,6 +13,7 @@
 (enable-error-source-expression #f)
 (fasl-compressed #f)
 (compile-omit-concatenate-support #t)
+(enable-safe-for-space-closures #t)
 
 ;; Avoid gensyms for generated record-type UIDs. Otherwise,
 ;; printing one of those gensyms --- perhaps when producing a trace
