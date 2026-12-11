@@ -2720,4 +2720,9 @@
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+;; skipping more characters than there are bytes
+(test #f bytes-utf-8-index #"abc" (expt 2 60))
+(test #f bytes-utf-8-ref #"abc" (expt 2 60))
+(test #f bytes-utf-8-index #"abc" 4)
+
 (report-errs)

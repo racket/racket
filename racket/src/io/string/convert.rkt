@@ -74,7 +74,9 @@
     (if (eqv? skip 0)
         (values 0 0 (if (= start end) 'complete 'continues))
         (utf-8-decode! bstr start end
-                       #f 0 skip 
+                       ;; each character uses at least one byte, so this
+                       ;; keeps a too-large `skip` within fixnums:
+                       #f 0 (min skip (add1 (- end start)))
                        #:error-char err-char
                        #:abort-mode 'error)))
   (cond
