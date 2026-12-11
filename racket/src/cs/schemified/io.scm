@@ -5965,16 +5965,18 @@
                        0
                        0
                        (if (= start27_0 end28_0) 'complete 'continues))
-                      (utf-8-decode!.1
-                       'error
-                       err-char26_0
-                       #f
-                       bstr24_0
-                       start27_0
-                       end28_0
-                       #f
-                       0
-                       skip25_0)))
+                      (let ((temp83_0
+                             (min skip25_0 (add1 (- end28_0 start27_0)))))
+                        (utf-8-decode!.1
+                         'error
+                         err-char26_0
+                         #f
+                         bstr24_0
+                         start27_0
+                         end28_0
+                         #f
+                         0
+                         temp83_0))))
                   (lambda (initial-used-bytes_0 initial-got-chars_0 state_0)
                     (if (eq? state_0 'error)
                       #f
