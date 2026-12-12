@@ -240,6 +240,17 @@
 (test #t chaperone?/impersonator (chaperone-vector (vector-immutable 1 2 3) (lambda (b i v) v) (lambda (b i v) v)))
 (err/rt-test (impersonate-vector (vector-immutable 1 2 3) (lambda (b i v) v) (lambda (b i v) v)))
 
+(for ([h (list (hash 'a 1) (hashalw 'a 1) (hasheq 'a 1) (hasheqv 'a 1))])
+  (define c (hash-copy (chaperone-hash h
+                                       (lambda (h k) (values k (lambda (h k v) v)))
+                                       (lambda (h k v) (values k v))
+                                       (lambda (h k) k)
+                                       (lambda (h k) k))))
+  (test #f immutable? c)
+  (test 1 hash-ref c 'a)
+  (test (list (hash-eq? h) (hash-eqv? h) (hash-equal-always? h))
+        list (hash-eq? c) (hash-eqv? c) (hash-equal-always? c)))
+
 (test #(1 2 3) make-reader-graph (chaperone-vector (vector 1 2 3) (lambda (b i v) v) (lambda (b i v) v)))
 
 (let ()
