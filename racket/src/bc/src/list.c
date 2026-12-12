@@ -4177,6 +4177,8 @@ Scheme_Object *scheme_chaperone_hash_table_filtered_copy(Scheme_Object *obj,
       v2 = make_hasheq(0, NULL);
     else if (is_eqv)
       v2 = make_hasheqv(0, NULL);
+    else if (is_equal_always)
+      v2 = make_hashalw(0, NULL);
     else
       v2 = make_hash(0, NULL);
   } else if (SCHEME_HASHTRP(v)) {
