@@ -295,6 +295,9 @@
 
 (err/rt-test (fxvector-ref (fxvector 4 5 6) 4) exn:fail:contract? #rx"[[]0, 2[]]")
 (err/rt-test (fxvector-set! (fxvector 4 5 6) 4 0) exn:fail:contract? #rx"[[]0, 2[]]")
+(err/rt-test (shared-fxvector 1 'x) exn:fail:contract?)
+(err/rt-test (shared-fxvector 1.0) exn:fail:contract?)
+(test (fxvector 1 2) shared-fxvector 1 2)
 
 ;; in-fxvector tests.
 (let ((flv (fxvector 1 2 3)))

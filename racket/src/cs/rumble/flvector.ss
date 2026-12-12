@@ -26,7 +26,7 @@
         new-flvec))]))
 
 (define/who (shared-flvector . xs)
-  (register-place-shared (apply flvector xs)))
+  (register-place-shared (apply #2%flvector xs)))
 
 (define make-shared-flvector
   (case-lambda

@@ -91,6 +91,9 @@
 
 (err/rt-test (flvector-ref (flvector 4.0 5.0 6.0) 4) exn:fail:contract? #rx"[[]0, 2[]]")
 (err/rt-test (flvector-set! (flvector 4.0 5.0 6.0) 4 0.0) exn:fail:contract? #rx"[[]0, 2[]]")
+(err/rt-test (shared-flvector 1.0 -130) exn:fail:contract?)
+(err/rt-test (shared-flvector 'x) exn:fail:contract?)
+(test (flvector 1.0 2.0) shared-flvector 1.0 2.0)
 
 (define (flonum-close? fl1 fl2)
   (<= (flabs (fl- fl1 fl2))

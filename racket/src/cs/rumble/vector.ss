@@ -578,7 +578,7 @@
     (#2%make-fxvector n v)]))
 
 (define (shared-fxvector . args)
-  (register-place-shared (apply fxvector args)))
+  (register-place-shared (apply #2%fxvector args)))
 
 (define make-shared-fxvector
   (case-lambda
