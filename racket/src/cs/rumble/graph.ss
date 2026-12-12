@@ -59,12 +59,20 @@
        [(hashtable-ref ht v #f)
         => (lambda (p) p)]
        [(placeholder? v)
-        (let ([next (placeholder-val v)])
-          (when (eq? v next)
+        ;; follow the chain of placeholders, where `fast` moves twice
+        ;; as fast as `slow`, so they meet if the chain is a cycle
+        (let ploop ([slow v] [fast (placeholder-val v)])
+          (cond
+           [(not (placeholder? fast)) (loop fast)]
+           [(eq? slow fast)
             (raise-arguments-error who
                                    "illegal placeholder cycle in value"
-                                   "value" orig-v))
-          (loop next))]
+                                   "value" orig-v)]
+           [else
+            (let ([fast (placeholder-val fast)])
+              (if (placeholder? fast)
+                  (ploop (placeholder-val slow) (placeholder-val fast))
+                  (loop fast)))]))]
        [(pair? v)
         (let ([p (cons #f #f)])
           (hashtable-set! ht v p)
