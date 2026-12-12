@@ -974,10 +974,16 @@ static Scheme_Object *resolve_references(Scheme_Object *obj,
   SCHEME_USE_FUEL(1);
 
   if (SAME_TYPE(SCHEME_TYPE(obj), scheme_placeholder_type)) {
-    Scheme_Object *start = obj;
+    /* `obj` moves twice as fast as `slow`, so they meet if the
+       chain of placeholders is a cycle */
+    Scheme_Object *slow = obj;
+    int odd = 0;
     while (SAME_TYPE(SCHEME_TYPE(obj), scheme_placeholder_type)) {
       obj = (Scheme_Object *)SCHEME_PTR_VAL(obj);
-      if (SAME_OBJ(start, obj)) {
+      if (odd)
+        slow = (Scheme_Object *)SCHEME_PTR_VAL(slow);
+      odd = !odd;
+      if (SAME_OBJ(slow, obj)) {
         scheme_contract_error("make-reader-graph",
                               "illegal placeholder cycle in value",
                               "value", 1, top,

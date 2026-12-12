@@ -1382,6 +1382,17 @@
                              p)))
   (test s format "~s" (read (open-input-string s))))
 
+;; a placeholder cycle is an error, even when it doesn't include the start
+(let ([a (make-placeholder #f)]
+      [b (make-placeholder #f)]
+      [c (make-placeholder #f)])
+  (placeholder-set! a b)
+  (placeholder-set! b c)
+  (placeholder-set! c b)
+  (err/rt-test (make-reader-graph a) exn:fail:contract? #rx"illegal placeholder cycle")
+  (err/rt-test (make-reader-graph b) exn:fail:contract? #rx"illegal placeholder cycle")
+  (err/rt-test (make-reader-graph (list 1 a)) exn:fail:contract? #rx"illegal placeholder cycle"))
+
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Prefab
 
