@@ -2735,7 +2735,8 @@ static Scheme_Object *hash_table_copy(int argc, Scheme_Object *argv[])
     o = (Scheme_Object *)scheme_clone_bucket_table(t);
     if (t->mutex) scheme_post_sema(t->mutex);
     return o;
-  } else if (SCHEME_HASHTRP(v)) {
+  } else if (SCHEME_HASHTRP(v)
+             || (SCHEME_NP_CHAPERONEP(v) && SCHEME_HASHTRP(SCHEME_CHAPERONE_VAL(v)))) {
     return scheme_hash_tree_copy(v);
   } else {
     scheme_wrong_contract("hash-copy", "hash?", 0, argc, argv);
