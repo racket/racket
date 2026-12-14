@@ -1087,6 +1087,25 @@
 (test #t hash-eqv? (hash-copy-clear (make-ephemeron-hasheqv)))
 (test #t hash-equal-always? (hash-copy-clear (make-ephemeron-hashalw)))
 
+;; copying a chaperoned mutable table keeps its comparison and strength
+(for ([make (list make-hash make-hasheq make-hasheqv make-hashalw
+                  make-weak-hash make-weak-hasheq make-weak-hasheqv make-weak-hashalw
+                  make-ephemeron-hash make-ephemeron-hasheq make-ephemeron-hasheqv
+                  make-ephemeron-hashalw)])
+  (define ht (make))
+  (define c (hash-copy (chaperone-hash ht
+                                       (lambda (h k) (values k (lambda (h k v) v)))
+                                       (lambda (h k v) (values k v))
+                                       (lambda (h k) k)
+                                       (lambda (h k) k))))
+  (test (list make #t #t #t #t #t)
+        list make
+        (eq? (hash-eq? ht) (hash-eq? c))
+        (eq? (hash-eqv? ht) (hash-eqv? c))
+        (eq? (hash-equal-always? ht) (hash-equal-always? c))
+        (eq? (hash-weak? ht) (hash-weak? c))
+        (eq? (hash-ephemeron? ht) (hash-ephemeron? c))))
+
 ;; ----------------------------------------
 
 (for ([make-immutable-hash
