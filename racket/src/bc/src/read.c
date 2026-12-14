@@ -1101,7 +1101,7 @@ static Scheme_Object *resolve_references(Scheme_Object *obj,
              || (clone && SCHEME_NP_CHAPERONEP(obj) 
                  && SCHEME_HASHTRP(SCHEME_CHAPERONE_VAL(obj)))) {
     Scheme_Hash_Tree *t, *base;
-    Scheme_Object *a, *key, *val, *lst, *orig = obj;
+    Scheme_Object *a, *key, *val, *lst, *orig_lst, *orig = obj;
     int kind;
 
     /* get content through a chaperone, but keep the chaperone for `dht` */
@@ -1139,19 +1139,26 @@ static Scheme_Object *resolve_references(Scheme_Object *obj,
     result = (Scheme_Object *)t;
     scheme_hash_set(dht, orig, result);
 
+    orig_lst = lst;
     lst = resolve_references(lst, top, dht, tht, self_contained_ht,
                              clone, tail_depth + 1);
 
-    for (; SCHEME_PAIRP(lst); lst = SCHEME_CDR(lst)) {
-      a = SCHEME_CAR(lst);
-      key = SCHEME_CAR(a);
-      val = SCHEME_CDR(a);
-     
-      base = scheme_hash_tree_set(base, key, val);
-    }
+    if (clone && SCHEME_HASHTRP(obj) && SAME_OBJ(lst, orig_lst)) {
+      /* No changes, so `t' is unused, and we don't have to clone. */
+      result = orig;
+      scheme_hash_set(dht, orig, result);
+    } else {
+      for (; SCHEME_PAIRP(lst); lst = SCHEME_CDR(lst)) {
+        a = SCHEME_CAR(lst);
+        key = SCHEME_CAR(a);
+        val = SCHEME_CDR(a);
 
-    if (base->count)
-      scheme_hash_tree_tie_placeholder(t, base);
+        base = scheme_hash_tree_set(base, key, val);
+      }
+
+      if (base->count)
+        scheme_hash_tree_tie_placeholder(t, base);
+    }
   } else if (SCHEME_HASHTP(obj)
              || (clone && SCHEME_NP_CHAPERONEP(obj)
                  && SCHEME_HASHTP(SCHEME_CHAPERONE_VAL(obj)))) {

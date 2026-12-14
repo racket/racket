@@ -1415,6 +1415,12 @@
   (test #t immutable? g)
   (test #t eq? g (car (unbox g))))
 
+;; an unchanged immutable table is not copied
+(let ([h (hash 'a (list 1))])
+  (test #t eq? h (make-reader-graph h))
+  (define v (vector-immutable h))
+  (test #t eq? v (make-reader-graph v)))
+
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Prefab
 
