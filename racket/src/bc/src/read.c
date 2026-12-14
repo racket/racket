@@ -1182,6 +1182,47 @@ static Scheme_Object *resolve_references(Scheme_Object *obj,
         scheme_hash_set(t2, key, val);
       }
     }
+  } else if (SCHEME_BUCKTP(obj)) {
+    /* weak or ephemeron table */
+    Scheme_Object *key, *val, *l = scheme_null, *orig_l, *idx, *a[3];
+    Scheme_Bucket_Table *t = (Scheme_Bucket_Table *)obj, *t2;
+
+    t2 = scheme_clone_bucket_table(t);
+    scheme_clear_bucket_table(t2);
+    result = (Scheme_Object *)t2;
+
+    scheme_hash_set(dht, obj, (Scheme_Object *)t2);
+
+    /* `dht` is a "no element" result, since it can't be in `t` */
+    a[0] = (Scheme_Object *)t;
+    idx = scheme_hash_table_iterate_start(1, a);
+    while (SCHEME_TRUEP(idx)) {
+      a[0] = (Scheme_Object *)t;
+      a[1] = idx;
+      a[2] = (Scheme_Object *)dht;
+      key = scheme_hash_table_iterate_key(3, a);
+      val = scheme_hash_table_iterate_value(3, a);
+      if (!SAME_OBJ(key, (Scheme_Object *)dht) && !SAME_OBJ(val, (Scheme_Object *)dht))
+        l = scheme_make_pair(scheme_make_pair(key, val), l);
+      idx = scheme_hash_table_iterate_next(2, a);
+    }
+
+    orig_l = l;
+    l = resolve_references(l, top, dht, tht, self_contained_ht,
+                           clone, tail_depth + 1);
+
+    if (SAME_OBJ(l, orig_l)) {
+      result = obj;
+      scheme_hash_set(dht, obj, result);
+    } else {
+      for (; SCHEME_PAIRP(l); l = SCHEME_CDR(l)) {
+        val = SCHEME_CAR(l);
+        key = SCHEME_CAR(val);
+        val = SCHEME_CDR(val);
+
+        scheme_add_to_table(t2, (char *)key, (void *)val, 0);
+      }
+    }
   } else if (SCHEME_STRUCTP(obj)
              || (clone && SCHEME_CHAPERONE_STRUCTP(obj))) {
     Scheme_Structure *s;
