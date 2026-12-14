@@ -4214,7 +4214,8 @@ Scheme_Object *scheme_chaperone_hash_table_filtered_copy(Scheme_Object *obj,
 
   idx = scheme_hash_table_iterate_start(1, a);
   while (SCHEME_TRUEP(idx)) {
-    a[0] = v;
+    /* iterating through `obj` applies its key callback */
+    a[0] = obj;
     a[1] = idx;
     key = scheme_hash_table_iterate_key(2, a);
 
