@@ -433,7 +433,7 @@
 ;;  - <parameter-data> => parameter
 ;;  - <symbol> => JITted with <symbol> name and default realm
 ;;  - (cons <symbol-or-#f> <symbol>) => <symbol-or-#f> name and <symbol> realm
-;;  - #\c => struct constructor
+;;  - #\c or (cons #\c <symbol>) => struct constructor, maybe with a name
 ;;  - #\p => struct predicate
 ;;  - (cons rtd pos) => struct accessor
 ;;  - (cons pos rtd) => struct mutator
@@ -726,6 +726,7 @@
      [(parameter-data? name) (parameter-data-name name)]
      [(symbol? name) name]
      [(and (pair? name) (symbol? (car name))) (car name)]
+     [(and (pair? name) (eq? #\c (car name))) (cdr name)]
      [else (object-name (wrapper-procedure-procedure p))])))
 
 (define (extract-wrapper-procedure-realm p)
