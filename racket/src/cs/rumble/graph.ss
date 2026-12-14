@@ -117,7 +117,7 @@
            [else
             p]))]
        [(hash? v)
-        (let* ([mutable? (mutable-hash? v)]
+        (let* ([mutable? (not (immutable-hash? v))]
                [orig-p (if mutable?
                            (cond
                             [(hash-weak? v)
