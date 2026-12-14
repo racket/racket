@@ -73,6 +73,17 @@
             (unblocked-notify x)
             (wrkr/send x (list 'compiled)))
           (hash-set! locks fn 'done)]))
+    ;; A dead worker can't unlock or be told about a lock:
+    (define/public (worker-died wrkr)
+      (for ([(fn v) (in-hash (hash-copy locks))])
+        (match v
+          [(list (== wrkr eq?) waitlst) (unlock fn)]
+          [(list w waitlst)
+           #:when (memq wrkr waitlst)
+           (idle! -1)
+           (hash-remove! depends wrkr)
+           (hash-set! locks fn (list w (remq wrkr waitlst)))]
+          [_ (void)])))
     (define/private (check-cycles w seen fns)
       (cond
        [(hash-ref seen w #f) fns]
@@ -84,7 +95,8 @@
 
 (define/class/generics lock-manager%
   (lm/lock lock fn wrkr)
-  (lm/unlock unlock fn))
+  (lm/unlock unlock fn)
+  (lm/worker-died worker-died wrkr))
 
 (define (->bytes x)
   (cond [(path? x) (path->bytes x)]
@@ -161,8 +173,10 @@
          ;; Currently ignoring queued individual files
          #f]
         [_
+          (unless (pair? msg) ; worker died
+            (lm/worker-died lock-mgr wrkr))
           (match work 
-            [(list-rest (list cc file last) message)
+            [(list cc file last)
               (append-error cc "making" #f "" "" "error")
               (eprintf "work-done match cc failed.\n")
               (eprintf "trying to match:\n~e\n" (list work msg))
@@ -319,6 +333,9 @@
            (set! seen (hash-set seen fn #t)))
          #f]
         [_
+          (unless (pair? msg) ; worker died
+            (lm/worker-died lock-mgr wrkr))
+          (set! results #f)
           (handler id 'fatalerror (format "Error matching work: ~a queue ~a" work filelist) "" "") #t]))
            
       (define/public (get-job workerid)
