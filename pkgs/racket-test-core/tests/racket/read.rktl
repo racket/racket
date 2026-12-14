@@ -1393,6 +1393,14 @@
   (err/rt-test (make-reader-graph b) exn:fail:contract? #rx"illegal placeholder cycle")
   (err/rt-test (make-reader-graph (list 1 a)) exn:fail:contract? #rx"illegal placeholder cycle"))
 
+;; an immutable box is copied as immutable
+(let* ([p (make-placeholder #f)]
+       [b (box-immutable p)])
+  (placeholder-set! p (list b))
+  (define g (make-reader-graph b))
+  (test #t immutable? g)
+  (test #t eq? g (car (unbox g))))
+
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Prefab
 

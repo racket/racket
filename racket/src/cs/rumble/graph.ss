@@ -106,17 +106,15 @@
               (vector-set! p i (loop (vector-ref v i)))
               (vloop (fx1+ i) (or diff? (not (eq? (vector-ref v i) (vector-ref p i)))))])))]
        [(box? v)
-        (let ([p (box #f)])
+        (let ([p (if (immutable-box? v) (box-immutable #f) (box #f))])
           (hashtable-set! ht v p)
-          (set-box! p (loop (unbox v)))
+          ;; unsafe `set-box!` also works on an immutable box
+          (#3%set-box! p (loop (unbox v)))
           (cond
            [(eq? (unbox p) (unbox v))
             (hashtable-set! ht v v)
             v]
-           [(mutable-box? v)
-            p]
            [else
-            ;; FIXME: need a way to change a box to immutable
             p]))]
        [(hash? v)
         (let* ([mutable? (mutable-hash? v)]
