@@ -119,17 +119,25 @@
        [(hash? v)
         (let* ([mutable? (mutable-hash? v)]
                [orig-p (if mutable?
-                           (if (hash-weak? v)
-                               (cond
-                                [(hash-eq? v) (make-weak-hasheq)]
-                                [(hash-eqv? v) (make-weak-hasheqv)]
-                                [(hash-equal-always? v) (make-weak-hashalw)]
-                                [else (make-weak-hash)])
-                               (cond
-                                [(hash-eq? v) (make-hasheq)]
-                                [(hash-eqv? v) (make-hasheqv)]
-                                [(hash-equal-always? v) (make-hashalw)]
-                                [else (make-hash)]))
+                           (cond
+                            [(hash-weak? v)
+                             (cond
+                              [(hash-eq? v) (make-weak-hasheq)]
+                              [(hash-eqv? v) (make-weak-hasheqv)]
+                              [(hash-equal-always? v) (make-weak-hashalw)]
+                              [else (make-weak-hash)])]
+                            [(hash-ephemeron? v)
+                             (cond
+                              [(hash-eq? v) (make-ephemeron-hasheq)]
+                              [(hash-eqv? v) (make-ephemeron-hasheqv)]
+                              [(hash-equal-always? v) (make-ephemeron-hashalw)]
+                              [else (make-ephemeron-hash)])]
+                            [else
+                             (cond
+                              [(hash-eq? v) (make-hasheq)]
+                              [(hash-eqv? v) (make-hasheqv)]
+                              [(hash-equal-always? v) (make-hashalw)]
+                              [else (make-hash)])])
                            (cond
                             [(zero? (hash-count v)) v]
                             [else
