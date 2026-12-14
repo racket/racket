@@ -1312,19 +1312,19 @@
              [(hash-weak? ht)
               (cond
                [(hash-eq? val-ht) (make-weak-hasheq)]
-               [(hash-eqv? val-ht) (make-weak-hasheq)]
+               [(hash-eqv? val-ht) (make-weak-hasheqv)]
                [(hash-equal-always? val-ht) (make-weak-hashalw)]
                [else (make-weak-hash)])]
              [(hash-ephemeron? ht)
               (cond
                [(hash-eq? val-ht) (make-ephemeron-hasheq)]
-               [(hash-eqv? val-ht) (make-ephemeron-hasheq)]
+               [(hash-eqv? val-ht) (make-ephemeron-hasheqv)]
                [(hash-equal-always? val-ht) (make-ephemeron-hashalw)]
                [else (make-ephemeron-hash)])]
              [else
               (cond
                [(hash-eq? val-ht) (make-hasheq)]
-               [(hash-eqv? val-ht) (make-hasheq)]
+               [(hash-eqv? val-ht) (make-hasheqv)]
                [(hash-equal-always? val-ht) (make-hashalw)]
                [else (make-hash)])])]
            [else
