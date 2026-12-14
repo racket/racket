@@ -1035,30 +1035,35 @@ static Scheme_Object *resolve_references(Scheme_Object *obj,
       result = obj;
       scheme_hash_set(dht, obj, result);
     }
-  } else if (SCHEME_BOXP(obj)) {
-    Scheme_Object *rr;
+  } else if (SCHEME_BOXP(obj)
+             || (clone && SCHEME_CHAPERONE_BOXP(obj))) {
+    Scheme_Object *rr, *v;
+
+    /* get content through a chaperone, but keep the chaperone for `dht` */
+    v = scheme_unbox(obj);
 
     if (clone) {
       result = scheme_box(scheme_false);
-      if (SCHEME_IMMUTABLEP(obj))
+      if (SCHEME_IMMUTABLEP(SCHEME_NP_CHAPERONEP(obj) ? SCHEME_CHAPERONE_VAL(obj) : obj))
         SCHEME_SET_IMMUTABLE(result);
     }
     scheme_hash_set(dht, obj, result);
 
-    rr = resolve_references(SCHEME_BOX_VAL(obj), top, dht, tht, self_contained_ht,
+    rr = resolve_references(v, top, dht, tht, self_contained_ht,
                             clone, tail_depth + 1);
     SCHEME_BOX_VAL(result) = rr;
 
     if (clone
-        && SAME_OBJ(SCHEME_PTR_VAL(obj), SCHEME_PTR_VAL(result))) {
+        && SAME_OBJ(v, SCHEME_PTR_VAL(result))) {
       result = obj;
       scheme_hash_set(dht, obj, result);
     }
   } else if (SCHEME_VECTORP(obj)
              || (clone && SCHEME_CHAPERONE_VECTORP(obj))) {
     int i, len, diff = 0;
-    Scheme_Object *prev_rr, *prev_v;
+    Scheme_Object *prev_rr, *prev_v, *orig = obj;
 
+    /* get content through a chaperone, but keep the chaperone for `dht` */
     if (SCHEME_NP_CHAPERONEP(obj))
       obj = scheme_chaperone_vector_copy(obj);
 
@@ -1066,10 +1071,10 @@ static Scheme_Object *resolve_references(Scheme_Object *obj,
 
     if (clone) {
       result = scheme_make_vector(len, scheme_false);
-      if (SCHEME_IMMUTABLEP(obj))
+      if (SCHEME_IMMUTABLEP(SCHEME_NP_CHAPERONEP(orig) ? SCHEME_CHAPERONE_VAL(orig) : orig))
         SCHEME_SET_IMMUTABLE(result);
     }
-    scheme_hash_set(dht, obj, result);
+    scheme_hash_set(dht, orig, result);
 
     prev_v = prev_rr = NULL;
     for (i = 0; i < len; i++) {
@@ -1088,17 +1093,18 @@ static Scheme_Object *resolve_references(Scheme_Object *obj,
     }
 
     if (clone && !diff) {
-      result = obj;
-      scheme_hash_set(dht, obj, result);
+      result = orig;
+      scheme_hash_set(dht, orig, result);
     }
   } else if (SAME_TYPE(SCHEME_TYPE(obj), scheme_table_placeholder_type)
              || SCHEME_HASHTRP(obj)
              || (clone && SCHEME_NP_CHAPERONEP(obj) 
                  && SCHEME_HASHTRP(SCHEME_CHAPERONE_VAL(obj)))) {
     Scheme_Hash_Tree *t, *base;
-    Scheme_Object *a, *key, *val, *lst;
+    Scheme_Object *a, *key, *val, *lst, *orig = obj;
     int kind;
 
+    /* get content through a chaperone, but keep the chaperone for `dht` */
     if (SCHEME_NP_CHAPERONEP(obj))
       obj = scheme_chaperone_hash_table_copy(obj);
 
@@ -1131,7 +1137,7 @@ static Scheme_Object *resolve_references(Scheme_Object *obj,
       t = scheme_make_hash_tree_placeholder(kind);
 
     result = (Scheme_Object *)t;
-    scheme_hash_set(dht, obj, result);
+    scheme_hash_set(dht, orig, result);
 
     lst = resolve_references(lst, top, dht, tht, self_contained_ht,
                              clone, tail_depth + 1);
