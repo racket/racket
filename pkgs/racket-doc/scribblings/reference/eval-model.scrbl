@@ -85,7 +85,7 @@ evaluation steps during which the expression contains the @tech{redex}.
 An expression is in @deftech{tail position} relative to a surrounding expression
 context. The following grammar defines @tech{tail position} relative to the
 grammar of fully-expanded expressions (see @secref["fully-expanded"]):
-
+@; -----------------------------------------------------------------------------
 @racketgrammar*[
 #:literals (#%expression module module* #%plain-module-begin begin #%provide
             define-values define-syntaxes begin-for-syntax
@@ -93,30 +93,51 @@ grammar of fully-expanded expressions (see @secref["fully-expanded"]):
             #%plain-lambda case-lambda if begin begin0 let-values letrec-values
             set! quote-syntax quote with-continuation-mark
             #%plain-app #%top #%variable-reference #%foreign-inline)
-[tail-pos 
-      (#%plain-lambda formals expr ...* tail-pos)
-      (case-lambda (formals expr ...* tail-pos) ...)
-      (if expr tail-pos tail-pos)
-      (begin expr ...* tail-pos)
+[TF (#%plain-lambda formals expr ...* TC)
+    (case-lambda (formals expr ...* TC) ...)]
+
+[TC   @#,hole
+      (if expr TC TC)
+      (begin expr ...* TC)
       (let-values ([(id ...) expr] ...)
-        expr ...* tail-pos)
+        expr ...* TC)
       (letrec-values ([(id ...) expr] ...)
-        expr ...* tail-pos)
-      (with-continuation-mark expr expr tail-pos)]]
+        expr ...* TC)
+      (with-continuation-mark expr expr TC)]]
 
-For example, @racket[(+ 1 1)] is in @tech{tail position} with respect to
-@racket[(if (zero? 0) (+ 1 1) 3)]; by contrast, @racket[(zero? 0)] is @italic{not}
-in @tech{tail position} with respect to @racket[(if (zero? 0) (+ 1 1) 3)].
 
-In words, this grammar says, for example, that
+@; -----------------------------------------------------------------------------
+Technically, the grammar defines expressions with holes, often called a context:
+@racket[_TC] is short for tail context and @racket[_TF] for tail context
+function. Each of these holes represents a @tech{tail position} in the overall
+expression.
+
+For example, @racket[(+ 1 1)] and @racket[3] are in @tech{tail positions} within
+@racket[(if (zero? 0) (+ 1 1) 3)] because these expressions fill the
+holes in the tail context @racket[(if (zero? 0) @#,hole @#,hole)]. By contrast,
+@racket[(zero? 0)] is @italic{not} in @tech{tail position} with respect to
+@racket[(if (zero? 0) (+ 1 1) 3)], because the latter cannot be factored into a
+tail context filled with @racket[(zero? 0)].
+
+If @racket[_expr1] is in @tech{tail position} relative to a tail context
+@racket[_expr2] and the latter is in @tech{tail position} relative to
+@racket[_expr3], then @racket[_expr1] is considered in @tech{tail position}
+within @racket[_expr3]. Now consider @; ---------------------------------
+@racket[(#%plain-lambda (x) (let-values () (+ 1 1)))]: @racket[(+ 1 1)] is again
+in @tech{tail position} with respect the overall expression. But, @; -----------
+@racket[(let-values () (#%plain-lambda (x) (+ 1 1)))] does @emph{not} contain
+@racket[(+ 1 1)] in @tech{tail position} because @racket[(#%plain-lambda (x) (+ 1 1))]
+is merely a tail context function, not a tail context. 
+
+Here are some more examples: 
 @; -----------------------------------------------------------------------------
 @itemlist[
 
 @item{@racket[_exprT] is in @tech{tail position} within @racket[(#%plain-lambda
 %(x) (set! y x) _exprT)];}
 
-@item{@racket[_expr1] and @racket[_expr2] are in @tech{tail position} within
-the following multi-branch @racket[(case-lambda [(x) _expr1] [(x y) _expr2])];}
+@item{the following multi-branch @racket[(case-lambda [(x) _expr1] [(x y) _expr2])]
+both @racket[_expr1] and @racket[_expr2] are in @tech{tail position};}
 
 @item{@racket[_expr2] and @racket[_expr3] are in @tech{tail position} within
 @racket[(if _expr1 _expr2 _expr3)]}
@@ -132,10 +153,6 @@ the following multi-branch @racket[(case-lambda [(x) _expr1] [(x y) _expr2])];}
 
 ]
 @; -----------------------------------------------------------------------------
-Finally, if @racket[_expr1] is in @tech{tail position} relative to
-@racket[_expr2] and the latter is in @tech{tail position} relative to
-@racket[_expr3], then @racket[_expr1] is considered in @tech{tail position}
-within @racket[_expr3]. 
 
 The documentation uses the terminology ``a function is called in tail position''
 or just ``tail call'' if a function-application expression is in @tech{tail
