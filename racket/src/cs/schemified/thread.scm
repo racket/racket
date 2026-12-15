@@ -12261,7 +12261,7 @@
     (|#%app|
      continuation-current-primitive
      thunk_0
-     '(unsafe-start-atomic dynamic-wind)
+     '(unsafe-start-atomic dynamic-wind winder-dummy)
      '(thread-yield))))
 (define logging-future-events? (lambda () #f))
 (define log-future-event (lambda (msg_0 e_0) (void)))

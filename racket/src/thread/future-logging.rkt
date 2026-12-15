@@ -105,7 +105,7 @@
 (define (continuation-current-primitive* thunk)
   (continuation-current-primitive
    thunk
-   '(unsafe-start-atomic dynamic-wind)
+   '(unsafe-start-atomic dynamic-wind winder-dummy)
    '(thread-yield)))
 
 ;; ----------------------------------------
