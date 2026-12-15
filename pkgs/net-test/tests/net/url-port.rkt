@@ -265,7 +265,12 @@
          (close-output-port out)
          (close-input-port in)
          (tcp-close listener)))))
-  (define port-no (sync startup-ch))
+  (define port-no
+    (match (sync/timeout 30 startup-ch)
+      [#f (error 'test-fragment-stripped "timed out waiting for server startup")]
+      [(? exn:fail? e) (raise e)]
+      [(? exact-positive-integer? port-no) port-no]
+      [v (error 'test-fragment-stripped "unexpected server startup result: ~e" v)]))
   (define u
     (string->url (format "http://localhost:~a/index.html#fragment-here" port-no)))
   (port->string (get-impure-port u))
