@@ -21,6 +21,15 @@
   ;; ----------------------------------------
 
   (test #t eqv? +nan.0 (string->number "+nan.0" 10 'read))
+
+  ;; `eqv?` extflonums allocated separately have the same `eqv?` hash code
+  (let ([fresh (lambda () (real->extfl (exact->inexact (+ 2 (random 1)))))])
+    (test #t eqv? (fresh) (fresh))
+    (test (eqv-hash-code (fresh)) eqv-hash-code (fresh))
+    (test 1 hash-count (for/fold ([h (hasheqv)]) ([i 100]) (hash-set h (fresh) i)))
+    (let ([h (make-hasheqv)])
+      (for ([i 100]) (hash-set! h (fresh) i))
+      (test 1 hash-count h)))
   (test #t eqv? +inf.0 (string->number "+inf.0" 10 'read))
   (test #t eqv? -inf.0 (string->number "-inf.0" 10 'read))
   (test #f eqv? -inf.0 (string->number "+nan.0" 10 'read))

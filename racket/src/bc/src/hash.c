@@ -2754,7 +2754,7 @@ intptr_t scheme_recur_equal_hash_key2(Scheme_Object *o, void *cycle_data)
 
 intptr_t scheme_eqv_hash_key(Scheme_Object *o)
 {
-  if (!SCHEME_INTP(o) && (SCHEME_NUMBERP(o) || SCHEME_CHARP(o))) {
+  if (!SCHEME_INTP(o) && (SCHEME_NUMBERP(o) || SCHEME_LONG_DBLP(o) || SCHEME_CHARP(o))) {
     int done;
     return to_signed_hash(fast_equal_hash_key(o, 0, EQUAL_MODE_EQUAL_ALWAYS, &done));
   } else
@@ -2763,7 +2763,7 @@ intptr_t scheme_eqv_hash_key(Scheme_Object *o)
 
 intptr_t scheme_eqv_hash_key2(Scheme_Object *o)
 {
-  if (!SCHEME_INTP(o) && (SCHEME_NUMBERP(o) || SCHEME_CHARP(o))) {
+  if (!SCHEME_INTP(o) && (SCHEME_NUMBERP(o) || SCHEME_LONG_DBLP(o) || SCHEME_CHARP(o))) {
     int done;
     return to_signed_hash(fast_equal_hash_key2(o, EQUAL_MODE_EQUAL_ALWAYS, &done));
   } else
