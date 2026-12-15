@@ -82,6 +82,13 @@ evaluation steps during which the expression contains the @tech{redex}.
 @;------------------------------------------------------------------------
 @section{Tail Position}
 
+In general, the evaluation of sub-expression may grow the size of the
+continuation, meaning Racket must allocate space for the additional parts of the
+continuation.@margin-note*{The creation of objects demands the allocation of a
+different kind of space.}  The evaluation of a sub-expression in a @tech{tail
+position} does not grow the continuation, in which case, Racket does @emph{not}
+allocate space.
+
 An expression is in @deftech{tail position} relative to a surrounding expression
 context. The following grammar defines @tech{tail position} relative to the
 grammar of fully-expanded expressions (see @secref["fully-expanded"]):
