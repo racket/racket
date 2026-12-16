@@ -143,7 +143,10 @@ Parses an HTTP response from @racket[hc] for the method
 
 Returns the status line, a list of headers, and an input port which contains
 the contents of the response. The port's content must be consumed
-before the connection is used further.
+before the connection is used further. If the response has a
+@litchar{Content-Length} header and the connection closes before that
+many bytes arrive, reading from the port raises
+@racket[exn:fail:network].
 
 If @racket[close?] is @racket[#t], then the connection will be closed
 following the response parsing. If @racket[close?] is @racket[#f],

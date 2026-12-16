@@ -568,6 +568,15 @@
     (check-equal?
      (framing-result #"HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\nbody")
      (list #"HTTP/1.1 200 OK" #"body" #t))
+
+    ;; A connection that closes before Content-Length bytes arrive
+    ;; truncates the body, which must not read as a complete one.
+    (match (framing-result #"HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nbody")
+      [(list 'error msg)
+       (check-regexp-match #rx"connection closed before the end of the response body" msg)
+       (check-regexp-match #rx"received bytes: 4" msg)]
+      [other
+       (fail (format "expected a truncation error, got ~e" other))])
     (check-equal?
      (framing-result #"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhello\r\n0\r\n\r\n")
      (list #"HTTP/1.1 200 OK" #"hello" #f)))
