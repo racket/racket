@@ -224,18 +224,30 @@
     (cons top (http-conn-headers! hc))))
 
 (define BUFFER-SIZE 1024)
+;; Copies `count` bytes, or everything up to EOF when `count` is
+;; +inf.0. A finite `count` comes from a Content-Length, so an EOF
+;; before that many bytes means that the response was truncated.
 (define (copy-bytes in out count)
   (define buffer (make-bytes BUFFER-SIZE))
-  (let loop ([count count])
-    (when (positive? count)
+  (let loop ([remaining count])
+    (when (positive? remaining)
       (define r
         (read-bytes-avail! buffer in 0
-                           (if (< count BUFFER-SIZE)
-                             count
+                           (if (< remaining BUFFER-SIZE)
+                             remaining
                              BUFFER-SIZE)))
-      (unless (eof-object? r)
-        (write-bytes buffer out 0 r)
-        (loop (- count r))))))
+      (cond
+        [(eof-object? r)
+         (unless (eqv? count +inf.0)
+           (raise
+            (exn:fail:network
+             (format "http-conn-recv!: connection closed before the end of the response body\n  expected bytes: ~a\n  received bytes: ~a"
+                     count
+                     (- count remaining))
+             (current-continuation-marks))))]
+        [else
+         (write-bytes buffer out 0 r)
+         (loop (- remaining r))]))))
 
 (define (http-conn-response-port/rest! hc)
   (http-conn-response-port/length! hc +inf.0 #:close? #t))
