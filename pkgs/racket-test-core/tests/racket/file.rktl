@@ -2044,6 +2044,31 @@
                       ch))
   (tcp-close l))
 
+;; A port-0 listener for both IPv6 and IPv4 binds IPv4 to the port that
+;; the OS picked for IPv6, and an IPv4 socket in TIME_WAIT can hold that
+;; port. With thousands of such sockets, a large fraction of attempts
+;; collide, and `tcp-listen` must retry until it finds a free port.
+;; The scenario is checked on Linux, where the collision rate is known.
+(when (eq? 'linux (system-type 'os*))
+  ;; The server side closes first, so each listener's port is left with an
+  ;; IPv4 socket in TIME_WAIT
+  (for ([i (in-range 5000)])
+    (define l (tcp-listen 0 5 #t "127.0.0.1"))
+    (define-values (ci co) (tcp-connect "127.0.0.1" (listen-port l)))
+    (define-values (si so) (tcp-accept l))
+    (close-output-port so)
+    (close-input-port si)
+    (tcp-close l)
+    (void (read-byte ci))
+    (close-input-port ci)
+    (close-output-port co))
+  (test 0
+        'port-0-listens-failed
+        (for/sum ([i (in-range 1000)])
+          (with-handlers ([exn:fail:network? (lambda (e) 1)])
+            (tcp-close (tcp-listen 0 5 #f #f))
+            0))))
+
 (test #f tcp-port? (current-input-port))
 (test #f tcp-port? (current-output-port))
 

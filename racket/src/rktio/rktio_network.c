@@ -30,8 +30,6 @@
 #define RKTIO_SHUT_RD SHUT_RD
 #define RKTIO_SHUT_WR SHUT_WR
 
-#define MAX_LISTEN_RETRY_ADDRINUSE_COUNT 4
-
 #define RKTIO_SOCKS(s) s
 
 typedef intptr_t rktio_socket_t;
@@ -162,7 +160,12 @@ struct rktio_udp_t {
 # define RKTIO_SOCK_FDS(p) RKTIO_FDS(p)
 #endif
 
-#define MAX_LISTEN_RETRY_ADDRINUSE_COUNT 4
+/* A listener on port 0 for both IPv6 and IPv4 lets the OS pick a port for
+   IPv6 and then binds IPv4 to the same port, which an IPv4 socket (such
+   as one in TIME_WAIT) may already hold. With thousands of such sockets,
+   as many as a third of the attempts fail, so retry until a failure
+   becomes very unlikely; each retry costs only a few system calls. */
+#define MAX_LISTEN_RETRY_ADDRINUSE_COUNT 32
 
 /*========================================================================*/
 /* Host address lookup, including asynchronous-lookup support             */
