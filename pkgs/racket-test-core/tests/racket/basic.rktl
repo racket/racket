@@ -3923,6 +3923,10 @@
 (err/rt-test (procedure-reduce-arity void 'x) exn:fail:contract? #rx"^procedure-reduce-arity:")
 (err/rt-test ((dynamic-require ''#%kernel 'ormap) void '(1) 'x) exn:fail:contract? #rx"^ormap:")
 (err/rt-test (alarm-evt 'x) exn:fail:contract? #rx"^alarm-evt:")
+(err/rt-test (syntax-source-module 0) exn:fail:contract? #rx"^syntax-source-module:")
+(err/rt-test (identifier-transformer-binding #'x 'x) exn:fail:contract? #rx"^identifier-transformer-binding:")
+(err/rt-test (rename-transformer-target 0) exn:fail:contract? #rx"^rename-transformer-target:")
+(err/rt-test (set!-transformer-procedure 0) exn:fail:contract? #rx"^set!-transformer-procedure:")
 
 (report-errs)
 

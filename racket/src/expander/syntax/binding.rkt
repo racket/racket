@@ -359,7 +359,7 @@
 ;; records, and we skip them here.
 (define (syntax-source-module s [source? #f])
   (unless (syntax? s)
-    (raise-argument-error 'syntax-track-origin "syntax?" s))
+    (raise-argument-error 'syntax-source-module "syntax?" s))
   (for/or ([shift (in-list (reverse (syntax-mpi-shifts s)))]
            #:unless (non-source-shift? shift))
     (define from-mpi (car shift))

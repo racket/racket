@@ -58,4 +58,6 @@
   (id-rename-transformer id))
 
 (define (rename-transformer-target t)
+  (unless (rename-transformer? t)
+    (raise-argument-error 'rename-transformer-target "rename-transformer?" t))
   ((rename-transformer-value t) t))
