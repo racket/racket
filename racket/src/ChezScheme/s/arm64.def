@@ -1,0 +1,16 @@
+(define-constant architecture 'arm64)
+(define-constant ptr-bits 64)
+
+(define-constant asm-arg-reg-max 14)
+(define-constant asm-arg-reg-cnt 3)
+(define-constant asm-fpreg-max 6)
+
+(define-constant native-endianness 'little)
+
+(define-constant unaligned-floats #f)
+(define-constant unaligned-integers #t)
+(define-constant integer-divide-instruction #t)
+(define-constant signed-constant-division #t)
+(define-constant popcount-instruction #t)
+(define-constant fpround-instruction #t)
+(define-constant conditional-select-instruction #t)

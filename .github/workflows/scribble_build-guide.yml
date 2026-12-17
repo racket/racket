@@ -1,0 +1,50 @@
+name: Scribble Racket Build Guide
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "build.md"
+      - ".github/workflows/scribble_build-guide.yml"
+      - "pkgs/racket-build-guide/**"
+  pull_request:
+    paths:
+      - "build.md"
+      - ".github/workflows/scribble_build-guide.yml"
+      - "pkgs/racket-build-guide/**"
+
+jobs:
+  scribble:
+    runs-on: ubuntu-22.04
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: Bogdanp/setup-racket@v1.16
+      with:
+        architecture: 'x64'
+        distribution: 'full'
+        variant: 'CS'
+        version: 'current'
+    - name: Scribble Build Guide
+      run: raco pkg install --auto -j $(nproc) pkgs/racket-build-guide
+
+  generation-check:
+    runs-on: ubuntu-22.04
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: Bogdanp/setup-racket@v1.16
+      with:
+        architecture: 'x64'
+        distribution: 'full'
+        variant: 'CS'
+        version: 'current'
+    - name: Move original build.md
+      run: mv build.md build.md.orig
+    - name: Generate new build.md
+      working-directory: pkgs/racket-build-guide
+      run: make
+    - name: Check differences
+      run: diff build.md build.md.orig
+

@@ -1,0 +1,175 @@
+diff -u -r old/fontconfig-2.17.1/fontconfig/fontconfig.h.in new/fontconfig-2.17.1/fontconfig/fontconfig.h.in
+--- old/fontconfig-2.17.1/fontconfig/fontconfig.h.in	2025-07-01 22:46:34
++++ new/fontconfig-2.17.1/fontconfig/fontconfig.h.in	2026-11-05 15:30:51
+@@ -404,6 +404,9 @@
+                       FcConfig      *config);
+ 
+ /* fccfg.c */
++FcPublic void
++FcSetConfigDir (const FcChar8 *config_dir);
++
+ FcPublic FcChar8 *
+ FcConfigHome (void);
+ 
+@@ -689,6 +692,9 @@
+ 
+ FcPublic void
+ FcFini (void);
++
++FcPublic void
++FcSetFallbackDirs (const FcChar8 *font_dir,  const FcChar8 *cache_dir);
+ 
+ FcPublic int
+ FcGetVersion (void);
+diff -u -r old/fontconfig-2.17.1/src/fccfg.c new/fontconfig-2.17.1/src/fccfg.c
+--- old/fontconfig-2.17.1/src/fccfg.c	2025-07-01 22:46:34
++++ new/fontconfig-2.17.1/src/fccfg.c	2026-11-05 15:31:56
+@@ -2300,6 +2300,22 @@
+ #  define FONTCONFIG_FILE "fonts.conf"
+ #endif
+ 
++static const FcChar8 * fc_config_dir = NULL;
++
++void
++FcSetConfigDir (const FcChar8 *config_dir)
++{
++  if (!fc_config_dir) {
++    fc_config_dir = (const FcChar8 *)strdup((const char *)config_dir);
++  }
++}
++
++FcChar8 *
++FcConfigDir (void)
++{
++  return fc_config_dir ? (FcChar8 *)fc_config_dir : (FcChar8 *)FONTCONFIG_PATH;
++}
++
+ static FcChar8 *
+ FcConfigFileExists (const FcChar8 *dir, const FcChar8 *file)
+ {
+@@ -2398,7 +2414,7 @@
+ 	strcat ((char *)fontconfig_path, "\\fonts");
+     }
+ #endif
+-    dir = (FcChar8 *)FONTCONFIG_PATH;
++    dir = (fc_config_dir ? (FcChar8 *)fc_config_dir : (FcChar8 *)FONTCONFIG_PATH);
+     path[i] = malloc (strlen ((char *)dir) + 1);
+     if (!path[i])
+ 	goto bail1;
+diff -u -r old/fontconfig-2.17.1/src/fcinit.c new/fontconfig-2.17.1/src/fcinit.c
+--- old/fontconfig-2.17.1/src/fcinit.c	2025-07-01 22:46:34
++++ new/fontconfig-2.17.1/src/fcinit.c	2026-11-05 15:33:16
+@@ -36,15 +36,35 @@
+ #  pragma message("To suppress these warnings, define FC_NO_MT.")
+ #endif
+ 
++static const FcChar8 * fc_default_fonts = NULL;
++static const FcChar8 * fc_cachedir = NULL;
++
++void
++FcSetFallbackDirs (const FcChar8 *font_dir,  const FcChar8 *cache_dir)
++{
++  if (!fc_default_fonts) {
++    fc_default_fonts = (const FcChar8 *)strdup((const char *)font_dir);
++    fc_cachedir = (const FcChar8 *)strdup((const char *)cache_dir);
++  }
++}
++
++FcChar8 *
++FcFallbackCacheDir (void)
++{
++  return (fc_cachedir
++          ? fc_cachedir
++          : (const FcChar8 *)FC_CACHEDIR);
++}
++
+ static FcConfig *
+ FcInitFallbackConfig (const FcChar8 *sysroot)
+ {
+     FcConfig      *config;
+     const FcChar8 *fallback = (const FcChar8 *)
+ 	""
+-	"<fontconfig>" FC_DEFAULT_FONTS
++	"<fontconfig>" "%s"
+ 	"  <dir prefix=\"xdg\">fonts</dir>"
+-	"  <cachedir>" FC_CACHEDIR
++	"  <cachedir>" "%s"
+ 	"</cachedir>"
+ 	"  <cachedir prefix=\"xdg\">fontconfig</cachedir>"
+ 	"  <include ignore_missing=\"yes\">" CONFIGDIR
+@@ -53,11 +73,19 @@
+ 	"  <include ignore_missing=\"yes\" prefix=\"xdg\">fontconfig/fonts.conf</include>"
+ 	"</fontconfig>";
+ 
++    const char *default_fonts, *cache_dir, *fallback_s;
++
++    default_fonts = (fc_default_fonts ? fc_default_fonts : (const FcChar8 *)FC_DEFAULT_FONTS);
++    cache_dir = (fc_cachedir ? fc_cachedir : (const FcChar8 *)FC_CACHEDIR);
++
++    fallback_s = malloc(strlen(fallback) + strlen(default_fonts) + strlen(cache_dir) + 1);
++    sprintf(fallback_s, fallback, default_fonts, cache_dir);
++ 
+     config = FcConfigCreate();
+     if (!config)
+ 	goto bail0;
+     FcConfigSetSysRoot (config, sysroot);
+-    if (!FcConfigParseAndLoadFromMemory (config, fallback, FcFalse))
++    if (!FcConfigParseAndLoadFromMemory (config, fallback_s, FcFalse))
+ 	goto bail1;
+ 
+     return config;
+diff -u -r old/fontconfig-2.17.1/src/fcint.h new/fontconfig-2.17.1/src/fcint.h
+--- old/fontconfig-2.17.1/src/fcint.h	2025-07-01 22:46:34
++++ new/fontconfig-2.17.1/src/fcint.h	2026-11-05 17:28:35
+@@ -713,6 +713,9 @@
+ FcPrivate FcStrSet *
+ FcConfigXdgDataDirs (void);
+ 
++FcPrivate FcChar8 *
++FcConfigDir (void);
++
+ FcPrivate FcExpr *
+ FcConfigAllocExpr (FcConfig *config);
+ 
+@@ -1050,6 +1053,9 @@
+ /* fcxml.c */
+ FcPrivate void
+ FcConfigPathFini (void);
++
++FcPrivate FcChar8 *
++FcFallbackCacheDir (void);
+ 
+ FcPrivate void
+ FcTestDestroy (FcTest *test);
+diff -u -r old/fontconfig-2.17.1/src/fcxml.c new/fontconfig-2.17.1/src/fcxml.c
+--- old/fontconfig-2.17.1/src/fcxml.c	2025-07-01 22:46:34
++++ new/fontconfig-2.17.1/src/fcxml.c	2026-11-05 17:33:44
+@@ -1275,6 +1275,13 @@
+ 		FcStrFree (parent);
+ 		return NULL;
+ 	    }
++        } else if (FcStrCmp (prefix, (const FcChar8 *)"cfg") == 0) {
++          parent = FcConfigDir ();
++          if (!parent) return NULL;
++        }
++        else if (FcStrCmp (prefix, (const FcChar8 *)"cache") == 0) {
++          parent = FcFallbackCacheDir ();
++          if (!parent) return NULL;
+ 	} else if (FcStrCmp (prefix, (const FcChar8 *)"default") == 0 ||
+ 	           FcStrCmp (prefix, (const FcChar8 *)"cwd") == 0) {
+ 	    /* Nothing to do */
+@@ -2211,6 +2218,14 @@
+ 	 */
+ 	if (!prefix)
+ 	    goto bail;
++    }
++    if (attr && FcStrCmp (attr, (const FcChar8 *)"cfg") == 0) {
++      prefix = FcConfigDir ();
++      if (!prefix) goto bail;
++    }
++    if (attr && FcStrCmp (attr, (const FcChar8 *)"cache") == 0) {
++      prefix = FcFallbackCacheDir ();
++      if (!prefix) goto bail;
+     }
+     data = FcStrBufDone (&parse->pstack->str);
+     if (!data) {

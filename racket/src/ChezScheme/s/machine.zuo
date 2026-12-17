@@ -1,0 +1,108 @@
+#lang zuo
+(require "../makefiles/lib.zuo")
+
+(provide arch->backend
+         get-machine-files)
+
+(define (arch->backend arch)
+  (cond
+    [(string=? arch "a6") "x86_64"]
+    [(string=? arch "i3") "x86"]
+    [(string=? arch "rv64") "riscv64"]
+    [(string=? arch "la64") "loongarch64"]
+    [(string=? arch "armv7") "arm32"]
+    [else arch]))
+
+;; Get or synthesize a "machine.def" file and supporting files,
+;; returns
+;;    (list (cons dep-name build) dep-input-name ...)
+;; The `x86-64-level` argument is relevant only for the "a6" architecture
+(define (get-machine-files m arch [x86-64-level 0])
+  (define threaded? (= (char "t") (string-ref m 0)))
+  (define uni (if threaded? (substring m 1) m))
+  (cond
+    [(string=? arch "pb")
+     (append (let ([mk (lambda (name)
+                         (cons name (lambda (dest token)
+                                      (cp/ln (at-source name) dest))))])
+               (cond
+                 [(string=? m "pb") (list (mk "pb.def")
+                                          "pbcommon64.def")]
+                 [(string=? m "tpb") (list (mk "tpb.def")
+                                           "pbcommon64.def")]
+                 [else
+                  (define word (substring uni 2 4))
+                  (define endian (let ([end (substring uni (- (string-length uni) 1))])
+                                   (cond
+                                     [(string=? end "l") "little"]
+                                     [(string=? end "b") "big"]
+                                     [else (error "cannot extract endianness" m)])))
+                  (list (let ([name (if threaded? "tpbarch.def" "pbarch.def")])
+                          (cons name (lambda (dest token)
+                                       (fill-template (at-source name) dest
+                                                      (hash 'M m 'March arch
+                                                            'Mword word 'Mend endian)))))
+                        (~a "pbcommon" word ".def"))]))
+             (list "pbcommon.def"
+                   "default.def"))]
+    [else
+     (define os (substring uni (string-length arch)))
+     (define m.def (~a m ".def"))
+     (define arch.def (~a arch ".def"))
+     (define os.def (~a os ".def"))
+     (define src (at-source m.def))
+     (define dep
+       (if (file-exists? src)
+           (cons m.def
+                 (lambda (dest token)
+                   (cp/ln src dest)))
+           (let ([src (if threaded? "tunix.def" "unix.def")])
+             (cons src
+                   (lambda (dest token)
+                     (fill-template (at-source src) dest
+                                    (hash 'M m 'March arch)))))))
+     (define a6? (string=? arch "a6"))
+     (cons (if a6?
+               (add-a6-options dep x86-64-level)
+               dep)
+           (append
+            (list "default.def"
+                  arch.def)
+            (if a6?
+                (list "a6-options.def")
+                '())
+            (if (file-exists? (at-source os.def))
+                (list os.def)
+                '())))]))
+
+;; "a6.def" includes "a6-options.def"
+(define (add-a6-options dep x86-64-level)
+  (cons (car dep)
+        (lambda (dest token)
+          ((cdr dep) dest token)
+          (define options.def (build-path (path-only dest) "a6-options.def"))
+          (rm* options.def)
+          (fill-template (at-source "a6-options.def") options.def
+                         (hash 'level x86-64-level))
+          ;; record level in `dest` so the file changes f the configuration changes
+          (define o (fd-open-output dest :append))
+          (fd-write o (~a "\n;; level = " x86-64-level "\n"))
+          (fd-close o))))
+
+(define (fill-template src dest vars)
+  (define s (file->string src))
+  (define new-s (let loop ([i 0] [start 0])
+                  (cond
+                    [(= i (string-length s)) (substring s start i)]
+                    [(= (char "$") (string-ref s i))
+                     (let ([var (substring s (+ i 2)
+                                           (let loop ([i (+ i 2)])
+                                             (if (= (char ")") (string-ref s i))
+                                                 i
+                                                 (loop (+ i 1)))))])
+                       (~a (substring s start i)
+                           (hash-ref vars (string->symbol var))
+                           (let ([i (+ i 3 (string-length var))])
+                             (loop i i))))]
+                    [else (loop (+ i 1) start)])))
+  (display-to-file new-s dest :truncate))
