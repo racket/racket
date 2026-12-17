@@ -51,6 +51,8 @@
       (set!-transformer proc))))
 
 (define (set!-transformer-procedure t)
+  (unless (set!-transformer? t)
+    (raise-argument-error 'set!-transformer-procedure "set!-transformer?" t))
   (define v ((set!-transformer-value t) t))
   (if (procedure-arity-includes? v 1)
       v

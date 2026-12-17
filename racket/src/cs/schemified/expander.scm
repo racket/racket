@@ -14910,7 +14910,15 @@
 (define 1/rename-transformer-target
   (|#%name|
    rename-transformer-target
-   (lambda (t_0) (|#%app| (rename-transformer-value t_0) t_0))))
+   (lambda (t_0)
+     (begin
+       (if (1/rename-transformer? t_0)
+         (void)
+         (raise-argument-error
+          'rename-transformer-target
+          "rename-transformer?"
+          t_0))
+       (|#%app| (rename-transformer-value t_0) t_0)))))
 (define free-identifier=?$1
   (|#%name|
    free-identifier=?
@@ -15526,7 +15534,7 @@
             (begin
               (if (1/syntax? s45_0)
                 (void)
-                (raise-argument-error 'syntax-track-origin "syntax?" s45_0))
+                (raise-argument-error 'syntax-source-module "syntax?" s45_0))
               (let ((lst_0 (1/reverse (syntax-mpi-shifts s45_0))))
                 (letrec*
                  ((for-loop_0
@@ -21061,10 +21069,17 @@
   (|#%name|
    set!-transformer-procedure
    (lambda (t_0)
-     (let ((v_0 (|#%app| (set!-transformer-value t_0) t_0)))
-       (if (procedure-arity-includes? v_0 1)
-         v_0
-         (lambda (s_0) (|#%app| v_0 t_0 s_0)))))))
+     (begin
+       (if (1/set!-transformer? t_0)
+         (void)
+         (raise-argument-error
+          'set!-transformer-procedure
+          "set!-transformer?"
+          t_0))
+       (let ((v_0 (|#%app| (set!-transformer-value t_0) t_0)))
+         (if (procedure-arity-includes? v_0 1)
+           v_0
+           (lambda (s_0) (|#%app| v_0 t_0 s_0))))))))
 (define empty-env hash2610)
 (define env-extend (lambda (env_0 key_0 val_0) (hash-set env_0 key_0 val_0)))
 (define lookup
@@ -58692,6 +58707,12 @@
                    'identifier-transformer-binding
                    "identifier?"
                    id29_0))
+                (if (phase? phase_0)
+                  (void)
+                  (raise-argument-error
+                   'identifier-transformer-binding
+                   phase?-string
+                   phase_0))
                 (let ((temp70_0 (if phase_0 (add1 phase_0) #f)))
                   (identifier-binding.1 #f id29_0 temp70_0 #f))))))))
     (|#%name|
