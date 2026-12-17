@@ -620,9 +620,18 @@
                                      (andmap ctype? l)))
            :contract "(non-empty-listof ctype?)"
            types)
+    (check 'make-cstruct-type (lambda (a) (#%memq a '(#f default stdcall sysv)))
+           :contract "(or/c #f 'default 'stdcall 'sysv)"
+           abi)
     (check 'make-cstruct-type (lambda (a) (#%memv a '(#f 1 2 4 8 16)))
            :contract "(or/c #f 1 2 4 8 16)"
            alignment)
+    (check 'make-cstruct-type malloc-mode?
+           :contract (string-append "(or/c 'raw 'atomic 'nonatomic 'tagged\n"
+                                    "      'atomic-interior 'interior\n"
+                                    "      'zeroed-atomic 'zeroed-atomic-interior\n"
+                                    "      'stubborn 'uncollectable 'eternal)")
+           malloc-mode)
     (let ([make-decls
            (lambda (id next!-id)
              (let-values ([(reps decls) (types->reps types next!-id)])
