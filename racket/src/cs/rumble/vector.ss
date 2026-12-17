@@ -373,7 +373,8 @@
     [(vector? vec)
      (check who exact-nonnegative-integer? idx)
      (let ([len (vector-length vec)])
-       (check-range who "vector" vec idx #f len)
+       (unless (< idx len)
+         (raise-range-error who "vector" "" idx vec 0 (fx- len 1)))
        (let* ([vec2 (vector-copy vec 0 len)])
          (#%vector-set! vec2 idx val)
          vec2))]
@@ -577,13 +578,16 @@
       (guard-large-allocation who 'fxvector n (foreign-sizeof 'void*)))
     (#2%make-fxvector n v)]))
 
-(define (shared-fxvector . args)
+(define/who (shared-fxvector . args)
+  (for-each (lambda (x) (check who fixnum? x)) args)
   (register-place-shared (apply #2%fxvector args)))
 
-(define make-shared-fxvector
+(define/who make-shared-fxvector
   (case-lambda
    [(size) (make-shared-fxvector size 0)]
    [(size init)
+    (check who exact-nonnegative-integer? size)
+    (check who fixnum? init)
     (register-place-shared (make-fxvector size init))]))
 
 (define/who vector-extend

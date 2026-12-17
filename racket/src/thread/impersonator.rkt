@@ -15,7 +15,7 @@
 
 (define/who (chaperone-evt evt proc . args)
   (check who evt? evt)
-  (check proc (procedure-arity-includes/c 1) proc)
+  (check who (procedure-arity-includes/c 1) proc)
   (do-chaperone-evt who "evt" #t evt proc args
                     (lambda (v)
                       (unless (evt? v)

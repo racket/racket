@@ -59,6 +59,8 @@
                 bytevector-u8-set! bytes-set!
                 bytevector-length bytes-length
                 bytevector-copy bytes-copy
+                bytevector->u8-list bytes->list
+                bytevector->immutable-bytevector bytes->immutable-bytes
                 make-bytevector make-bytes
                 bitwise-arithmetic-shift arithmetic-shift
                 fixnum->flonum fx->fl
@@ -67,7 +69,7 @@
                 fxarithmetic-shift-left fxlshift
                 fxsll/wraparound fxlshift/wraparound
                 fxsrl fxrshift/logical
-                fl-make-rectanglular flmake-rectanglular
+                fl-make-rectangular make-flrectangular
                 cfl-imag-part flimag-part
                 cfl-real-part flreal-part
                 exact inexact->exact

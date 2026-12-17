@@ -62,7 +62,7 @@
   (cond
    [(not p) null-fptr]
    [(bytes? p) (make-ftype-scheme-object-pointer p)]
-   [else (let ([v (cpointer-property-ref p none)])
+   [else (let ([v (cpointer-property-ref p (lambda () none))])
            (cond
              [(eq? v none)
               (raise-argument-error who "cpointer?" p)]
@@ -620,6 +620,9 @@
                                      (andmap ctype? l)))
            :contract "(non-empty-listof ctype?)"
            types)
+    (check 'make-cstruct-type (lambda (a) (#%memv a '(#f 1 2 4 8 16)))
+           :contract "(or/c #f 1 2 4 8 16)"
+           alignment)
     (let ([make-decls
            (lambda (id next!-id)
              (let-values ([(reps decls) (types->reps types next!-id)])

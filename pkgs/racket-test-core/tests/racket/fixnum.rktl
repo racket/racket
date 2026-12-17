@@ -296,8 +296,10 @@
 
 (err/rt-test (fxvector-ref (fxvector 4 5 6) 4) exn:fail:contract? #rx"[[]0, 2[]]")
 (err/rt-test (fxvector-set! (fxvector 4 5 6) 4 0) exn:fail:contract? #rx"[[]0, 2[]]")
-(err/rt-test (shared-fxvector 1 'x) exn:fail:contract?)
-(err/rt-test (shared-fxvector 1.0) exn:fail:contract?)
+(err/rt-test (shared-fxvector 1 'x) exn:fail:contract? #rx"^shared-fxvector:")
+(err/rt-test (shared-fxvector 1.0) exn:fail:contract? #rx"^shared-fxvector:")
+(err/rt-test (make-shared-fxvector 'x) exn:fail:contract? #rx"^make-shared-fxvector:")
+(err/rt-test (make-shared-fxvector 2 'x) exn:fail:contract? #rx"^make-shared-fxvector:")
 (test (fxvector 1 2) shared-fxvector 1 2)
 
 ;; in-fxvector tests.

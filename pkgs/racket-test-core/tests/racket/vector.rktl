@@ -104,7 +104,9 @@
   (test #(x 2 3) vector-set/copy (chaperone-vector #(1 2 3) (lambda (b i v) v) (lambda (b i v) v)) 0 'x)
   (err/rt-test (vector-set/copy #(1 2 3) -1 'x))
   (err/rt-test (vector-set/copy #(1 2 3) 3 'x))
-  (err/rt-test (vector-set/copy #(1 2 3) #f 'x)))
+  (err/rt-test (vector-set/copy #(1 2 3) #f 'x))
+  (err/rt-test (vector-set/copy (chaperone-vector #(1 2 3) (lambda (b i v) v) (lambda (b i v) v)) 3 'x)
+               exn:fail:contract? #rx"^vector-set/copy:"))
 
 (let ()
   (test #(x 2 3) vector*-set/copy #(1 2 3) 0 'x)

@@ -2773,6 +2773,7 @@
 ;; evt chaperones
 
 (test #t evt? (chaperone-evt always-evt void))
+(err/rt-test (chaperone-evt always-evt 'x) exn:fail:contract? #rx"^chaperone-evt:")
 (test #t chaperone-of?/impersonator (chaperone-evt always-evt void) always-evt)
 (test #f chaperone-of? (chaperone-evt always-evt void) (chaperone-evt always-evt void))
 (test (equal-hash-code always-evt) equal-hash-code (chaperone-evt always-evt void))

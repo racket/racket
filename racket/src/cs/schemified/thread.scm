@@ -9494,7 +9494,10 @@
          (raise-argument-error 'chaperone-evt "evt?" evt_0))
        (if (if (procedure? proc_0) (procedure-arity-includes? proc_0 1) #f)
          (void)
-         (raise-argument-error proc_0 "(procedure-arity-includes/c 1)" proc_0))
+         (raise-argument-error
+          'chaperone-evt
+          "(procedure-arity-includes/c 1)"
+          proc_0))
        (do-chaperone-evt
         'chaperone-evt
         "evt"
@@ -14579,7 +14582,7 @@
             (begin
               (if (real? msecs3_0)
                 (void)
-                (raise-argument-error 'create-alarm-evt "real?" msecs3_0))
+                (raise-argument-error 'alarm-evt "real?" msecs3_0))
               (alarm-evt1.1 msecs3_0 monotonic?2_0))))))
     (case-lambda
      ((msecs_0) (create-alarm-evt_0 msecs_0 #f))
