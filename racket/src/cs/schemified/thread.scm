@@ -13010,7 +13010,8 @@
                  (begin
                    (future-block)
                    (begin0 (1/touch f_0) (future-barrier-exit)))
-                 (if (eq? s_0 'blocked)
+                 (if (let ((or-part_0 (eq? s_0 'blocked)))
+                       (if or-part_0 or-part_0 (future*? s_0)))
                    (if (current-future-in-future-thread)
                      (dependent-on-future f_0)
                      (begin
@@ -13054,45 +13055,38 @@
                               'touch-resume
                               temp78_0))
                            (1/touch f_0)))
-                       (if (future*? s_0)
+                       (if (let ((or-part_0 (box? s_0)))
+                             (if or-part_0 or-part_0 (eq? s_0 'fsema)))
                          (if (current-future-in-future-thread)
                            (dependent-on-future f_0)
                            (begin
+                             (set-future*-dependents!
+                              f_0
+                              (hash-set (future*-dependents f_0) 'place #t))
                              (lock-release (future*-lock f_0))
-                             (1/touch s_0)
+                             (let ((temp80_0 (future*-id f_0)))
+                               (log-future.1
+                                #f
+                                #f
+                                #f
+                                unsafe-undefined
+                                'touch-pause
+                                temp80_0))
+                             (1/sync (future-evt1.1 f_0 #f))
+                             (let ((temp82_0 (future*-id f_0)))
+                               (log-future.1
+                                #f
+                                #f
+                                #f
+                                unsafe-undefined
+                                'touch-resume
+                                temp82_0))
                              (1/touch f_0)))
-                         (if (let ((or-part_0 (box? s_0)))
-                               (if or-part_0 or-part_0 (eq? s_0 'fsema)))
-                           (if (current-future-in-future-thread)
-                             (dependent-on-future f_0)
-                             (begin
-                               (set-future*-dependents!
-                                f_0
-                                (hash-set (future*-dependents f_0) 'place #t))
-                               (lock-release (future*-lock f_0))
-                               (let ((temp80_0 (future*-id f_0)))
-                                 (log-future.1
-                                  #f
-                                  #f
-                                  #f
-                                  unsafe-undefined
-                                  'touch-pause
-                                  temp80_0))
-                               (1/sync (future-evt1.1 f_0 #f))
-                               (let ((temp82_0 (future*-id f_0)))
-                                 (log-future.1
-                                  #f
-                                  #f
-                                  #f
-                                  unsafe-undefined
-                                  'touch-resume
-                                  temp82_0))
-                               (1/touch f_0)))
-                           (begin
-                             (lock-release (future*-lock f_0))
-                             (|#%app|
-                              host:internal-error
-                              "unrecognized future state"))))))))))))))))
+                         (begin
+                           (lock-release (future*-lock f_0))
+                           (|#%app|
+                            host:internal-error
+                            "unrecognized future state")))))))))))))))
 (define touch-blocked
   (lambda (f_0)
     (begin
@@ -13634,7 +13628,13 @@
       (begin
         (lock-acquire (future*-lock f_0))
         (let ((p_0 (future*-parallel f_0)))
-          (if (if p_0 (parallel*-stop? p_0) #f)
+          (if (let ((or-part_0 (if p_0 (parallel*-stop? p_0) #f)))
+                (if or-part_0
+                  or-part_0
+                  (not
+                   (let ((s_0 (future*-state f_0)))
+                     (let ((or-part_1 (future*? s_0)))
+                       (if or-part_1 or-part_1 (eq? s_0 'fsema)))))))
             (begin (lock-release (future*-lock f_0)) #f)
             (begin
               (set-future*-state! f_0 #f)
