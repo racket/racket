@@ -26,10 +26,13 @@
         new-flvec))]))
 
 (define/who (shared-flvector . xs)
+  (for-each (lambda (x) (check who flonum? x)) xs)
   (register-place-shared (apply #2%flvector xs)))
 
-(define make-shared-flvector
+(define/who make-shared-flvector
   (case-lambda
    [(size) (make-shared-flvector size 0.0)]
    [(size init)
+    (check who exact-nonnegative-integer? size)
+    (check who flonum? init)
     (register-place-shared (make-flvector size init))]))

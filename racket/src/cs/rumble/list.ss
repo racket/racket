@@ -75,4 +75,4 @@
 (define-list-proc |#%map| map '() cons) 
 (define-list-proc |#%for-each| for-each (void) begin)
 (define-list-proc |#%andmap| andmap #t and)
-(define-list-proc |#%ormap| andmap #f or)
+(define-list-proc |#%ormap| ormap #f or)

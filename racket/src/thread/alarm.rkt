@@ -22,6 +22,6 @@
                                                         (- msecs (current-inexact-milliseconds)))))
                   (values #f e))))))
 
-(define/who (create-alarm-evt msecs [monotonic? #f])
-  (check who real? msecs)
+(define (create-alarm-evt msecs [monotonic? #f])
+  (check 'alarm-evt real? msecs)
   (alarm-evt msecs monotonic?))
