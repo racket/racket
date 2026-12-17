@@ -1105,7 +1105,7 @@ void scheme_init_flfxnum_number(Scheme_Startup_Env *env)
                                                             | SCHEME_PRIM_PRODUCES_FLONUM);
   scheme_addto_prim_instance("flexpt", p, env);
 
-  p = scheme_make_folding_prim(scheme_checked_make_rectangular, "make-flrectangular", 2, 2, 1);
+  p = scheme_make_folding_prim(scheme_checked_make_flrectangular, "make-flrectangular", 2, 2, 1);
   SCHEME_PRIM_PROC_FLAGS(p) |= scheme_intern_prim_opt_flags(SCHEME_PRIM_IS_BINARY_INLINED);
   scheme_addto_prim_instance("make-flrectangular", p, env);
 
@@ -4008,9 +4008,9 @@ Scheme_Object *scheme_checked_make_flrectangular (int argc, Scheme_Object *argv[
   a = argv[0];
   b = argv[1];
   if (!SCHEME_DBLP(a))
-    scheme_wrong_contract("make-rectangular", "flonum?", 0, argc, argv);
+    scheme_wrong_contract("make-flrectangular", "flonum?", 0, argc, argv);
   if (!SCHEME_DBLP(b))
-    scheme_wrong_contract("make-rectangular", "flonum?", 1, argc, argv);
+    scheme_wrong_contract("make-flrectangular", "flonum?", 1, argc, argv);
 
   return scheme_make_complex(a, b);
 }

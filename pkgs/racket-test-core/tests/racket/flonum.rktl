@@ -96,6 +96,8 @@
 (err/rt-test (shared-flvector 'x) exn:fail:contract? #rx"^shared-flvector:")
 (err/rt-test (make-shared-flvector 'x) exn:fail:contract? #rx"^make-shared-flvector:")
 (err/rt-test (make-shared-flvector 2 'x) exn:fail:contract? #rx"^make-shared-flvector:")
+(err/rt-test (make-flrectangular 'x 1.0) exn:fail:contract? #rx"^make-flrectangular:")
+(err/rt-test (make-flrectangular 1.0 1) exn:fail:contract? #rx"^make-flrectangular:")
 (test (flvector 1.0 2.0) shared-flvector 1.0 2.0)
 
 (define (flonum-close? fl1 fl2)
