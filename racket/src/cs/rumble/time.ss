@@ -77,7 +77,9 @@
   (+ (* 1000. (time-second t))
      (/ (time-nanosecond t) 1000000.)))
 
-(define (time-apply f extra)
+(define/who (time-apply f extra)
+  (check who procedure? f)
+  (check who list? extra)
   (let ([pre-cpu (current-time 'time-process)]
         [pre-real (current-time 'time-monotonic)]
         [pre-gc (#%$gc-cpu-time)])

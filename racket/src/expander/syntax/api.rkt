@@ -203,6 +203,7 @@
 
 (define/who (identifier-transformer-binding id [phase  (syntax-local-phase-level)])
   (check who identifier? id)
+  (check who phase? #:contract phase?-string phase)
   (raw:identifier-binding id (and phase (add1 phase))))
 
 (define/who (identifier-template-binding id)

@@ -574,7 +574,7 @@
      (check who procedure? proc)
      (let ([mask (arity->mask a)])
        (unless mask
-         (raise-arguments-error who "procedure-arity?" a))
+         (raise-argument-error who "procedure-arity?" a))
        (check who symbol? :or-false name)
        (check who symbol? realm)
        (unless (= mask (bitwise-and mask (procedure-arity-mask proc)))
