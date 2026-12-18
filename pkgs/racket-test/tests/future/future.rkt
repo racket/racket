@@ -902,7 +902,14 @@ We should also test deep continuations.
               n
             (maybe-add1 (loop (sub1 n))))))
     (define f (func (lambda () (loop 10000))))
-    (check-equal? 10000 (length (touch f))))
+    (check-equal? 10000 (length (touch f)))
+    ;; Several at once, so that `touch` resumes some in the runtime thread:
+    (check-equal? '(10000)
+                  (remove-duplicates
+                   (for*/list ([i (in-range 20)]
+                               [f (for/list ([j (in-range 4)])
+                                    (func (lambda () (loop 10000))))])
+                     (length (touch f))))))
 
   ;; check arity error in overflow handling:
   (let ()
