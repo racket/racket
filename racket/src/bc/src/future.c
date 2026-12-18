@@ -1886,6 +1886,7 @@ static int future_in_runtime(Scheme_Future_State *fs, future_t * volatile ft, in
   Scheme_Thread *p = scheme_current_thread;
   Scheme_Object * volatile retval;
   future_t * volatile old_ft;
+  Scheme_Cont_Frame_Data cframe;
   int done;
 
   old_ft = p->current_ft;
@@ -1900,6 +1901,9 @@ static int future_in_runtime(Scheme_Future_State *fs, future_t * volatile ft, in
     ft->no_retval = 1;
     retval = NULL;
   } else {
+    /* Restoring a suspended future installs marks that no frame of the
+       future pops, so contain them in a frame: */
+    scheme_push_continuation_frame(&cframe);
     if (ft->suspended_lw) {
       if (scheme_can_apply_lightweight_continuation(ft->suspended_lw, 1) > 1) {
         p->ku.k.p1 = ft;
@@ -1927,6 +1931,7 @@ static int future_in_runtime(Scheme_Future_State *fs, future_t * volatile ft, in
       } else
         retval = scheme_apply_multi(ft->orig_lambda, 0, NULL);
     }
+    scheme_pop_continuation_frame(&cframe);
     send_special_result(ft, retval);
   }
 
