@@ -909,7 +909,31 @@ We should also test deep continuations.
                    (for*/list ([i (in-range 20)]
                                [f (for/list ([j (in-range 4)])
                                     (func (lambda () (loop 10000))))])
-                     (length (touch f))))))
+                     (length (touch f)))))
+    ;; Another thread allocates, so that GCs happen while futures resume:
+    (define t (thread (lambda ()
+                        (let churn ([l '()] [k 0])
+                          (if (= k 2000)
+                              (churn '() 0)
+                              (churn (cons (make-vector 64) l) (add1 k)))))))
+    ;; With a mark on only every fourth frame, the marks captured at an
+    ;; overflow are few enough to live in a future thread's nursery,
+    ;; where a GC can move them while that thread restores them.
+    ;; Creating four futures before touching any lets future threads
+    ;; start them:
+    (define (sparse-loop n)
+      (cond
+        [(zero? n)
+         (continuation-mark-set->list (current-continuation-marks) 'x)]
+        [(zero? (remainder n 4))
+         (with-continuation-mark 'x n (maybe-add1 (sparse-loop (sub1 n))))]
+        [else (maybe-add1 (sparse-loop (sub1 n)))]))
+    (define sparse-expected (for/list ([i (in-range 4 10001 4)]) i))
+    (check-true (for*/and ([i (in-range 20)]
+                           [f (for/list ([j (in-range 4)])
+                                (func (lambda () (sparse-loop 10000))))])
+                  (equal? sparse-expected (touch f))))
+    (kill-thread t))
 
   ;; check arity error in overflow handling:
   (let ()

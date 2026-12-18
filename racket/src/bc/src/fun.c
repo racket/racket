@@ -9602,6 +9602,7 @@ Scheme_Lightweight_Continuation *scheme_restore_lightweight_continuation_marks(S
 #ifdef MZ_USE_FUTURES
       lw = (Scheme_Lightweight_Continuation *)jit_future_storage[2];
 #endif      
+      seg = lw->cont_mark_stack_slice;
     }
   }
 
