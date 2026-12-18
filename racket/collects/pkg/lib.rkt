@@ -289,7 +289,8 @@
                             any/c)
                         #:namespace namespace?
                         #:use-cache? boolean?
-                        #:quiet? boolean?)
+                        #:quiet? boolean?
+                        #:untrusted? boolean?)
         (values (or/c #f string?)
                 (listof module-path?)
                 any/c))]

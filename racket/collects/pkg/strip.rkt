@@ -82,7 +82,9 @@
   (define drop-keep-ns (make-base-namespace))
   (define bootstrap? (eq? mode 'source))
   (define (add-drop+keeps dir base drops keeps)
-    (define get-info (get-info/full dir #:namespace drop-keep-ns #:bootstrap? bootstrap?))
+    (define get-info (get-info/full dir
+                                    #:namespace drop-keep-ns
+                                    #:bootstrap? bootstrap?))
     (define (get-paths tag)
       (define l (if get-info
                     (get-info tag (lambda () null))

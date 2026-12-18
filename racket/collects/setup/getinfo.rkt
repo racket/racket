@@ -14,12 +14,16 @@
 (define user-infotable (get-planet-cache-path))
 
 ;; get-info : (listof path-or-string) -> info/#f
-(define (get-info coll-path #:namespace [ns #f] #:bootstrap? [bootstrap? #f])
+(define (get-info coll-path
+                  #:namespace [ns #f]
+                  #:bootstrap? [bootstrap? #f]
+                  #:untrusted? [untrusted? #f])
   (get-info/full (apply collection-path
                         (map (lambda (x) (if (path? x) (path->string x) x))
                              coll-path))
                  #:namespace ns
-                 #:bootstrap? bootstrap?))
+                 #:bootstrap? bootstrap?
+                 #:untrusted? untrusted?))
 
 ;; These `require's ensure that the `#lang info' readers
 ;; are loaded, so that no reader guard will be invoked for the reader
@@ -30,11 +34,14 @@
          (only-in (submod info reader)))
 
 ;; get-info/full : path -> info/#f
-(define (get-info/full dir #:namespace [ns #f] #:bootstrap? [bootstrap? #f])
-  (or (get-info/full/ext dir "rkt" ns bootstrap?)
-      (get-info/full/ext dir "ss" ns bootstrap?)))
+(define (get-info/full dir
+                       #:namespace [ns #f]
+                       #:bootstrap? [bootstrap? #f]
+                       #:untrusted? [untrusted? #f])
+  (or (get-info/full/ext dir "rkt" ns bootstrap? untrusted?)
+      (get-info/full/ext dir "ss" ns bootstrap? untrusted?)))
 
-(define (get-info/full/ext dir ext ns bootstrap?)
+(define (get-info/full/ext dir ext ns bootstrap? untrusted?)
   (define file (build-path dir (format "info.~a" ext)))
   (define enclosing-ns (variable-reference->namespace
                         (#%variable-reference)))
@@ -107,7 +114,7 @@
             ;; above (a guard will see other uses of #lang for stuff
             ;; that is required).
             ;; We are, however, trusting that the bytecode form of the
-            ;; file (if any) matches the source.
+            ;; file (if any) matches the source, unless `untrusted?`.
             (parameterize ([current-environment-variables
                             (filter-environment-variables
                              (current-environment-variables))])
@@ -127,7 +134,10 @@
                              (namespace-attach-module enclosing-ns '(submod info reader) ns))]
                           [try
                            (lambda (ns)
-                             (parameterize ([current-namespace ns])
+                             (parameterize ([current-namespace ns]
+                                            [use-compiled-file-paths (if untrusted?
+                                                                         null
+                                                                         (use-compiled-file-paths))])
                                (dynamic-require file '#%info-lookup)))])
                       (define ns-id (namespace-module-registry ns))
                       ((with-handlers ([exn:fail? (lambda (exn)
@@ -149,7 +159,10 @@
                          (namespace-attach-module try-ns file ns)
                          (lambda () v))))
                     ;; Can use compiled bytecode, etc.:
-                    (parameterize ([current-namespace ns])
+                    (parameterize ([current-namespace ns]
+                                   [use-compiled-file-paths (if untrusted?
+                                                                null
+                                                                (use-compiled-file-paths))])
                       (dynamic-require file '#%info-lookup)))))])]
          [_ (err "does not contain a module of the right shape")])))
 
@@ -364,10 +377,10 @@
 (provide/contract
  (reset-relevant-directories-state! (-> any))
  (get-info (((listof path-or-string?))
-            (#:namespace (or/c namespace? #f) #:bootstrap? any/c)
+            (#:namespace (or/c namespace? #f) #:bootstrap? any/c #:untrusted? any/c)
             . ->* . (or/c info? boolean?)))
  (get-info/full ((path-string?)
-                 (#:namespace (or/c namespace? #f) #:bootstrap? any/c)
+                 (#:namespace (or/c namespace? #f) #:bootstrap? any/c #:untrusted? any/c)
                  . ->* . (or/c info? boolean?)))
  (find-relevant-directories
   (->* [(listof symbol?)]

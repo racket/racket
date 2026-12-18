@@ -40,7 +40,8 @@
                          #:namespace [metadata-ns (make-metadata-namespace)]
                          #:extract-info [extract-info extract-pkg-dependencies]
                          #:use-cache? [use-cache? #f]
-                         #:quiet? [quiet? #t])
+                         #:quiet? [quiet? #t]
+                         #:untrusted? [untrusted? #f])
   (define-values (pkg-name dir cksum clean? module-paths) 
     (pkg-stage desc
                #:in-place? #t
@@ -48,7 +49,9 @@
                #:use-cache? use-cache?
                #:quiet? quiet?))
   (define get-info (with-handlers ([exn:fail? (lambda _ #f)])
-		     (get-info/full dir #:namespace metadata-ns)))
+		     (get-info/full dir
+                                    #:namespace metadata-ns
+                                    #:untrusted? untrusted?)))
   (begin0
    (values cksum
            (set->list module-paths)

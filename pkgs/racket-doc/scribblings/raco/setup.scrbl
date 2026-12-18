@@ -1449,17 +1449,21 @@ current-system paths while @racket[get-cross-lib-search-dirs] and
 
 @defproc[(get-info [collection-names (listof string?)]
                    [#:namespace namespace (or/c namespace? #f) #f]
-                   [#:bootstrap? bootstrap? any/c #f])
+                   [#:bootstrap? bootstrap? any/c #f]
+                   [#:untusted? untrusted? any/c #f])
          (or/c
           ((symbol?) ((-> any)) . ->* . any)
           #f)]{
    Accepts a list of strings naming a collection or sub-collection,
    and calls @racket[get-info/full] with the full path corresponding to the
-   named collection and the @racket[namespace] argument.}
+   named collection and the @racket[namespace] argument.
+
+   @history[#:changed "9.4.0.10" @elem{Added the @racket[untrusted?] argument.}]}
 
 @defproc[(get-info/full [path path-string?]
                         [#:namespace namespace (or/c namespace? #f) #f]
-                        [#:bootstrap? bootstrap? any/c #f])
+                        [#:bootstrap? bootstrap? any/c #f]
+                        [#:untusted? untrusted? any/c #f])
          (or/c
           ((symbol?) ((-> any)) . ->* . any)
           #f)]{
@@ -1492,7 +1496,8 @@ current-system paths while @racket[get-cross-lib-search-dirs] and
    into @racket[namespace] if it is not @racket[#f], or a private,
    weakly-held namespace otherwise.
 
-   If @racket[bootstrap?] is true, then
+   If @racket[bootstrap?] is true, then if a compiled file exists
+   for @filepath{info.rkt} but loading it fails, then
    @racket[use-compiled-file-paths] is set to @racket['()] while
    reading @filepath{info.rkt} (or @filepath{info.ss}), in case an
    existing compiled file is broken. Furthermore, the
@@ -1501,6 +1506,10 @@ current-system paths while @racket[get-cross-lib-search-dirs] and
    @racket[get-info/full] before attempting to load
    @filepath{info.rkt} (or @filepath{info.ss}).
 
+   If @racket[untrusted?] is true, a compiled file for @filepath{info.rkt}
+   is never used. In that case, the module is reliably implemented
+   using @racketmodname[info] or @racketmodname[setup/infotab].
+
    As the module is loaded, the @tech[#:doc reference-doc]{environment variable set}
    is pruned to contain only environment variables that are listed in the
    @envvar{PLT_INFO_ALLOW_VARS} environment variable, which contains a
@@ -1508,7 +1517,8 @@ current-system paths while @racket[get-cross-lib-search-dirs] and
    variable names is empty.
 
    @history[#:changed "6.5.0.2" @elem{Added environment-variable
-                                      pruning and @envvar{PLT_INFO_ALLOW_VARS} support.}]}
+                                      pruning and @envvar{PLT_INFO_ALLOW_VARS} support.}
+            #:changed "9.4.0.10" @elem{Added the @racket[untrusted?] argument.}]}
 
 @defproc[(find-relevant-directories
           (syms (listof symbol?))

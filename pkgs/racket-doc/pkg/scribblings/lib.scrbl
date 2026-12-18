@@ -717,7 +717,8 @@ is passed on to @racket[get-info/full].}
                            (lambda (get-pkg-info) ...)]
                           [#:namespace namespace namespace? (make-base-namespace)]
                           [#:use-cache? use-cache? boolean? #f]
-                          [#:quiet? quiet? boolean? #t])
+                          [#:quiet? quiet? boolean? #t]
+                          [#:untrusted? untrusted? boolean? #f])
          (values (or/c #f string?) 
                  (listof module-path?)
                  any/c)]{
@@ -753,8 +754,13 @@ The @racket[use-cache?] and @racket[quiet?] arguments are effectively
 passed to @racket[pkg-stage] to control the use of a download cache
 and status reporting.
 
+The @racket[untrusted?] argument is passed along to
+@racket[get-info/full] to indicate whether the compiled form of an
+@filepath{info.rkt} file should be trusted.
+
 @history[#:changed "6.1.1.2" @elem{Added the @racket[#:use-cache?] and
-                                   @racket[#:quiet?] arguments.}]}
+                                   @racket[#:quiet?] arguments.}
+         #:changed "9.4.0.10" @elem{Added the @racket[untrusted?] argument.}]}
 
 
 @defproc[(extract-pkg-dependencies [info (or/c #f (symbol? (-> any/c) . -> . any/c))]
