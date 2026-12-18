@@ -41,7 +41,9 @@ Returns @racket[#t] if @racket[v] represents a cookie, @racket[#f]
 
 @defproc[(cookie-value? [v any/c]) boolean?]{
  Returns @racket[#t] if @racket[v] is a valid cookie value string,
- @racket[#f] otherwise.
+ @racket[#f] otherwise. A string containing a carriage return or
+ linefeed is not a valid value, since @racket[print-cookie] has no way
+ to write one into a header.
 }
 
 @defproc[(set-cookie [name cookie-name?] [value cookie-value?]) cookie?]{
@@ -72,13 +74,17 @@ that a client should retain the cookie.}
          cookie?]{
 
 Modifies @racket[cookie] with a path, and also returns
-@racket[cookie].}
+@racket[cookie]. Since @racket[print-cookie] writes the path into the
+header unquoted, a @racket[cookie-error] is raised when @racket[path]
+contains a @litchar{;} or a control character such as a carriage
+return or linefeed.}
 
 @defproc[(cookie:add-expires [cookie cookie?] [path string])
          cookie?]{
 
 Modifies @racket[cookie] with an expiration, and also returns
-@racket[cookie].}
+@racket[cookie]. The same characters are rejected as for
+@racket[cookie:add-path], and for the same reason.}
 
 @defproc[(cookie:secure [cookie cookie?] [secure boolean?])
          cookie?]{
