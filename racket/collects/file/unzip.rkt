@@ -87,8 +87,8 @@
 ;; (alistof bytes zip-entry)
 (define-struct zip-directory (contents))
 
-;; nat * boolean
-(define-struct zip-entry (offset dir? attributes))
+;; bytes * nat * boolean
+(define-struct zip-entry (name offset dir? attributes))
 
 (define (raise-unzip-error message)
   (error 'unzip "~a" message))
@@ -200,6 +200,16 @@
            [extra-length         (read-int 2)]
            [filename             (read-bytes filename-length in)]
            [extra                (read-bytes extra-length in)])
+      ;; the central directory and the local header each carry the entry's
+      ;; name, and this entry was reached through the central directory, so
+      ;; the two have to agree on which file is being unpacked
+      (when (and ze (not (equal? filename (zip-entry-name ze))))
+        (raise-unzip-error
+         (format (string-append "file name in local header differs from central directory"
+                                "\n  local header: ~e"
+                                "\n  central directory: ~e")
+                 filename
+                 (zip-entry-name ze))))
       (let* ([mark (file-position in)]
              [dir? (directory-entry? filename)]
              ;; appnote VI-J : if bit 3 is set, the fields crc-32,
@@ -333,7 +343,7 @@
                                                        #o777    ; read+write
                                                        #o555))] ; read only
                                           [else #hasheq()])])
-                          (cons filename (make-zip-entry relative-offset dir? attribs))))))))))
+                          (cons filename (make-zip-entry filename relative-offset dir? attribs))))))))))
 
 (define (msdos-date+time->seconds date time utc?)
   (with-handlers ([exn:fail? (lambda (exn) #f)])
