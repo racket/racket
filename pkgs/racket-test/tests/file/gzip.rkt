@@ -106,6 +106,30 @@
               (channel-put ch 'didnt-fail-in-tar-gzip))))
   (test (sync/timeout 10 ch) => 'success))
 
+
+(define (test-stored-name-is-a-file-name)
+  ;; The file name in a gzip stream comes from whoever created the stream,
+  ;; so `gunzip` should use only its last element and never write outside
+  ;; the directory it is given.
+  (define content #"stored-name test\n")
+  (define (gzip-to path stored-name)
+    (call-with-output-file* path
+      #:exists 'truncate
+      (lambda (o)
+        (gzip-through-ports (open-input-bytes content) o stored-name 0))))
+  (define dir (make-temporary-file "gunzip-name~a" 'directory))
+  (define sub (build-path dir "sub"))
+  (make-directory sub)
+  (gzip-to (build-path sub "up.gz") "../up-escaped.txt")
+  (gzip-to (build-path sub "plain.gz") "plain-kept.txt")
+  (parameterize ([current-directory sub])
+    (gunzip "up.gz")
+    (gunzip "plain.gz"))
+  (test (file-exists? (build-path dir "up-escaped.txt")) => #f)
+  (test (file->bytes (build-path sub "up-escaped.txt")) => content)
+  (test (file->bytes (build-path sub "plain-kept.txt")) => content)
+  (delete-directory/files dir))
+
 (define (run-tests)
   (define (rand-bytes)
     (list->bytes (for/list ([j (in-range (random 1000))]) (random 256))))
@@ -115,6 +139,7 @@
   (test-degenerate-input-2)
   (for ([i (in-range 100)]) (id* (rand-bytes)))
   (regression-test)
+  (test-stored-name-is-a-file-name)
   (test-hang-on-long-filename))
 
 (define (regression-test)

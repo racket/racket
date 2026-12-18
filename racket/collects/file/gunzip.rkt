@@ -877,6 +877,16 @@
 		   (arithmetic-shift c 16)
 		   (arithmetic-shift d 24))]))
   
+  ;; The file name in a gzip stream is supplied by whoever created the
+  ;; stream, so use only its last element to name the output file, the
+  ;; way `gzip` does; the result is #f if there is no usable element
+  (define (stored-name->file-name bstr)
+    (and (positive? (bytes-length bstr))
+         (let-values ([(base name dir?) (split-path (bytes->path bstr))])
+           (and (path? name)
+                (relative-path? name)
+                name))))
+
   (define (do-gunzip in out name-filter)
     (let ([header1 (read-byte/not-eof in)]
 	  [header2 (read-byte/not-eof in)])
@@ -917,7 +927,8 @@
 			  (list->bytes (reverse s))
 			  (loop (cons r s))))))]
 	       [original-filename (and has-original-filename?
-				       (read-null-term-string))]
+				       (stored-name->file-name
+					(read-null-term-string)))]
 	       [comment (and has-comment? (read-null-term-string))])
 	  (when encrypted?
 	    (let loop ([n 12])
@@ -929,7 +940,7 @@
 					 (values out #f)
 					 (let-values ([(fn orig?)
 						       (if original-filename
-							   (values (bytes->path original-filename) #t)
+							   (values original-filename #t)
 							   (values "unzipped" #f))])
 					   (values (open-output-file (name-filter fn orig?) #:exists 'truncate)
 						   #t)))])
