@@ -375,6 +375,25 @@
          (lambda (_)
            (fail "timed out")))))))
 
+  (test-case "reuse a connection after a chunked response"
+    (for ([trailers (in-list '(#"" #"X-Trailer: value\r\n"))])
+      (define responses
+        (open-input-bytes
+         (bytes-append #"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"
+                       #"5\r\nhello\r\n0\r\n" trailers #"\r\n"
+                       #"HTTP/1.1 201 Created\r\nContent-Length: 3\r\n\r\nyes")))
+      (define c (hc:http-conn))
+      (hc:http-conn-open! c "localhost"
+                          #:ssl? (list #f responses (open-output-bytes) close-output-port))
+      (define-values (status1 _headers1 body1) (hc:http-conn-sendrecv! c "/first"))
+      (check-equal? status1 #"HTTP/1.1 200 OK")
+      (check-equal? (port->bytes body1) #"hello")
+      (check-true (hc:http-conn-live? c))
+      (define-values (status2 _headers2 body2) (hc:http-conn-sendrecv! c "/second"))
+      (check-equal? status2 #"HTTP/1.1 201 Created")
+      (check-equal? (port->bytes body2) #"yes")
+      (hc:http-conn-close! c)))
+
   (require (prefix-in es: "http-proxy/echo-server.rkt")
            (prefix-in ps: "http-proxy/proxy-server.rkt"))
 
@@ -578,8 +597,14 @@
       [other
        (fail (format "expected a truncation error, got ~e" other))])
     (check-equal?
-     (framing-result #"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhello\r\n0\r\n\r\n")
-     (list #"HTTP/1.1 200 OK" #"hello" #f)))
+     (framing-result #"HTTP/1.1 200 OK\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhello\r\n0\r\n\r\n")
+     (list #"HTTP/1.1 200 OK" #"hello" #f))
+
+    (match (framing-result #"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhello\r\n0\r\nX-Trailer: value\r\n")
+      [(list 'error msg)
+       (check-regexp-match #rx"Connection ended early" msg)]
+      [other
+       (fail (format "expected a truncation error, got ~e" other))]))
 
   ;; A CR or LF in the method, uri, or a header must not be able to
   ;; inject headers or a second request; nothing should be sent.
