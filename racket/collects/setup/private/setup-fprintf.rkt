@@ -288,35 +288,37 @@
 
 (define (write-something-at-line-i-from-bottom i str)
   (terminal-move-cursor 'up i)
-  (define terminal-w (terminal-get-screen-width))
+  ;; avoid the last column, because writing there leaves the cursor in a
+  ;; terminal-specific state: wrapped already or with a wrap pending
+  (define terminal-w (max 1 (- (terminal-get-screen-width) 1)))
   (define all-single-width?
     ;; writing individual chars is so slow on Windows that it's
     ;; worth special-casing the common case of (ast most) single-width letters
-    (for ([i (in-range 0 (min terminal-w (string-length str)))])
+    (for/and ([i (in-range 0 (min terminal-w (string-length str)))])
       ((char->integer (string-ref str i)) . < . 256)))
-  (define written-width
-    (cond
-      [all-single-width?
-       (terminal-write-chars (if ((string-length str) . > . terminal-w)
-                                 (substring str 0 terminal-w)
-                                 str))
-       (min terminal-w (string-length str))]
-      [else
-       (let loop ([w 0]
-                  [i 0])
-         (cond
-           ;; this won't work right if we're right at the
-           ;; edge and we write a character that takes
-           ;; more than one space. What to do then?
-           [(>= w terminal-w) w]
-           [(< i (string-length str))
-            (define c (string-ref str i))
-            (define char-w (terminal-write-char c))
-            (loop (+ (if (= char-w -128) 1 char-w) w)
-                  (+ i 1))]
-           [else w]))]))
+  (cond
+    [all-single-width?
+     (terminal-write-chars (if ((string-length str) . > . terminal-w)
+                               (substring str 0 terminal-w)
+                               str))]
+    [else
+     (let loop ([w 0]
+                [i 0])
+       (cond
+         ;; this won't work right if we're right at the
+         ;; edge and we write a character that takes
+         ;; more than one space. What to do then?
+         [(>= w terminal-w) (void)]
+         [(< i (string-length str))
+          (define c (string-ref str i))
+          (define char-w (terminal-write-char c))
+          (loop (+ (if (= char-w -128) 1 char-w) w)
+                (+ i 1))]
+         [else (void)]))])
   (terminal-clear 'eol)
-  (terminal-move-cursor 'left written-width)
+  ;; not `(terminal-move-cursor 'left ....)`, because the written width can be
+  ;; unknown, and moving too far left has no effect at all on Windows
+  (terminal-carriage-return)
   (terminal-move-cursor 'down i))
 
 (module+ main
