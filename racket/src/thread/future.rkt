@@ -506,7 +506,9 @@
      (begin0
        (touch f)
        (future-barrier-exit))]
-    [(eq? s 'blocked)
+    [(or (eq? s 'blocked)
+         ;; waiting on future `s`, which `f` should touch in its own continuation
+         (future? s))
      (cond
        [(current-future-in-future-thread)
         ;; Can't run a blocked future in a future pthread
@@ -544,16 +546,6 @@
         (log-future 'touch-pause (future*-id f))
         (sync (future-evt f #f))
         (log-future 'touch-resume (future*-id f))
-        (touch f)])]
-    [(future? s)
-     (cond
-       [(current-future-in-future-thread)
-        ;; Waiting on `s` on, so give up on the current future for now
-        (dependent-on-future f)]
-       [else
-        ;; Maybe we can start running `s` to get `f` moving...
-        (lock-release (future*-lock f))
-        (touch s)
         (touch f)])]
     [(or (box? s) (eq? s 'fsema)) ; => dependent on fsemaphore
      (cond
@@ -977,7 +969,10 @@
      (lock-acquire (future*-lock f))
      (define p (future*-parallel f))
      (cond
-       [(and p (parallel*-stop? p))
+       [(or (and p (parallel*-stop? p))
+            ;; `f` may have been resumed already by `touch`
+            (not (let ([s (future*-state f)])
+                   (or (future? s) (eq? s 'fsema)))))
         (lock-release (future*-lock f))
         #f]
        [else

@@ -973,6 +973,25 @@ We should also test deep continuations.
     (define f (func (lambda () (bytes-length (get-output-bytes out)))))
     (sleep 0.1)
     (check-equal? (touch f) 5000))
+
+  ;; A nested future uses the prompts of the future that touches it
+  (let ([tag (make-continuation-prompt-tag)])
+    (define f (func (lambda ()
+                      (call-with-continuation-prompt
+                       (lambda ()
+                         (touch (func (lambda ()
+                                        (call-with-composable-continuation (lambda (k) 'ok) tag)))))
+                       tag))))
+    (define g (func (lambda ()
+                      (call-with-continuation-prompt
+                       (lambda () (touch (func (lambda () (abort-current-continuation tag 'aborted)))))
+                       tag
+                       (lambda (v) v)))))
+    (sleep 0.1)
+    (when (eq? 'chez-scheme (system-type 'vm))
+      ;; BC runs a touched future under a continuation barrier
+      (check-equal? (touch f) 'ok))
+    (check-equal? (touch g) 'aborted))
     
   )
 
