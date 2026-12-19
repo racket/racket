@@ -1065,6 +1065,10 @@
 
 (test #t 'hash-keys
       (for/and ([i 10000])
+        ;; CGC allocates each weak link by walking past the links not
+        ;; yet collected, so collect often enough to keep that list short
+        (when (and (eq? 'cgc (system-type 'gc)) (zero? (modulo i 100)))
+          (collect-garbage))
         (define ht (make-weak-hasheq))
         (for ([i (in-range 1000)])
           (hash-set! ht (number->string i) i))
