@@ -225,10 +225,8 @@
 
 (define BUFFER-SIZE 1024)
 ;; Copies `count` bytes, or everything up to EOF when `count` is
-;; +inf.0. A finite `count` comes from a Content-Length, so an EOF
-;; before that many bytes means that the response was truncated.
-(define (copy-bytes in out count)
-  (define buffer (make-bytes BUFFER-SIZE))
+;; +inf.0. An EOF before a finite `count` means that the response was truncated.
+(define (copy-bytes in out count [buffer (make-bytes BUFFER-SIZE)])
   (let loop ([remaining count])
     (when (positive? remaining)
       (define r
@@ -262,16 +260,16 @@
   (make-conn-response-port
    hc close?
    (lambda (in out)
-     (http-pipe-chunk in out))))
+     (http-pipe-chunk in out close?))))
 
-(define (http-pipe-chunk ip op)
-  (define crlf-bytes
-    (make-bytes 2))
-  (let loop ([last-bytes #f])
+(define (http-pipe-chunk ip op close?)
+  (define buffer (make-bytes BUFFER-SIZE))
+  (let loop ()
     (define in-v (read-line ip eol-type))
     (cond
       [(eof-object? in-v)
-       (void)]
+       (unless close?
+         (error 'http-pipe-chunk "Unexpected EOF before final chunk"))]
       [else
        (define size-str
          (string-trim in-v))
@@ -285,24 +283,18 @@
          (error 'http-pipe-chunk
                 "Could not parse ~S as hexadecimal number"
                 size-str))
-       (define use-last-bytes?
-         (and last-bytes (<= chunk-size (bytes-length last-bytes))))
        (cond
          [(zero? chunk-size)
-          (void)]
+          (unless close?
+            ;; Consume the trailer section before another response can be read.
+            (let skip-trailers ()
+              (unless (bytes=? (read-bytes-line/not-eof ip eol-type) #"")
+                (skip-trailers))))]
          [else
-          (define bs
-            (cond
-              [use-last-bytes?
-               (read-bytes! last-bytes ip 0 chunk-size)
-               last-bytes]
-              [else
-               (read-bytes chunk-size ip)]))
-          (when (eof-object? bs)
-            (error 'http-pipe-chunk "Unexpected EOF while reading chunk"))
-          (read-bytes! crlf-bytes ip 0 2)
-          (write-bytes bs op 0 chunk-size)
-          (loop bs)])])))
+          (copy-bytes ip op chunk-size buffer)
+          (unless (equal? (read-bytes 2 ip) #"\r\n")
+            (error 'http-pipe-chunk "Expected CRLF after chunk data"))
+          (loop)])])))
 
 ;; The other end can hang up while we're reading the response, so we
 ;; have to ensure that reading from the port doesn't deadlock and that
@@ -483,12 +475,13 @@
         (regexp-member #rx#"^(?i:Connection:[\t ]*close)$" headers)))
   (when close?
     (http-conn-abandon! hc))
-  (define-values (raw-response-port wait-for-close?)
+  (define-values (raw-response-port drain-raw-response?)
     (cond
       [(head? method-bss)
        (values (open-input-bytes #"") #f)]
       [(regexp-member #rx#"^(?i:Transfer-Encoding:[\t ]*chunked)$" headers)
-       (values (http-conn-response-port/chunked! hc #:close? #t)
+       (define chunked-close? (or close? (regexp-match? #rx#"^HTTP/1[.]0 " status)))
+       (values (http-conn-response-port/chunked! hc #:close? chunked-close?)
                #t)]
       ;; A Content-Length is 1*DIGIT (RFC 9112, section 6.2), while
       ;; `string->number` also reads forms like "+1", "-1", "1/2",
@@ -525,7 +518,7 @@
              (thread
               (lambda ()
                 (thread-wait decode-t)
-                (when wait-for-close?
+                (when drain-raw-response?
                   ;; Wait for an EOF from the raw port before we send an
                   ;; output on the decoding pipe. Relay errors thrown
                   ;; by copy-port to the reader.
