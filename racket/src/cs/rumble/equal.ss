@@ -232,21 +232,21 @@
             [bv (union-find ht b)])
         (or (eq? av bv)
             (begin
-              (hashtable-set! ht av bv)
+              (eq-hashtable-set! ht av bv)
               #f))))]
    [else #f]))
 
 (define (union-find ht a)
   (let ([av (let loop ([a a])
-              (let ([next-a (hashtable-ref ht a #f)])
+              (let ([next-a (eq-hashtable-ref ht a #f)])
                 (if next-a
                     (loop next-a)
                     a)))])
     (unless (eq? av a)
       (let loop ([a a])
-        (let ([next-a (hashtable-ref ht a #f)])
+        (let ([next-a (eq-hashtable-ref ht a #f)])
           (unless (eq? next-a av)
-            (hashtable-set! ht a next-a)
+            (eq-hashtable-set! ht a av)
             (loop next-a)))))
     av))
 
