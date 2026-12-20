@@ -246,7 +246,7 @@
       (let loop ([a a])
         (let ([next-a (hashtable-ref ht a #f)])
           (unless (eq? next-a av)
-            (hashtable-set! ht a next-a)
+            (hashtable-set! ht a av)
             (loop next-a)))))
     av))
 
