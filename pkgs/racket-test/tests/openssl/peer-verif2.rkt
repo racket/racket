@@ -11,12 +11,17 @@
     (error 'check fmt got)))
 
 (define (check-fail thunk)
+  ;; The server's `ssl-accept` fails along with the client, and nothing
+  ;; should print that failure
+  (define err (open-output-string))
   (define s
-    (with-handlers ([exn? (lambda (exn) (exn-message exn))])
-      (thunk)
-      "success"))
+    (parameterize ([current-error-port err])
+      (with-handlers ([exn? (lambda (exn) (exn-message exn))])
+        (thunk)
+        "success")))
   (unless (regexp-match?  #rx"connect failed" s)
-    (error 'test "failed: ~s" s)))
+    (error 'test "failed: ~s" s))
+  (check "server printed ~s" (get-output-string err) ""))
 
 (define-runtime-path server-key "server_key.pem")
 (define-runtime-path server-crt "server_crt.pem")
@@ -39,17 +44,31 @@
    (lambda ()
      (define chan (make-channel))
      (define listener (ssl-listen PORT 4 #t "localhost" server-ctx))
-     (thread (lambda ()
-               (ssl-try-verify! listener #t)
-               (define-values (in out) (ssl-accept listener))
-               (channel-put chan (and (ssl-peer-verified? in) (ssl-peer-subject-name in)))))
-     ;; Use ports->ssl-ports instead of ssl-connect so we can supply a fake hostname.
-     ;; (ssl-connect "localhost" PORT client-ctx)
-     (define-values (in out) (tcp-connect "localhost" PORT))
-     (if (symbol? client-ctx)
-         (ports->ssl-ports in out #:mode 'connect #:encrypt client-ctx #:hostname server-hostname)
-         (ports->ssl-ports in out #:mode 'connect #:context client-ctx #:hostname server-hostname))
-     (channel-get chan))))
+     ;; When the client is expected to reject the server, `ssl-accept` fails
+     ;; too; pass the exception along instead of letting the thread print it
+     (define server
+       (thread (lambda ()
+                 (channel-put
+                  chan
+                  (with-handlers ([exn:fail? values])
+                    (ssl-try-verify! listener #t)
+                    (define-values (in out) (ssl-accept listener))
+                    (and (ssl-peer-verified? in) (ssl-peer-subject-name in)))))))
+     (dynamic-wind
+      void
+      (lambda ()
+        ;; Use ports->ssl-ports instead of ssl-connect so we can supply a fake hostname.
+        ;; (ssl-connect "localhost" PORT client-ctx)
+        (define-values (in out) (tcp-connect "localhost" PORT))
+        (if (symbol? client-ctx)
+            (ports->ssl-ports in out #:mode 'connect #:encrypt client-ctx #:hostname server-hostname)
+            (ports->ssl-ports in out #:mode 'connect #:context client-ctx #:hostname server-hostname))
+        (define result (channel-get chan))
+        (if (exn? result) (raise result) result))
+      (lambda ()
+        ;; If the client failed, let the server finish before the custodian
+        ;; shuts it down, so that `check-fail` sees anything it prints
+        (sync/timeout 5 server (handle-evt chan void)))))))
 
 (define server-ctx1
   (ssl-make-server-context 'auto #:private-key `(pem ,server-key) #:certificate-chain server-crt))
