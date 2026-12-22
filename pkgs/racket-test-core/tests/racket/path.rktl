@@ -175,17 +175,7 @@
 
 (map
  (lambda (f)
-   (let ([time (seconds->date (file-or-directory-modify-seconds f))]
-	 [start (seconds->date start-time)]
-	 [end (seconds->date end-time)])
-     (test #t = (date-year start) (date-year time) (date-year end))
-     (test #t = (date-month start) (date-month time) (date-month end))
-     (test #t = (date-day start) (date-day time) (date-day end))
-     (test #t = (date-week-day start) (date-week-day time) (date-week-day end))
-     (test #t = (date-year-day start) (date-year-day time) (date-year-day end))
-     (test #t = (date-hour start) (date-hour time) (date-hour end))
-     (test #t <= (date-minute start) (date-minute time) (date-minute end))
-     (test #t <= (- (date-second start) 5) (date-second time) (+ (date-second end) 5))))
+   (test #t <= (- start-time 5) (file-or-directory-modify-seconds f) (+ end-time 5)))
  (list "tmp5"
        "down"
        (build-path "down" "tmp8")
