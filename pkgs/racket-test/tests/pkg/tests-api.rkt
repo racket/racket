@@ -4,6 +4,8 @@
          pkg/strip
          pkg/lib
          setup/getinfo
+         net/url
+         racket/tcp
          "util.rkt")
 
 (this-test-is-run-by-the-main-test)
@@ -79,5 +81,34 @@
                 (parameterize ([current-pkg-network-timeout 1])
                   (call-in-pkg-timeout-sandbox (lambda () (sleep 100))
                                                #:make-exn (lambda (msg cm) (exn:fail "alt exn" cm))))))
+
+   ;; A request that times out is retried, so a catalog server that
+   ;; accepts a connection and never answers it doesn't make a lookup fail
+   (let ()
+     (define listener (tcp-listen 0 5 #t "127.0.0.1"))
+     (define-values (host port peer-host peer-port) (tcp-addresses listener #t))
+     (define stalled #f)
+     (define server
+       (thread
+        (lambda ()
+          (define-values (i o) (tcp-accept listener))
+          (set! stalled (cons i o)) ; keep the first connection open
+          (let loop ()
+            (define-values (i o) (tcp-accept listener))
+            (let skip ()
+              (define l (read-line i 'return-linefeed))
+              (unless (or (eof-object? l) (equal? l ""))
+                (skip)))
+            (write-string "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n(\"pkg-a\")" o)
+            (close-output-port o)
+            (close-input-port i)
+            (loop)))))
+     (check-equal? (parameterize ([current-pkg-catalogs
+                                   (list (string->url (format "http://127.0.0.1:~a" port)))]
+                                  [current-pkg-network-timeout 1])
+                     (get-all-pkg-names-from-catalogs))
+                   '("pkg-a"))
+     (kill-thread server)
+     (tcp-close listener))
 
    ))
