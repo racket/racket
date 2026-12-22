@@ -234,6 +234,7 @@ jobs:
         run: |
           racket -l- pkg/dirs-catalog --immediate $PWD/rktcat $PWD/pkgs/
           raco pkg config --set catalogs $PWD/rktcat/ https://pkgs.racket-lang.org https://planet-compats.racket-lang.org
+          raco pkg config --set network-timeout 300
       - name: Install racket-test dependency
         run: raco pkg install --auto racket-test
       - name: Install db tests dependency
@@ -283,6 +284,7 @@ jobs:
         run: |
           racket -l- pkg/dirs-catalog --immediate $PWD/rktcat $PWD/pkgs/
           raco pkg config --set catalogs $PWD/rktcat/ https://pkgs.racket-lang.org https://planet-compats.racket-lang.org
+          raco pkg config --set network-timeout 300
       - name: Install racket-test dependency
         run: raco pkg install --auto racket-test
       - name: Install db tests dependency
@@ -320,6 +322,7 @@ jobs:
         run: |
           racket -l- pkg/dirs-catalog --immediate $PWD/rktcat $PWD/pkgs/
           raco pkg config --set catalogs $PWD/rktcat/ https://pkgs.racket-lang.org https://planet-compats.racket-lang.org
+          raco pkg config --set network-timeout 300
       - name: Test
         run: bash .github/scripts/run-racket-tests.sh
 
