@@ -373,7 +373,10 @@
     (collect-garbage)
     (collect-garbage)
     (set! boxes (filter weak-box-value boxes))
-    (test #t <= (length boxes) 1))
+    ;; Under CGC, a single false pointer to an early element keeps every
+    ;; later forced element reachable, so check only with a precise GC
+    (unless (eq? 'cgc (system-type 'gc))
+      (test #t <= (length boxes) 1)))
 
   (define (pred x)
     (zero? (remainder x 10)))
