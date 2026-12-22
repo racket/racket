@@ -50,6 +50,7 @@ jobs:
       run: |
         racket\racket.exe -l- pkg/dirs-catalog --immediate %cd%\rktcat %cd%\pkgs\
         racket\raco.exe pkg config -i --set catalogs %cd%\rktcat\ https://pkgs.racket-lang.org https://planet-compats.racket-lang.org
+        racket\raco.exe pkg config -i --set network-timeout 300
     - name: Install racket-lib package
       shell: cmd
       run: |

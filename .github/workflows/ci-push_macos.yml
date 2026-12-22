@@ -233,6 +233,7 @@ jobs:
         run: |
           racket -l- pkg/dirs-catalog --immediate $PWD/rktcat $PWD/pkgs/
           raco pkg config --set catalogs $PWD/rktcat/ https://pkgs.racket-lang.org https://planet-compats.racket-lang.org
+          raco pkg config --set network-timeout 300
       - name: Test
         run: bash .github/scripts/run-racket-tests.sh
 
@@ -264,6 +265,7 @@ jobs:
         run: |
           racket -l- pkg/dirs-catalog --immediate $PWD/rktcat $PWD/pkgs/
           raco pkg config --set catalogs $PWD/rktcat/ https://pkgs.racket-lang.org https://planet-compats.racket-lang.org
+          raco pkg config --set network-timeout 300
       - name: Test
         run: bash .github/scripts/run-racket-tests.sh
 
@@ -290,5 +292,6 @@ jobs:
         run: |
           racket -l- pkg/dirs-catalog --immediate $PWD/rktcat $PWD/pkgs/
           raco pkg config --set catalogs $PWD/rktcat/ https://pkgs.racket-lang.org https://planet-compats.racket-lang.org
+          raco pkg config --set network-timeout 300
       - name: Test
         run: bash .github/scripts/run-racket-tests.sh
