@@ -190,6 +190,9 @@
 
 (define escape-table #px"[<>&]")
 (define escape-attribute-table #rx"[<>&\"]")
+;; For a string that the caller quotes itself, where the quote
+;; character can be either one:
+(define escape-attribute-table/both-quotes #rx"[<>&\"']")
 
 (define (replace-escaped s)
   (define c (string-ref s 0))
@@ -198,6 +201,9 @@
     [(#\>) "&gt;"]
     [(#\&) "&amp;"]
     [(#\") "&quot;"]
+    ;; "&apos;" is predefined in XML but not in HTML 4, so the
+    ;; numeric form is the one that works in both:
+    [(#\') "&#39;"]
     [else c]))
 
 ;; escape : String Regexp -> String
@@ -217,6 +223,7 @@
          write-string/escape
          escape-table
          escape-attribute-table
+         escape-attribute-table/both-quotes
          lowercase-symbol
          write-xml-cdata
          write-xml-comment
