@@ -555,6 +555,36 @@
 (test-sv-equal #f (stencil-vector 17 'a 'b) (stencil-vector 17 'b 'a))
 (test-sv-equal #f (stencil-vector 17 'a 'b) (stencil-vector 5 'a 'b))
 
+;; cycles
+(let ()
+  ;; the first element of the result `sv` is `(wrap sv)`
+  (define (make-cyclic-sv mask #:wrap [wrap values] . elems)
+    (define sv (apply stencil-vector mask #f elems))
+    (stencil-vector-set! sv 0 (wrap sv))
+    sv)
+  (test-sv-equal #t (make-cyclic-sv 1) (make-cyclic-sv 1))
+  (test-sv-equal #t (make-cyclic-sv 17 'a) (make-cyclic-sv 17 'a))
+  (test-sv-equal #f (make-cyclic-sv 17 'a) (make-cyclic-sv 17 'b))
+  (test-sv-equal #f (make-cyclic-sv 17 'a) (make-cyclic-sv 5 'a))
+  (test-sv-equal #t (make-cyclic-sv 1 #:wrap box) (make-cyclic-sv 1 #:wrap box))
+  (test-sv-equal #t (make-cyclic-sv 1 #:wrap list) (make-cyclic-sv 1 #:wrap list))
+  ;; same content, but the cycles have different lengths
+  (test-sv-equal #t
+                 (make-cyclic-sv 1)
+                 (make-cyclic-sv 1 #:wrap (lambda (sv) (stencil-vector 1 sv))))
+  (test-sv-equal #f
+                 (make-cyclic-sv 1)
+                 (make-cyclic-sv 1 #:wrap (lambda (sv) (stencil-vector 2 sv)))))
+
+;; sharing without a cycle; the stencil vectors are too big to print when
+;; sharing is not shown, so don't pass them to `test`
+(let ()
+  (define (make-shared-sv v)
+    (for/fold ([sv (stencil-vector 1 v)]) ([i (in-range 100)])
+      (stencil-vector 3 sv sv)))
+  (test #t 'shared (equal? (make-shared-sv 'a) (make-shared-sv 'a)))
+  (test #f 'shared (equal? (make-shared-sv 'a) (make-shared-sv 'b))))
+
 (test (stencil-vector 0) stencil-vector-update (stencil-vector 1 'a) 1 0)
 (test (stencil-vector 1 'a) stencil-vector-update (stencil-vector 0) 0 1 'a)
 (test (stencil-vector 3 'a 'b) stencil-vector-update (stencil-vector 1 'a) 0 2 'b)
