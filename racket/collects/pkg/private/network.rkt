@@ -15,7 +15,8 @@
 
 (define NETWORK-INITIAL-PAUSE 0.1)
 
-;; Retry `thunk` on any `exn:fail:network` exception. A fresh
+;; Retry `thunk` on any `exn:fail:network` or `exn:fail:can-retry`
+;; exception, where the latter includes timeouts. A fresh
 ;; custodian is in place during the call to `thunk`, so resources
 ;; are reliably cleaned up (and cannt be allocated and returned
 ;; by `thunk`, except by using a different custodian).
@@ -103,4 +104,6 @@
                            who
                            (url->string url)
                            status)
-                   (current-continuation-marks)))]))))))
+                   (current-continuation-marks)))]))
+      ;; a stalled connection may well succeed on a fresh attempt
+      #:make-exn exn:fail:can-retry))))

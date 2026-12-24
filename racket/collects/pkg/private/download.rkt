@@ -120,7 +120,8 @@
                                                              (apply format fmt args))))
                            #:transport transport
                            #:strict-links? #t
-                           #:depth 1)))))))
+                           #:depth 1))
+           #:make-exn exn:fail:can-retry)))))
     (set! unpacked? #t)
     ;; if use-cache? is true, package directory as ".tgz" so it can be cached:
     (when use-cache?
