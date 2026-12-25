@@ -381,7 +381,8 @@
                                       struct-name-position field-names field-contracts
                                       omit-constructor?
                                       provide?
-                                      struct-name-remappings)
+                                      struct-name-remappings
+                                      add-to-bound-id-list!)
   (syntax-case struct-name-position ()
     [a
      (identifier? #'a)
@@ -503,6 +504,38 @@
                                     field-name-is)
                             stx
                             field-name)))
+
+    (define generate-make-s-binding?
+      (if provide?
+          (not (free-identifier=? constructor-id struct-name))
+          ;; the free identifier check doesn't work for
+          ;; `contract-in` because the mention of the
+          ;; struct name is in the requiring module but the
+          ;; constructor inside the struct info is from the
+          ;; providing module. So we use this check instead
+          (not (equal? (syntax-e constructor-id)
+                       (syntax-e struct-name)))))
+
+    ;; record the names that this clause provides; they get the context of
+    ;; `struct-name` so that they can be compared to the names that are
+    ;; written in the other clauses. This is not done for `contract-in`,
+    ;; because a `require` at the top level can bind a name again
+    (when provide?
+      (define (new-ids ids)
+        (for/list ([id (in-list ids)]
+                   [index (in-naturals)]
+                   #:when (and id (is-new-id? index)))
+          id))
+      (for ([id (in-list
+                 (append
+                  (list struct-name struct:struct-name)
+                  (if (and generate-make-s-binding? (not omit-constructor?))
+                      (list constructor-id)
+                      '())
+                  (list orig-predicate-id)
+                  (new-ids orig-selector-ids)
+                  (new-ids orig-mutator-ids)))])
+        (add-to-bound-id-list! (datum->syntax struct-name (syntax-e id) struct-name))))
 
     (define (make-identifier sym)
       (datum->syntax #f sym))
@@ -661,16 +694,6 @@
                               #:start-swapped? (not provide?)
                               )])
 
-                (define generate-make-s-binding?
-                  (if provide?
-                      (not (free-identifier=? constructor-id #'struct-name))
-                      ;; the free identifier check doesn't work for
-                      ;; `contract-in` because the mention of the
-                      ;; struct name is in the requiring module but the
-                      ;; constructor inside the struct info is from the
-                      ;; providing module. So we use this check instead
-                      (not (equal? (syntax-e constructor-id)
-                                   (syntax-e #'struct-name)))))
                 (define mk (if omit-constructor?
                                (if true-field-names
                                    #'make-contract-out-redirect/field-struct-info
@@ -919,7 +942,8 @@
                                                       (syntax->list (syntax (contract ...))))
                                                  omit-constructor?
                                                  provide?
-                                                 struct-name-remappings)])
+                                                 struct-name-remappings
+                                                 add-to-bound-id-list!)])
                       (cons sc (loop (cdr clauses) exists-binders)))))]
              [(struct name)
               (identifier? (syntax name))
@@ -1015,6 +1039,9 @@
       [else
        (with-syntax ([(bodies ...) (code-for-each-clause p/c-clauses)]
                      [pos-module-source-id pos-module-source-id])
+         ;; check again, because the names that come from `struct` clauses
+         ;; are known only when generating code
+         (signal-dup-syntax-error!)
          #`(begin
              (define pos-module-source-id #,pos-module-source-expression)
              bodies ...))])))
