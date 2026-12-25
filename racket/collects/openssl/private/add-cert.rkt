@@ -22,7 +22,7 @@
         (_pointer = #f)
         ((_ptr i _pointer) = buf)
         (_int32 = (bytes-length buf))
-        -> _X509*))
+        -> _X509*/null)) ;; NULL => could not parse
 
 (define-crypto X509_STORE_add_cert
   (_fun _X509_STORE* _X509* -> _int))
