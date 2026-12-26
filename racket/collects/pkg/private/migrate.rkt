@@ -53,7 +53,8 @@
            [(list 'clone path url) (values url 'clone (enclosing-path-for-repo
                                                        url
                                                        (path->complete-path path installed-dir)))]
-           [(list 'git url) (values url 'git-url #f)]))
+           [(list 'git url) (values url 'git-url #f)]
+           [(list (and type (or 'file 'dir)) path) (values (path->complete-string path) type #f)]))
        (pkg-desc source type name #f #f dir #f))
      string<?
      #:key pkg-desc-name))
