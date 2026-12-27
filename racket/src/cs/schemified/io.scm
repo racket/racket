@@ -29061,27 +29061,29 @@
                                                                      (assert-pop-lock-level!
                                                                       'port)
                                                                      (unsafe-end-atomic))
-                                                                   (begin0
-                                                                     (protect-in_0
-                                                                      '|user port read|
-                                                                      dest-bstr_0
-                                                                      dest-start_0
-                                                                      dest-end_0
-                                                                      copy?_0
-                                                                      user-read-in8_0)
+                                                                   (let ((v_0
+                                                                          (protect-in_0
+                                                                           '|user port read|
+                                                                           dest-bstr_0
+                                                                           dest-start_0
+                                                                           dest-end_0
+                                                                           copy?_0
+                                                                           user-read-in8_0)))
                                                                      (begin
-                                                                       (unsafe-start-uninterruptible)
-                                                                       (assert-push-lock-level!
-                                                                        'port)
-                                                                       (if (unsafe-struct*-cas!
-                                                                            self_0
-                                                                            2
-                                                                            #f
-                                                                            #t)
-                                                                         (void)
-                                                                         (port-lock-slow
-                                                                          self_0))
-                                                                       (memory-order-acquire))))))))
+                                                                       (begin
+                                                                         (unsafe-start-uninterruptible)
+                                                                         (assert-push-lock-level!
+                                                                          'port)
+                                                                         (if (unsafe-struct*-cas!
+                                                                              self_0
+                                                                              2
+                                                                              #f
+                                                                              #t)
+                                                                           (void)
+                                                                           (port-lock-slow
+                                                                            self_0))
+                                                                         (memory-order-acquire))
+                                                                       v_0)))))))
                                                          (begin
                                                            (check-read-result_0
                                                             #f
@@ -29190,32 +29192,34 @@
                                                                         (assert-pop-lock-level!
                                                                          'port)
                                                                         (unsafe-end-atomic))
-                                                                      (begin0
-                                                                        (protect-in_0
-                                                                         '|user port peek|
-                                                                         dest-bstr_0
-                                                                         dest-start_0
-                                                                         dest-end_0
-                                                                         copy?_0
-                                                                         (lambda (user-bstr_0)
-                                                                           (|#%app|
-                                                                            user-peek-in9_0
-                                                                            user-bstr_0
-                                                                            skip-k_0
-                                                                            progress-evt_0)))
+                                                                      (let ((v_0
+                                                                             (protect-in_0
+                                                                              '|user port peek|
+                                                                              dest-bstr_0
+                                                                              dest-start_0
+                                                                              dest-end_0
+                                                                              copy?_0
+                                                                              (lambda (user-bstr_0)
+                                                                                (|#%app|
+                                                                                 user-peek-in9_0
+                                                                                 user-bstr_0
+                                                                                 skip-k_0
+                                                                                 progress-evt_0)))))
                                                                         (begin
-                                                                          (unsafe-start-uninterruptible)
-                                                                          (assert-push-lock-level!
-                                                                           'port)
-                                                                          (if (unsafe-struct*-cas!
-                                                                               self_0
-                                                                               2
-                                                                               #f
-                                                                               #t)
-                                                                            (void)
-                                                                            (port-lock-slow
-                                                                             self_0))
-                                                                          (memory-order-acquire))))))))
+                                                                          (begin
+                                                                            (unsafe-start-uninterruptible)
+                                                                            (assert-push-lock-level!
+                                                                             'port)
+                                                                            (if (unsafe-struct*-cas!
+                                                                                 self_0
+                                                                                 2
+                                                                                 #f
+                                                                                 #t)
+                                                                              (void)
+                                                                              (port-lock-slow
+                                                                               self_0))
+                                                                            (memory-order-acquire))
+                                                                          v_0)))))))
                                                             (begin
                                                               (check-read-result_0
                                                                progress-evt_0
@@ -29361,25 +29365,27 @@
                                                                                  (assert-pop-lock-level!
                                                                                   'port)
                                                                                  (unsafe-end-atomic))
-                                                                               (begin0
-                                                                                 (|#%app|
-                                                                                  user-commit2_0
-                                                                                  amt_0
-                                                                                  evt_0
-                                                                                  ext-evt_0)
+                                                                               (let ((v_0
+                                                                                      (|#%app|
+                                                                                       user-commit2_0
+                                                                                       amt_0
+                                                                                       evt_0
+                                                                                       ext-evt_0)))
                                                                                  (begin
-                                                                                   (unsafe-start-uninterruptible)
-                                                                                   (assert-push-lock-level!
-                                                                                    'port)
-                                                                                   (if (unsafe-struct*-cas!
-                                                                                        self_0
-                                                                                        2
-                                                                                        #f
-                                                                                        #t)
-                                                                                     (void)
-                                                                                     (port-lock-slow
-                                                                                      self_0))
-                                                                                   (memory-order-acquire))))))))
+                                                                                   (begin
+                                                                                     (unsafe-start-uninterruptible)
+                                                                                     (assert-push-lock-level!
+                                                                                      'port)
+                                                                                     (if (unsafe-struct*-cas!
+                                                                                          self_0
+                                                                                          2
+                                                                                          #f
+                                                                                          #t)
+                                                                                       (void)
+                                                                                       (port-lock-slow
+                                                                                        self_0))
+                                                                                     (memory-order-acquire))
+                                                                                   v_0)))))))
                                                                      (if (not
                                                                           r_0)
                                                                        #f
@@ -30205,27 +30211,29 @@
                                                                       (assert-pop-lock-level!
                                                                        'port)
                                                                       (unsafe-end-atomic))
-                                                                    (begin0
-                                                                      (|#%app|
-                                                                       user-write-out10_0
-                                                                       imm-bstr_0
-                                                                       imm-start_0
-                                                                       imm-end_0
-                                                                       non-block/buffer?_0
-                                                                       enable-break?_1)
+                                                                    (let ((v_0
+                                                                           (|#%app|
+                                                                            user-write-out10_0
+                                                                            imm-bstr_0
+                                                                            imm-start_0
+                                                                            imm-end_0
+                                                                            non-block/buffer?_0
+                                                                            enable-break?_1)))
                                                                       (begin
-                                                                        (unsafe-start-uninterruptible)
-                                                                        (assert-push-lock-level!
-                                                                         'port)
-                                                                        (if (unsafe-struct*-cas!
-                                                                             self_0
-                                                                             2
-                                                                             #f
-                                                                             #t)
-                                                                          (void)
-                                                                          (port-lock-slow
-                                                                           self_0))
-                                                                        (memory-order-acquire)))))))))
+                                                                        (begin
+                                                                          (unsafe-start-uninterruptible)
+                                                                          (assert-push-lock-level!
+                                                                           'port)
+                                                                          (if (unsafe-struct*-cas!
+                                                                               self_0
+                                                                               2
+                                                                               #f
+                                                                               #t)
+                                                                            (void)
+                                                                            (port-lock-slow
+                                                                             self_0))
+                                                                          (memory-order-acquire))
+                                                                        v_0))))))))
                                                         (begin
                                                           (check-write-result_0
                                                            #f
@@ -30365,25 +30373,27 @@
                                                                  (assert-pop-lock-level!
                                                                   'port)
                                                                  (unsafe-end-atomic))
-                                                               (begin0
-                                                                 (|#%app|
-                                                                  user-write-out-special1_0
-                                                                  v_0
-                                                                  non-block/buffer?_0
-                                                                  enable-break?_1)
+                                                               (let ((v_1
+                                                                      (|#%app|
+                                                                       user-write-out-special1_0
+                                                                       v_0
+                                                                       non-block/buffer?_0
+                                                                       enable-break?_1)))
                                                                  (begin
-                                                                   (unsafe-start-uninterruptible)
-                                                                   (assert-push-lock-level!
-                                                                    'port)
-                                                                   (if (unsafe-struct*-cas!
-                                                                        self_0
-                                                                        2
-                                                                        #f
-                                                                        #t)
-                                                                     (void)
-                                                                     (port-lock-slow
-                                                                      self_0))
-                                                                   (memory-order-acquire)))))))))))
+                                                                   (begin
+                                                                     (unsafe-start-uninterruptible)
+                                                                     (assert-push-lock-level!
+                                                                      'port)
+                                                                     (if (unsafe-struct*-cas!
+                                                                          self_0
+                                                                          2
+                                                                          #f
+                                                                          #t)
+                                                                       (void)
+                                                                       (port-lock-slow
+                                                                        self_0))
+                                                                     (memory-order-acquire))
+                                                                   v_1))))))))))
                                                 (let ((get-location_0
                                                        (if user-get-location4_0
                                                          (make-get-location

@@ -977,6 +977,19 @@
     (err/rt-test/once (sync (write-bytes-avail-evt #"hello" stdin-out))
                       exn:fail:filesystem?)))
 
+;; A wrong number of results must leave the port unlocked and
+;; the thread able to block after catching the arity error.
+(let ()
+  (define out
+    (make-output-port 'bad-write always-evt
+                      (lambda (bstr start end non-block? breakable?) (values 1 2))
+                      void))
+  (test 'arity-error values
+        (with-handlers ([exn:fail:contract:arity? (lambda (e) 'arity-error)])
+          (write-bytes #"A" out)))
+  (sleep 0.01)
+  (close-output-port out))
+
 ;; A part that accumulates bytes as characters in a list,
 ;;  but not in a thread-safe way:
 (define accum-list null)
