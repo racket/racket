@@ -11091,7 +11091,12 @@
                     (loop_0
                      app_0
                      (call-with-values
-                      (lambda () (apply (car wraps_1) results_1))
+                      (lambda ()
+                        (with-continuation-mark*
+                         authentic
+                         break-enabled-key
+                         (make-thread-cell #f)
+                         (apply (car wraps_1) results_1)))
                       list)))))))))
          (loop_0 wraps_0 results_0))))))
 (define syncing-done!
