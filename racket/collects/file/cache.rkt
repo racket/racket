@@ -169,7 +169,7 @@
                ;; be picky about hash content:
                (for/and ([v (in-hash-values db)])
                  (and (string? v)
-                      (regexp-match? #rx"[a-zA-Z0-9]*" v)
+                      (regexp-match? #rx"^[a-zA-Z0-9]+$" v)
                       ((string-length v) . <= . 64))))
           db]
          [else

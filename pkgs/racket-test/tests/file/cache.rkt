@@ -111,6 +111,36 @@
 (set! concurrent? #f)
 
 ;; --------------------------------------------------
+;; Test that a cache database cannot name a file outside the cache
+
+(let ()
+  (define esc-dir (build-path tmp-dir "escape"))
+  (define esc-cache-dir (build-path esc-dir "cache"))
+  (make-directory* esc-cache-dir)
+  (define outside (build-path esc-dir "outside.dat"))
+  (call-with-output-file* outside (lambda (o) (write-bytes #"outside" o)))
+  (call-with-output-file* (build-path esc-cache-dir "cache.rktd")
+                          #:exists 'truncate/replace
+                          (lambda (o) (write (hash "k" "../outside.dat") o)))
+  (define dest (build-path esc-dir "dest.dat"))
+  (define got? #f)
+  (cache-file dest
+              "k"
+              esc-cache-dir
+              (lambda ()
+                (call-with-output-file* dest
+                                        #:exists 'truncate/replace
+                                        (lambda (o) (write-bytes #"fetched" o))))
+              #:exists-ok? #t
+              #:log-debug-string (lambda (s) (log-cache-debug s))
+              #:log-error-string void
+              #:notify-cache-use (lambda (s) (set! got? #t)))
+  (when got?
+    (error 'test "used a cache entry naming a file outside the cache"))
+  (unless (equal? #"fetched" (file->bytes dest))
+    (error 'test "cache supplied a file from outside the cache")))
+
+;; --------------------------------------------------
 ;; Test uncooperative filesystem
 
 (define (all-file-perms perms)
