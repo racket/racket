@@ -299,7 +299,7 @@
   (ctest #t trust/not-stronger? (mutable-treelist/c integer?) (mutable-treelist/c integer?))
   (ctest #f trust/not-stronger? (mutable-treelist/c integer?) (mutable-treelist/c natural?))
   (ctest #f trust/not-stronger? (mutable-treelist/c (between/c 1 10)) (mutable-treelist/c (between/c 0 100)))
-  
+
   (ctest #f trust/not-stronger? (vectorof (<=/c 3)) (vectorof (<=/c 4)))
   (ctest #f trust/not-stronger? (vectorof (<=/c 3)) (vectorof (<=/c 4)))
   (ctest #t trust/not-stronger? (vectorof (<=/c 3) #:immutable #t) (vectorof (<=/c 4) #:immutable #t))
