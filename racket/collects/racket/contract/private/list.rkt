@@ -333,8 +333,8 @@
   (cond
     [(nef-listof-ctc? ne-ctc)
      (pef-listof-ctc elem-ctc)]
-    [(nef-listof-ctc? ne-ctc)
-     (pef-listof-ctc elem-ctc)]
+    [(nec-listof-ctc? ne-ctc)
+     (pec-listof-ctc elem-ctc)]
     [(nei-listof-ctc? ne-ctc)
      (pei-listof-ctc elem-ctc)]))
 

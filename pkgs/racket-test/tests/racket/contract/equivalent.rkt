@@ -288,6 +288,10 @@
   (ctest #t contract-equivalent&check? (and/c pair? (listof number?)) (non-empty-listof number?))
   (ctest #t contract-equivalent&check? (non-empty-listof number?) (and/c (listof number?) pair?))
   (ctest #t contract-equivalent&check? (non-empty-listof number?) (cons/c number? (listof number?)))
+  (ctest #t contract-equivalent&check? (non-empty-listof (-> number?))
+         (cons/c (-> number?) (listof (-> number?))))
+  (ctest #t contract-equivalent&check? (cons/c (-> number?) (listof (-> number?)))
+         (non-empty-listof (-> number?)))
   (ctest #f contract-equivalent&check? (cons/c number? (list/c number? number?)) (non-empty-listof number?))
   (ctest #f contract-equivalent&check? (cons/c number? (cons/c number? (listof number?))) (listof number?))
   (ctest #f contract-equivalent&check?
