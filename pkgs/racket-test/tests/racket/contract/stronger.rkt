@@ -277,6 +277,10 @@
   (ctest #t trust/not-stronger? (and/c pair? (listof number?)) (non-empty-listof number?))
   (ctest #t trust/not-stronger? (non-empty-listof number?) (and/c (listof number?) pair?))
   (ctest #t trust/not-stronger? (non-empty-listof number?) (cons/c number? (listof number?)))
+  (ctest #t trust/not-stronger? (non-empty-listof (-> number?))
+         (cons/c (-> number?) (listof (-> number?))))
+  (ctest #t trust/not-stronger? (cons/c (-> number?) (listof (-> number?)))
+         (non-empty-listof (-> number?)))
   (ctest #t trust/not-stronger? (cons/c number? (list/c number? number?)) (non-empty-listof number?))
   (ctest #t trust/not-stronger? (cons/c number? (cons/c number? (listof number?))) (listof number?))
   (ctest #t trust/not-stronger?
