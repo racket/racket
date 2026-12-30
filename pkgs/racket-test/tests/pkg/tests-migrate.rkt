@@ -68,6 +68,21 @@
 
  (with-fake-root
   (shelly-case
+   "install from local file and directory, copy to other, remove, then migrate"
+   $ "raco pkg install -u test-pkgs/pkg-a-first.plt"
+   $ "raco pkg install -u --copy test-pkgs/pkg-test1"
+   $ "raco pkg show -l -u -a" =stdout> #rx"pkg-a-first +[a-f0-9.]+ +\\(file \"[^\"]*pkg-a-first.plt\"\\)\npkg-test1 +#f +\\(dir \"[^\"]*pkg-test1[^\"]*\"\\)\n"
+   $ (~a "racket"
+         " -e \"(require racket/file setup/dirs)\""
+         " -e \"(copy-directory/files (build-path (find-system-path 'addon-dir) (get-installation-name))"
+         "                            (build-path (find-system-path 'addon-dir) (symbol->string 'other)))\"")
+   $ "raco pkg remove -u pkg-a-first pkg-test1"
+   $ "raco pkg show -l -u -a" =stdout> " [none]\n"
+   $ "raco pkg migrate -u other"
+   $ "raco pkg show -l -u -a" =stdout> #rx"pkg-a-first +[a-f0-9.]+ +\\(file \"[^\"]*pkg-a-first.plt\"\\)\npkg-test1 +#f +\\(dir \"[^\"]*pkg-test1[^\"]*\"\\)\n"))
+
+ (with-fake-root
+  (shelly-case
    "migrate --auto"
    $ "raco pkg config --set catalogs http://localhost:9990"
    (hash-set! *index-ht-1* "pkg-b"
