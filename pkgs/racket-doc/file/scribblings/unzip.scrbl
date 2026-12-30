@@ -79,13 +79,19 @@ When @racket[preserve-attributes?] is @racket[#f], then @racket[in] is
 read in a single pass as long as file entries are found. Beware that
 if the input represents an archive that has file entries not
 referenced by the ``central directory'' in the archive, the
-corresponding files are unpacked, anyway.
+corresponding files are unpacked, anyway. When
+@racket[preserve-attributes?] is a true value, entries are instead
+found through the central directory, and an entry is rejected if its
+file header names a different file than the central directory entry
+that refers to it.
 
 @history[#:changed "6.0.0.3" @elem{Added the @racket[#:preserve-timestamps?] argument.}
          #:changed "6.0.1.12" @elem{Added the @racket[#:utc-timestamps?] argument.}
          #:changed "8.0.0.10" @elem{Added the @racket[#:must-unzip?] argument.}
          #:changed "8.2.0.7" @elem{Changed the @racket[#:must-unzip?] default to @racket[#t].}
-         #:changed "8.7.0.9" @elem{Added the @racket[#:preserve-attributes?] argument.}]}
+         #:changed "8.7.0.9" @elem{Added the @racket[#:preserve-attributes?] argument.}
+         #:changed "9.4.0.11" @elem{Changed to reject an entry whose file header and
+                                    central directory disagree about the file name.}]}
 
 
 @defproc[(call-with-unzip [in (or/c path-string? input-port?)]
@@ -232,7 +238,9 @@ support position setting via @racket[file-position].
 
 The @racket[entry] parameter is a byte string whose name must be found
 in the zip file's central directory. If @racket[entry] is not a byte
-string, it is converted using @racket[path->zip-path].
+string, it is converted using @racket[path->zip-path]. The file header
+that the central directory entry refers to must name the same file,
+otherwise an error is reported.
 
 The @racket[entry-reader] argument is used to read the contents of the
 zip entry in the same way as for @racket[unzip]. When
@@ -247,7 +255,9 @@ If @racket[entry] is not in @racket[zipdir], an
 
 @history[#:changed "6.0.0.3" @elem{Added the @racket[#:preserve-timestamps?] argument.}
          #:changed "6.0.1.12" @elem{Added the @racket[#:utc-timestamps?] argument.}
-         #:changed "8.7.0.9" @elem{Added the @racket[#:preserve-attributes?] argument.}]}
+         #:changed "8.7.0.9" @elem{Added the @racket[#:preserve-attributes?] argument.}
+         #:changed "9.4.0.11" @elem{Changed to reject an entry whose file header and
+                                    central directory disagree about the file name.}]}
 
 
 @defproc[(call-with-unzip-entry [in (or/c path-string? input-port?)]

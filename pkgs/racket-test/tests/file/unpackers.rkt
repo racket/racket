@@ -354,6 +354,74 @@
           (file-or-directory-permissions (build-path dir "sticky") 'bits) => #o777)
     (delete-directory/files dir)))
 
+(define (unzip-name-mismatch-tests)
+  ;; A local file header can name a different file than the central
+  ;; directory entry that refers to it, so unpacking an entry that was
+  ;; found through the central directory must not write the other name
+  (define (int n len) (integer->integer-bytes n len #f #f))
+  (define (zip-bytes local-name central-name)
+    (define local (bytes-append (int #x04034b50 4)
+                                (int 10 2) ; version needed
+                                (int 0 2)  ; bits
+                                (int 0 2)  ; compression: stored
+                                (int 0 2)  ; time
+                                (int 0 2)  ; date
+                                (int 0 4)  ; crc-32
+                                (int 0 4)  ; compressed size
+                                (int 0 4)  ; uncompressed size
+                                (int (bytes-length local-name) 2)
+                                (int 0 2)  ; extra length
+                                local-name))
+    (define central (bytes-append (int #x02014b50 4)
+                                  (int 10 2) ; version made by
+                                  (int 10 2) ; version needed
+                                  (int 0 2)  ; bits
+                                  (int 0 2)  ; compression
+                                  (int 0 2)  ; time
+                                  (int 0 2)  ; date
+                                  (int 0 4)  ; crc-32
+                                  (int 0 4)  ; compressed size
+                                  (int 0 4)  ; uncompressed size
+                                  (int (bytes-length central-name) 2)
+                                  (int 0 2)  ; extra length
+                                  (int 0 2)  ; comment length
+                                  (int 0 2)  ; disk number
+                                  (int 0 2)  ; internal attributes
+                                  (int 0 4)  ; external attributes
+                                  (int 0 4)  ; offset of local header
+                                  central-name))
+    (bytes-append local
+                  central
+                  (int #x06054b50 4)
+                  (int 0 2) ; disk number
+                  (int 0 2) ; directory disk
+                  (int 1 2) ; entries on this disk
+                  (int 1 2) ; entries
+                  (int (bytes-length central) 4)
+                  (int (bytes-length local) 4)
+                  (int 0 2))) ; comment length
+  (define (by-entry bstr name reader)
+    (unzip-entry (open-input-bytes bstr)
+                 (read-zip-directory (open-input-bytes bstr))
+                 name
+                 reader))
+  (define (with-attributes bstr name reader)
+    (unzip (open-input-bytes bstr) reader #:preserve-attributes? #t))
+  (define (unpacked unzip-some local-name central-name)
+    (define bstr (zip-bytes local-name central-name))
+    (define dir (make-temporary-directory))
+    (begin0
+      (with-handlers ([exn:fail? exn-message])
+        (unzip-some bstr central-name (make-filesystem-entry-reader #:dest dir))
+        (map path->string (directory-list dir)))
+      (delete-directory/files dir)))
+  (test (unpacked by-entry #"notes.txt" #"notes.txt") => '("notes.txt")
+        (unpacked with-attributes #"notes.txt" #"notes.txt") => '("notes.txt")
+        (regexp-match? #rx"^unzip: file name in local header"
+                       (unpacked by-entry #"pwned.txt" #"notes.txt"))
+        (regexp-match? #rx"^unzip: file name in local header"
+                       (unpacked with-attributes #"pwned.txt" #"notes.txt"))))
+
 (module+ main (tests))
 ;; Use "main.rkt" with `raco test`, instead of this file
 
@@ -363,4 +431,5 @@
         do (unzip-tests #t)
         do (untar-of-invalid-tests)
         do (untar-entry-size-tests)
-        do (untar-set-id-tests)))
+        do (untar-set-id-tests)
+        do (unzip-name-mismatch-tests)))
