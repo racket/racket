@@ -17,10 +17,13 @@ Extracts data that was compressed using the @exec{gzip} utility (or
 @racket[gzip] function), writing the uncompressed data directly to a
 file. The @racket[file] argument is the name of the file containing
 compressed data. The default output file name is the original name of
-the compressed file as stored in @racket[file]. If a file by this name
-exists, it will be overwritten. If no original name is stored in the
-source file, @racket["unzipped"] is used as the default output file
-name.
+the compressed file as stored in @racket[file]. Since that name is
+supplied by whoever created the archive, only its last path element is
+used, like @exec{gzip}, so the default output file is always written in
+the current directory. If a file by this name exists, it will be
+overwritten. If no original name is stored in the source file, or if the
+stored name has no last path element, @racket["unzipped"] is used as the
+default output file name.
 
 The @racket[output-name-filter] procedure is applied to two
 arguments---the default destination file name and a boolean that is
@@ -30,7 +33,10 @@ the actual destination file name (to be opened with the
 @racket['truncate] flag of @racket[open-output-file]).
 
 If the compressed data turns out to be corrupted, the
-@racket[exn:fail] exception is raised.}
+@racket[exn:fail] exception is raised.
+
+@history[#:changed "9.4.0.10"
+         @elem{Changed to use only the last path element of a stored file name.}]}
 
 
 @defproc[(gunzip-through-ports [in input-port?]
