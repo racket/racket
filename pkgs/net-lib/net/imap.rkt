@@ -344,13 +344,20 @@
   (let-values ([(init-count init-recent) (imap-reselect imap inbox)])
     (values imap init-count init-recent)))
 
-(define (ports->tls-ports r w)  
-  (ports->ssl-ports r w #:close-original? #t #:encrypt 'auto))
+(define (ports->tls-ports r w hostname)
+  ;; The 'auto protocol accepts any certificate, so it leaves the
+  ;; connection open to an active attacker; check the certificate
+  ;; whenever we know the host name to check it against.
+  (ports->ssl-ports r w
+                    #:close-original? #t
+                    #:encrypt (if hostname 'secure 'auto)
+                    #:hostname hostname))
 
 (define (imap-connect* r w username password inbox
                        #:tls? [tls? #f]
                        #:try-tls? [try-tls? #t]
-                       #:xoauth2? [xoauth2? #f])
+                       #:xoauth2? [xoauth2? #f]
+                       #:hostname [hostname #f])
   (with-handlers ([void
                    (lambda (x)
                      (close-input-port r)
@@ -358,7 +365,7 @@
                      (raise x))])
     (let-values ([(r w)
                   (if tls?
-                      (ports->tls-ports r w)
+                      (ports->tls-ports r w hostname)
                       (values r w))])
       (let ([imap (make-imap r w #f #f #f #f #f
                              (new-tree) (new-tree) #f)])
@@ -367,7 +374,7 @@
           (if (and (not tls?) try-tls? (has-starttls? imap))
               (begin
                 (check-ok (imap-send imap "STARTTLS" void))
-                (let-values ([(ssl-in ssl-out) (ports->tls-ports r w)])
+                (let-values ([(ssl-in ssl-out) (ports->tls-ports r w hostname)])
                   (make-imap ssl-in ssl-out #f #f #f #f #f (new-tree) (new-tree) #f)))
               imap))
         (imap-login imap-maybe-tls username password inbox #:xoauth2? xoauth2?)))))
@@ -383,7 +390,8 @@
                       (printf "stdin == ~a\n" server)
                       (values  (current-input-port) (current-output-port)))
                     (tcp-connect server (imap-port-number)))])
-    (imap-connect* r w username password inbox #:tls? tls? #:try-tls? try-tls? #:xoauth2? xoauth2?)))
+    (imap-connect* r w username password inbox #:tls? tls? #:try-tls? try-tls? #:xoauth2? xoauth2?
+                   #:hostname server)))
 
 (define (imap-reselect imap inbox)
   (imap-selectish-command imap (list "SELECT" inbox) #t))

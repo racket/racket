@@ -1,5 +1,6 @@
 #lang racket/base
 (require openssl/mzssl
+	 racket/tcp
 	 net/imap
 	 mzlib/etc)
 
@@ -51,6 +52,82 @@
                (format "pass~aword" special-char)
                (format " user \"pass~aword\"" special-char)))
   
+;; ----------------------------------------
+;; A TLS connection is only as good as the certificate check that
+;; goes with it, so a server holding a certificate that the client
+;; cannot verify must not be told the user name and password. The
+;; server below presents "test.pem" from the "openssl" collection,
+;; which is self-signed and public.
+
+;; untrusted-server-gets-login? : boolean -> boolean
+;;  Connects to a local server with an unverifiable certificate,
+;;  either by starting TLS immediately or by upgrading with
+;;  STARTTLS, and reports whether the login reached the server.
+(define (untrusted-server-gets-login? starttls?)
+  (define listener (tcp-listen 0 5 #t "127.0.0.1"))
+  (define port-no (let-values ([(la lp ra rp) (tcp-addresses listener #t)])
+                    lp))
+  (define got-login #f)
+  (define server
+    (thread
+     (lambda ()
+       (with-handlers ([void void])
+         (define-values (r w) (tcp-accept listener))
+         (define (start-tls!)
+           (define pem (collection-file-path "test.pem" "openssl"))
+           (define ctx (ssl-make-server-context 'auto))
+           (ssl-load-certificate-chain! ctx pem)
+           (ssl-load-private-key! ctx pem)
+           (define-values (ssl-r ssl-w)
+             (ports->ssl-ports r w
+                               #:mode 'accept
+                               #:context ctx
+                               #:close-original? #t))
+           (set! r ssl-r)
+           (set! w ssl-w))
+         (unless starttls? (start-tls!))
+         (fprintf w "* OK IMAP4rev1 ready\r\n")
+         (flush-output w)
+         (let loop ()
+           (define l (read-bytes-line r 'return-linefeed))
+           (unless (eof-object? l)
+             (define (reply s)
+               (fprintf w "~a ~a\r\n" (car (regexp-match #rx#"^[^ ]*" l)) s)
+               (flush-output w))
+             (cond
+               [(regexp-match? #rx#" (?i:LOGIN) " l)
+                (set! got-login #t)
+                (reply "OK LOGIN completed")
+                (loop)]
+               [(regexp-match? #rx#" (?i:CAPABILITY)$" l)
+                (fprintf w "* CAPABILITY IMAP4rev1 STARTTLS\r\n")
+                (reply "OK CAPABILITY completed")
+                (loop)]
+               [(regexp-match? #rx#" (?i:STARTTLS)$" l)
+                (reply "OK Begin TLS negotiation now")
+                (start-tls!)
+                (loop)]
+               [else
+                (reply "OK completed")
+                (loop)])))))))
+  (define client
+    (thread
+     (lambda ()
+       (with-handlers ([void void])
+         (parameterize ([imap-port-number port-no])
+           (imap-connect "127.0.0.1" "user" "password" "INBOX"
+                         #:tls? (not starttls?)
+                         #:try-tls? starttls?))))))
+  (sync/timeout 30 client)
+  (kill-thread client)
+  (kill-thread server)
+  (tcp-close listener)
+  got-login)
+
+(when ssl-available?
+  (test #f untrusted-server-gets-login? #f)
+  (test #f untrusted-server-gets-login? #t))
+
 ;; ----------------------------------------
 
 (define imap-config-file
