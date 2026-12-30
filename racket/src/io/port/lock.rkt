@@ -92,9 +92,11 @@
 (define-syntax-rule (with-no-lock p-expr e ...)
   (let ([p p-expr])
     (port-unlock p)
-    (begin0
-      (let () e ...)
-      (port-lock p))))
+    ;; Check that the callback returned one value before reacquiring
+    ;; the lock, so an arity error cannot leave the port locked.
+    (let ([v (let () e ...)])
+      (port-lock p)
+      v)))
 
 ;; Releases the lock during `e ...`, but keeps atomic mode
 ;; (i.e., the lock is expected to be held in atomic mode, not
