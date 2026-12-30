@@ -67,7 +67,9 @@ username and password, and selects the specified mailbox. If
 communicating using the IMAP protocol. If @racket[tls?] is @racket[#f]
 but @racket[try-tls?] is true, then after the IMAP connection is
 initially established, the connection is switched to a TLS connection
-if the server supports it. If @racket[xoauth2?] is true, then
+if the server supports it. Either way, the server's certificate is
+checked, and the connection fails unless the certificate is valid for
+@racket[server]. If @racket[xoauth2?] is true, then
 authentication uses @tt{XOAUTH2}, and @racket[password] is used
 as an access token (which must obtained somehow before
 calling @racket[imap-connect]).
@@ -87,7 +89,9 @@ Updated message-count and recent-count values are available through
 @racket[imap-messages] and @racket[imap-recent]. See also @racket[imap-new?] and
 @racket[imap-reset-new!].
 
-@history[#:changed "1.2" @elem{Added the @racket[xoauth2?] argument.}]}
+@history[#:changed "1.2" @elem{Added the @racket[xoauth2?] argument.}
+         #:changed "1.3.3" @elem{Changed a TLS connection to check the
+                                 server's certificate.}]}
 
 
 @defparam[imap-port-number k (integer-in 0 65535)]{
@@ -103,13 +107,20 @@ is @racket[143].}
                         [mailbox (or/c string? bytes?)]
                         [#:tls? tls? any/c #f]
                         [#:try-tls? try-tls? any/c #t]
-                        [#:xoauth2? xoauth2? any/c #f])
+                        [#:xoauth2? xoauth2? any/c #f]
+                        [#:hostname hostname (or/c string? #f) #f])
          (values imap-connection? exact-nonnegative-integer? exact-nonnegative-integer?)]{
 
 Like @racket[imap-connect], but given input and output ports (e.g.,
 ports for an SSL session) instead of a server address.
 
-@history[#:changed "1.2" @elem{Added the @racket[xoauth2?] argument.}]}
+When @racket[tls?] or @racket[try-tls?] leads to a TLS connection, the
+server's certificate is checked against @racket[hostname]. A
+@racket[hostname] of @racket[#f] leaves the certificate unchecked,
+because there is no name to check it against.
+
+@history[#:changed "1.2" @elem{Added the @racket[xoauth2?] argument.}
+         #:changed "1.3.3" @elem{Added the @racket[hostname] argument.}]}
 
 
 @defproc[(imap-disconnect [imap imap-connection?]) void?]{
