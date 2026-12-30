@@ -575,8 +575,7 @@
           (loop sr (add1 retries) polled-all-so-far? no-wrappers?)])])))
 
 ;; Called in atomic mode, but leaves atomic mode
-;; Applies wraps immediately, while breaks are
-;; potentially still disabled (but not in atomic mode), and then
+;; Applies each wrap with breaks initially disabled, and then
 ;; returns another thunk to call a handler (if any) in tail position
 (define (make-result sr results success-k)
   (define wraps (syncer-wraps sr))
@@ -595,7 +594,11 @@
              (apply proc results)))]
       [else
        (loop (cdr wraps)
-             (call-with-values (lambda () (apply (car wraps) results)) list))])))
+             (call-with-values
+              (lambda ()
+                (with-continuation-mark break-enabled-key (make-thread-cell #f)
+                  (apply (car wraps) results)))
+              list))])))
 
 ;; ----------------------------------------
 

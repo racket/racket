@@ -592,6 +592,26 @@
 ;; Nested threads
 (test 5 call-in-nested-thread (lambda () 5))
 
+;; A break queued before or during the call should reach the child exactly once.
+(define (nested-break-recipient phase)
+  (define caller (current-thread))
+  (with-handlers ([exn:break? (lambda (_) 'caller)])
+    (parameterize-break #f
+      (when (eq? phase 'before) (break-thread caller))
+      (define result
+        (call-in-nested-thread
+         (lambda ()
+           (with-handlers ([exn:break? (lambda (_) 'child)])
+             (when (eq? phase 'during) (break-thread caller))
+             (break-enabled #t)
+             'missed))))
+      ;; Detect a break left on the caller, even if the child caught one.
+      (break-enabled #t)
+      result)))
+
+(test 'child nested-break-recipient 'before)
+(test 'child nested-break-recipient 'during)
+
 (define (exn:thread? e)
   (and (exn:fail? e) (not (exn:fail:contract? e))))
 

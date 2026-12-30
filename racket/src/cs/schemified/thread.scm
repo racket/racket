@@ -11091,7 +11091,12 @@
                     (loop_0
                      app_0
                      (call-with-values
-                      (lambda () (apply (car wraps_1) results_1))
+                      (lambda ()
+                        (with-continuation-mark*
+                         authentic
+                         break-enabled-key
+                         (make-thread-cell #f)
+                         (apply (car wraps_1) results_1)))
                       list)))))))))
          (loop_0 wraps_0 results_0))))))
 (define syncing-done!
@@ -14699,8 +14704,28 @@
                                 (start-atomic)
                                 (begin
                                   (begin0
-                                    (let ((app_0 (current-thread/in-racket)))
-                                      (set-thread-forward-break-to! app_0 t_0))
+                                    (let ((caller_0
+                                           (current-thread/in-racket)))
+                                      (begin
+                                        (set-thread-forward-break-to!
+                                         caller_0
+                                         t_0)
+                                        (if (thread-pending-break caller_0)
+                                          (begin
+                                            (let ((app_0 t_0))
+                                              (set-thread-pending-break!
+                                               app_0
+                                               (let ((app_1
+                                                      (thread-pending-break
+                                                       t_0)))
+                                                 (break-max
+                                                  app_1
+                                                  (thread-pending-break
+                                                   caller_0)))))
+                                            (set-thread-pending-break!
+                                             caller_0
+                                             #f))
+                                          (void))))
                                     (end-atomic))
                                   (begin
                                     (1/semaphore-post ready-sema_0)

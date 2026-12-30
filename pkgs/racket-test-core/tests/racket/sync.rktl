@@ -330,6 +330,20 @@
 (err/rt-test (sync (wrap-evt always-evt (lambda () #f))))
 (err/rt-test (sync (wrap-evt always-evt (lambda (a b) #f))))
 
+;; Each wrapper gets its own initially disabled break setting.
+(parameterize-break #t
+  (define evt (wrap-evt always-evt
+                        (lambda (_)
+                          (begin0 (break-enabled)
+                            (break-enabled #f)))))
+  (test '(#f #t) list (sync evt) (break-enabled)))
+
+(parameterize-break #t
+  (define inner (wrap-evt always-evt (lambda (_) (break-enabled #t))))
+  (define outer (wrap-evt inner (lambda (_) (break-enabled))))
+  (test '(#f #t) sync
+        (handle-evt outer (lambda (v) (list v (break-enabled))))))
+
 ;; ----------------------------------------
 ;; handle evt
 
