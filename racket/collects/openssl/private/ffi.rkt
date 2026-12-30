@@ -248,6 +248,7 @@
 
 (define-ssl SSL_get_error (_fun _SSL* _int -> _int))
 
+(define-crypto ERR_clear_error (_fun -> _void))
 (define-crypto ERR_get_error (_fun -> _long))
 (define-crypto ERR_error_string_n (_fun _long _bytes _long -> _void))
 

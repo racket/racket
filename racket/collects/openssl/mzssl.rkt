@@ -393,6 +393,9 @@ TO DO:
   ;; Atomically run a function and get error results
   ;; so that this library is thread-safe (at the level of Racket threads)
   (atomically
+   ;; `SSL_get_error` is reliable only if the error queue is empty before
+   ;; the operation; an earlier failure that was ignored may have left errors
+   (ERR_clear_error)
    (define v (thunk))
    (define e (if (positive? v)
                  0
