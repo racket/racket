@@ -1663,7 +1663,103 @@
              (provide (contract-out garbage))
              (λ)))
    #rx"contract-out")
-  
+
+  (contract-syntax-error-test
+   'contract-out-struct-dup-selector
+   '(eval '(module contract-out-struct-dup-selector-m racket/base
+             (require racket/contract)
+             (provide (contract-out (s-f any/c) (struct s ([f any/c]))))
+             (struct s (f))))
+   #rx"contract-out: duplicate identifiers.*at: s-f")
+
+  (contract-syntax-error-test
+   'contract-out-struct-dup-predicate
+   '(eval '(module contract-out-struct-dup-predicate-m racket/base
+             (require racket/contract)
+             (provide (contract-out (struct s ([f any/c])) (s? any/c)))
+             (struct s (f))))
+   #rx"contract-out: duplicate identifiers.*at: s[?]")
+
+  (contract-syntax-error-test
+   'contract-out-struct-dup-mutator
+   '(eval '(module contract-out-struct-dup-mutator-m racket/base
+             (require racket/contract)
+             (provide (contract-out (set-s-f! any/c) (struct s ([f any/c]))))
+             (struct s (f) #:mutable)))
+   #rx"contract-out: duplicate identifiers.*at: set-s-f!")
+
+  (contract-syntax-error-test
+   'contract-out-struct-dup-struct-type
+   '(eval '(module contract-out-struct-dup-struct-type-m racket/base
+             (require racket/contract)
+             (provide (contract-out (struct:s any/c) (struct s ([f any/c]))))
+             (struct s (f))))
+   #rx"contract-out: duplicate identifiers.*at: struct:s")
+
+  (contract-syntax-error-test
+   'contract-out-struct-dup-constructor
+   '(eval '(module contract-out-struct-dup-constructor-m racket/base
+             (require racket/contract)
+             (provide (contract-out (make-s any/c) (struct s ([f any/c]))))
+             (struct s (f) #:constructor-name make-s)))
+   #rx"contract-out: duplicate identifiers.*at: make-s")
+
+  (contract-syntax-error-test
+   'contract-out-struct-dup-rename
+   '(eval '(module contract-out-struct-dup-rename-m racket/base
+             (require racket/contract)
+             (provide (contract-out (rename g s-f any/c) (struct s ([f any/c]))))
+             (struct s (f)) (define g 1)))
+   #rx"contract-out: duplicate identifiers.*at: s-f")
+
+  (contract-syntax-error-test
+   'contract-out-struct-dup-struct
+   '(eval '(module contract-out-struct-dup-struct-m racket/base
+             (require racket/contract)
+             (provide (contract-out (struct s ([f any/c])) (struct s ([f any/c]))))
+             (struct s (f))))
+   #rx"contract-out: duplicate identifiers.*at: s\n")
+
+  ;; the accessor names in the struct info for `s` are mangled here
+  (contract-syntax-error-test
+   'contract-out-struct-dup-selector-reexport
+   '(begin
+      (eval '(module contract-out-struct-dup-selector-reexport-a racket/base
+               (require racket/contract)
+               (provide (contract-out (struct s ([f any/c]))))
+               (struct s (f))))
+      (eval '(module contract-out-struct-dup-selector-reexport-b racket/base
+               (require racket/contract 'contract-out-struct-dup-selector-reexport-a)
+               (provide (contract-out (s-f any/c) (struct s ([f any/c])))))))
+   #rx"contract-out: duplicate identifiers.*at: s-f")
+
+  ;; a constructor that the `struct` clause leaves out can have its own clause
+  (test/spec-passed/result
+   'contract-out-struct-omitted-constructor-separate
+   '(begin
+      (eval '(module contract-out-struct-omitted-constructor-separate-m racket/base
+               (require racket/contract)
+               (provide (contract-out (struct s ([f any/c]) #:omit-constructor)
+                                      (make-s (-> integer? any/c))))
+               (struct s (f) #:constructor-name make-s)))
+      (eval '(require 'contract-out-struct-omitted-constructor-separate-m))
+      (eval '(s-f (make-s 11))))
+   11)
+
+  ;; a selector from the supertype is not exported by the subtype's clause
+  (test/spec-passed/result
+   'contract-out-struct-parent-selector-separate
+   '(begin
+      (eval '(module contract-out-struct-parent-selector-separate-m racket/base
+               (require racket/contract)
+               (provide (contract-out (s-f (-> any/c any/c))
+                                      (struct (t s) ([f any/c] [g any/c]))))
+               (struct s (f))
+               (struct t s (g))))
+      (eval '(require 'contract-out-struct-parent-selector-separate-m))
+      (eval '(s-f (t 11 12))))
+   11)
+
   (test/pos-blame
    'contract-struct/c-1
    '(begin
