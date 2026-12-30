@@ -60,7 +60,13 @@
                    (thread-engine-block)))))
            #:custodian cust)))
   (atomically
-   (set-thread-forward-break-to! (current-thread/in-racket) t))
+   (define caller (current-thread/in-racket))
+   (set-thread-forward-break-to! caller t)
+   ;; Forwarding handles new breaks. Move any break already queued on the caller.
+   (when (thread-pending-break caller)
+     (set-thread-pending-break! t (break-max (thread-pending-break t)
+                                             (thread-pending-break caller)))
+     (set-thread-pending-break! caller #f)))
   (semaphore-post ready-sema) ; let the nested thread run
 
   ;; Wait for the nested thread to complete -- and any thread nested
