@@ -49,6 +49,8 @@
                  "a=b; Path=a+path")
     (cookie-test (RC cookie:add-path "\"/already/quoted/\"")
                  "a=b; Path=\"/already/quoted/\"")
+    (cookie-test (RC cookie:add-expires "Wed, 09 Jun 2021 10:18:14 GMT")
+                 "a=b; expires=Wed, 09 Jun 2021 10:18:14 GMT")
     (cookie-test (RC cookie:secure #t)
                  "a=b; Secure")
     (cookie-test (RC cookie:secure #f)
@@ -78,7 +80,18 @@
       (cookie-error-test (RC cookie:add-max-age -10))
       (cookie-error-test (RC cookie:add-domain "doesntstartwithadot.example.com"))
       (cookie-error-test (RC cookie:add-domain "bad domain.com"))
-      (cookie-error-test (RC cookie:add-domain ".bad-domain;com")))
+      (cookie-error-test (RC cookie:add-domain ".bad-domain;com"))
+      ;; a path and an expiration date go into the header unquoted, so a ";"
+      ;; in one would add an attribute and a line break would add a header
+      (cookie-error-test (RC cookie:add-path "/x; Domain=.evil.example"))
+      (cookie-error-test (RC cookie:add-path "/x\r\nSet-Cookie: s=1"))
+      (cookie-error-test (RC cookie:add-expires
+                             "Thu, 01 Jan 1970 00:00:00 GMT; Domain=.evil.example"))
+      (cookie-error-test (RC cookie:add-expires
+                             "Thu, 01 Jan 1970 00:00:00 GMT\r\nSet-Cookie: s=1"))
+      ;; the quoted-string form must not carry a line break through either
+      (cookie-error-test (RC cookie:add-comment "x\r\nSet-Cookie: s=1"))
+      (test (set-cookie "a" "b\r\nSet-Cookie: s=1") =error> cookie-error?))
     
     ; cookie value
     (test
@@ -89,7 +102,9 @@
      (cookie-value? ")!")
      (cookie-value? "(!")
      (cookie-value? "(!)")
-     (cookie-value? "!)"))
+     (cookie-value? "!)")
+     (not (cookie-value? "b\r\nSet-Cookie: s=1"))
+     (not (cookie-value? "\"b\r\nSet-Cookie: s=1\"")))
 
     
     
