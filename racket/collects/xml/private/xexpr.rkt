@@ -179,7 +179,8 @@
   (void))
 
 ;; given a string, encode it in the style required for attributes. Specifically,
-;; double-quote must be encoded as well as <, >, and &, because the double-quote
-;; would otherwise end the attribute.
+;; both quote characters must be encoded along with <, >, and &, because the
+;; caller is the one that puts quotes around the result, and either kind of
+;; quote would otherwise end the attribute.
 (define (xml-attribute-encode str)
-  (escape str escape-attribute-table))
+  (escape str escape-attribute-table/both-quotes))

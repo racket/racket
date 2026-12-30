@@ -507,16 +507,18 @@ Converts XML represented with a string into an @tech{X-expression}.}
 Escapes a string as required for XML attributes.
 
 The escaping performed for attribute strings is slightly
-different from that performed for body strings, in that
-double-quotes must be escaped, as they would otherwise
-terminate the enclosing string.
+different from that performed for body strings, in that both
+@litchar{"} and @litchar{'} are escaped: the caller is the one that
+quotes the result, so either character could otherwise end the
+attribute.
 
-Note that this conversion is performed automatically in attribute
-positions by @racket[xexpr->string], and you are therefore unlikely to
-need this function unless you are using @racket[include-template] to
-insert strings directly into attribute positions of HTML.
+You are unlikely to need this function unless you are using
+@racket[include-template] to insert strings directly into attribute
+positions of HTML; @racket[xexpr->string] quotes attributes with
+@litchar{"} and escapes them itself.
 
-@history[#:added "6.6.0.7"]
+@history[#:added "6.6.0.7"
+         #:changed "9.4.0.11" @elem{Changed to also escape @litchar{'}.}]
 }
 
 @defproc[((eliminate-whitespace [tags (listof symbol?) empty]
