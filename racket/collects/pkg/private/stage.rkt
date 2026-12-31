@@ -877,7 +877,8 @@
                                          "  given URL: "
                                          pkg-url-str)
                                      (current-continuation-marks))))
-                                 #:transport transport))))
+                                 #:transport transport))
+                 #:make-exn exn:fail:can-retry))
               (when cache
                 (hash-set! cache key checksum))
               checksum])))))]
