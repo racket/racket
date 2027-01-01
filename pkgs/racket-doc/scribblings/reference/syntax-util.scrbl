@@ -9,6 +9,12 @@
 
 @note-lib-only[racket/syntax #:cross-phase-persistent]
 
+@margin-note{These functions are mostly used in the body of a macro. A
+module that defines such a macro needs to require the library for
+syntax: @racket[(require (for-syntax racket/base racket/syntax))]. The
+examples in this section assume this @racket[require]. See also
+@guidesecref["stx-phases"].}
+
 
 @;{----}
 
