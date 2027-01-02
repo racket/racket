@@ -87025,7 +87025,7 @@
             ctx_0
             implicit-omitted?383_0)))))))
     (void)))
-(define effect_2323
+(define effect_2910
   (begin
     (void
      (add-core-form!*
@@ -87168,7 +87168,17 @@
                                         #f)
                                     (1/raise-syntax-error
                                      #f
-                                     "cannot mutate module-required identifier"
+                                     (let ((app_0
+                                            (string-append
+                                             "cannot mutate identifier defined in a different module\n"
+                                             "  defining module: ~a")))
+                                       (format
+                                        app_0
+                                        (module-name->string
+                                         (1/resolved-module-path-name
+                                          (1/module-path-index-resolve
+                                           (module-binding-module
+                                            binding_0))))))
                                      s_0
                                      id_0)
                                     (void))
@@ -87731,6 +87741,19 @@
       'unquote-splicing
       (lambda (s_0 ctx_0) (1/raise-syntax-error #f "not in quasiquote" s_0))))
     (void)))
+(define module-name->string
+  (lambda (name_0)
+    (if (pair? name_0)
+      (let ((app_0 (module-name->string (car name_0))))
+        (format
+         "(submod ~a~a)"
+         app_0
+         (apply-string-append
+          0
+          (map_2353 (lambda (s_0) (format " ~s" s_0)) (cdr name_0)))))
+      (if (path? name_0)
+        (format "~s" (path->string name_0))
+        (format "'~s" name_0)))))
 (define binding-for-transformer?
   (lambda (b_0 id_0 at-phase_0 ns_0)
     (if (not at-phase_0)
